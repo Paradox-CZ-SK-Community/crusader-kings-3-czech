@@ -109,8 +109,8 @@
  scandinavian_elective_electors_tooltip: "Aby byl vazal způsobilým [Concept('elector','volitelem')|E] při thingu, musí splňovat všechny následující podmínky:\n$EFFECT_LIST_BULLET$Být přímým vazalem titulu\n$EFFECT_LIST_BULLET$Nebýt baronem"
  republican_elective_candidates: "Vládce a přímí vazalové" # todo: NEW TRANSLATION
  republican_elective_candidates_tooltip: "Aby byla postava platným kandidátem v rámci republikové volby, musí splňovat jednu z následujících podmínek:\n$EFFECT_LIST_BULLET$Být [Concept('ruler','vládce')|E] (a ucházet se o znovuzvolení)\n$EFFECT_LIST_BULLET$Být [Concept('republic','republiky')|E] a [Concept('direct_vassal','přímým vazalem')|E] daného titulu" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- republican_elective_electors: "Vládce a členové shromáždění" # todo: NEW TRANSLATION
- republican_elective_electors_tooltip: "Aby byla postava platným [Concept('elector','volitelem')|E] v rámci republikové volby, musí splňovat jednu z následujících podmínek:\n$EFFECT_LIST_BULLET$Být [Concept('ruler','vládce')|E]\n$EFFECT_LIST_BULLET$Být členem [Concept('assembly','shromáždění')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ republican_elective_electors: "Vládce, členové shromáždění a republikoví vazalové" # todo: CHANGED (predtym: Vládce a členové shromáždění)
+ republican_elective_electors_tooltip: "Aby byla postava platným [Concept('elector','volitelem')|E] v rámci republikové volby, musí splňovat jednu z následujících podmínek:\n$EFFECT_LIST_BULLET$Být [Concept('ruler','vládce')|E]\n$EFFECT_LIST_BULLET$Být členem [Concept('assembly','shromáždění')|E]\n$EFFECT_LIST_BULLET$Být [Concept('patrician','patricijem')|E], který vlastní půdu jako [direct_vassal|E]\n$EFFECT_LIST_BULLET$Být [republican|E] [direct_vassal|E] alespoň [duchy|E] [title_tier|E]" # todo: CHANGED (predtym: Aby byla postava platným [Concept('elector','volitelem')|E] v rámci republikové volby, musí splňovat jednu z následující)
  succession_laws_must_have_organised_government_tooltip: "[SelectLocalization( HasDlcFeature( 'all_under_heaven' ), 'succession_laws_must_have_organised_government_tooltip_auh_tooltip', 'succession_laws_must_have_organised_government_tooltip_base_game_tooltip' )]"
  succession_laws_must_have_organised_government_tooltip_auh_tooltip: "Nemáš [Concept('feudal','feudální')|E], [Concept('clan','klanovou')|E] ani [Concept('japan_feudal','japonskou feudální')|E] [Concept('government','vládu')|E]" # todo: CHANGED (predtym: Nemám [Concept('feudal','feudální')|E], [Concept('clan','klanovou')|E] ani [Concept('japan_feudal','japonskou feudální'))
  succession_laws_must_have_organised_government_tooltip_base_game_tooltip: "Nemáš [Concept('feudal','feudální')|E] ani [Concept('clan','klanovou')|E] [Concept('government','vládu')|E]" # todo: CHANGED (predtym: Nemám [Concept('feudal','feudální')|E] ani [Concept('clan','klanovou')|E] [Concept('government','vládu')|E])
@@ -223,10 +223,10 @@
  fornicator_and_criminal_desc: "[GetTrait('fornicator').GetName( GetNullCharacter )] #weak (považováno za [Concept('criminal','zločinné')|E])#!"
  unsound_mind_desc: "Duševní nezpůsobilost"
  admin_renounced_throne: "Zřeknutí se nároku na trůn"
- appointment_male_preference_desc: "[GetLaw('male_preference_law').GetName] #weak (-[EmptyScope.ScriptValue('appointment_non_preferred_gender_penalty_value')|0%])#!"
- appointment_male_only_desc: "[GetLaw('male_only_law').GetName] #weak (-[EmptyScope.ScriptValue('appointment_opposite_gender_penalty_value')|0%])#!"
- appointment_female_preference_desc: "[GetLaw('female_preference_law').GetName] #weak (-[EmptyScope.ScriptValue('appointment_non_preferred_gender_penalty_value')|0%])#!"
- appointment_female_only_desc: "[GetLaw('female_only_law').GetName] #weak (-[EmptyScope.ScriptValue('appointment_opposite_gender_penalty_value')|0%])#!"
+ appointment_male_preference_desc: "[GetLaw('male_preference_law').GetName]" # todo: CHANGED (predtym: [GetLaw('male_preference_law').GetName] weak (-[EmptyScope.ScriptValue('appointment_non_preferred_gender_penalty_value'))
+ appointment_male_only_desc: "[GetLaw('male_only_law').GetName]" # todo: CHANGED (predtym: [GetLaw('male_only_law').GetName] weak (-[EmptyScope.ScriptValue('appointment_opposite_gender_penalty_value')|0%]) !)
+ appointment_female_preference_desc: "[GetLaw('female_preference_law').GetName]" # todo: CHANGED (predtym: [GetLaw('female_preference_law').GetName] weak (-[EmptyScope.ScriptValue('appointment_non_preferred_gender_penalty_value)
+ appointment_female_only_desc: "[GetLaw('female_only_law').GetName]" # todo: CHANGED (predtym: [GetLaw('female_only_law').GetName] weak (-[EmptyScope.ScriptValue('appointment_opposite_gender_penalty_value')|0%]) !)
  appointment_is_top_liege: "Je [ROOT.Char.GetTitleAsName]"
  popular_opinion_in_capital_desc: "[Concept('popular_opinion','lidové mínění')|E] [CZPrepV(ROOT.Char.GetTopLiege.GetCapitalLocation.GetCounty.GetTitle.GetNameNoTierNoTooltip)] [ROOT.Char.GetTopLiege.GetCapitalLocation.GetCounty.GetTitle.Custom('CZ_LandedNameNoTier_L')]" # todo: CHANGED (predtym: [Concept('county_opinion','Lidové mínění')|E] [CZPrepV(ROOT.Char.GetTopLiege.GetCapitalLocation.GetCounty.GetTitle.GetNa)
  landless_adventurer_succession_law: "Táborové nástupnictví"
@@ -302,7 +302,7 @@
  theocratic_elective_electors_tooltip: "Aby byla postava platným [Concept('elector','volitelem')|E] podle $theocratic_elective_succession_law$, musí být [Concept('cardinal','kardinálem')|E] z [Concept('college_of_cardinals','kardinálského kolegia')|E]."
  republican_despot_succession_law: "Despotické nástupnictví" # todo: NEW TRANSLATION
  republican_despot_succession_law_subname: "Dědí určený dědic" # todo: NEW TRANSLATION
- republican_despot_succession_law_effects: "\n#high Podle $republican_despot_succession_law$ může vládce určit dědice, který zdědí jeho tituly.#!\n\n#weak Po nástupnictví zdědí [Concept('rulerpossessive','vládcově')|E] vybraný [Concept('heir','dědic')|E] [Concept('primary_title','hlavního titulu')|E] a všechny ostatní související [Concept('titles','tituly')|E]#!\n" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ republican_despot_succession_law_effects: "\nPodle $republican_despot_succession_law$ může vládce určit dědice, který zdědí jeho tituly, a vyhlašovat [GetCasusBelliType('claim_cb').GetName|V] [wars|E].\n\n#weak Po nástupnictví zdědí [Concept('rulerpossessive','vládcově')|E] vybraný [Concept('heir','dědic')|E] [Concept('primary_title','hlavního titulu')|E] a všechny ostatní související [Concept('titles','tituly')|E]#!\n" # todo: CHANGED (predtym: \n high Podle $republican_despot_succession_law$ může vládce určit dědice, který zdědí jeho tituly. !\n\n weak Po nástup)
  republican_despot_succession_law_discount_reason: "Vyhlášení nástupnictví" # todo: NEW TRANSLATION
  merchant_succession_law: "Nástupnictví společnosti" # todo: NEW TRANSLATION
  merchant_succession_law_subname: "$landless_adventurer_succession_law_subname$" # todo: NEW TRANSLATION
@@ -403,4 +403,4 @@
  learning_skill_bonus_desc: "[Concept('learning_skill','učenost')|EU]"
  martial_skill_bonus_desc: "[Concept('martial_skill','válečnická dovednost')|EU]"
  court_position_desc: "[Concept('court_position','dvorský úřad')|EU]"
- republic_renounced_election: "Zřeknutí se voleb a jmenování: $VALUE|=+0$" # todo: NEW TRANSLATION
+ republic_renounced_election: "Zřeknutí se voleb a jmenování:" # todo: CHANGED (predtym: Zřeknutí se voleb a jmenování: $VALUE|=+0$)

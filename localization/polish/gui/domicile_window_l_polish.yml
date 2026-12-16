@@ -15,12 +15,15 @@
  DOMICILE_WINDOW_YOUR_DOMICILE: "Tvůj [DOMICILE.GetType.GetNameNoTooltip]"
  DOMICILE_WINDOW_MAP_PIN: "#T [AddLocalizationIf( ObjectsEqual( CHARACTER.Self, DOMICILE.GetOwner.Self ), DOMICILE.GetYourDomicileText )][AddLocalizationIf( Not( ObjectsEqual( CHARACTER.Self, DOMICILE.GetOwner.Self ) ), DOMICILE.GetType.GetTitleText( DOMICILE.GetOwner.Self ) )]#!\nNachází se v [DOMICILE.GetLocation.GetBaronyNameExplicitly]\n\n#I Kliknutím zobrazíš [DOMICILE.GetType.GetName]#!"
  DOMICILE_WINDOW_INTERNAL_SLOT_LOCKED_TT: "Uzamčený slot [Concept('domicile_building_upgrade','vnitřního vylepšení')|E]\nVylepši [DOMICILE_BUILDING_TYPE.GetName] a odemkni jej"
- DOMICILE_WINDOW_INTERNAL_SLOT_UNLOCKED_TT: "Postavit nové [Concept('domicile_building_upgrade','vnitřní vylepšení')|E]"
+ DOMICILE_WINDOW_INTERNAL_SLOT_CONSTRUCT_TT: "Postavit nové [domicile_building_upgrade|E]" # todo: NEW TRANSLATION
+ DOMICILE_WINDOW_INTERNAL_SLOT_QUEUE_TT: "Zařadit do fronty nové [domicile_building_upgrade|E]" # todo: NEW TRANSLATION
+ DOMICILE_WINDOW_INTERNAL_SLOT_UNLOCKED_TT: "Zařadit do fronty / Postavit nové [SelectLocalization( DomicileBuildingSlot.IsUnderConstruction, 'DOMICILE_WINDOW_INTERNAL_SLOT_QUEUE_TT', 'DOMICILE_WINDOW_INTERNAL_SLOT_CONSTRUCT_TT')]" # todo: CHANGED (predtym: Postavit nové [Concept('domicile_building_upgrade','vnitřní vylepšení')|E])
  DOMICILE_WINDOW_INTERNAL_SLOT_UPGRADEABLE_TT: "Vylepšit [DOMICILE_BUILDING_TYPE.GetName]"
  DOMICILE_WINDOW_INTERNAL_SLOT_NOT_UPGRADEABLE_TT: "Zobrazit podrobnosti pro [DOMICILE_BUILDING_TYPE.GetName]"
  DOMICILE_WINDOW_INTERNAL_SLOT_BUSY_UPGRADING_TT: "Nelze stavět jiná [Concept('internal_upgrades','vnitřní vylepšení')|E], dokud se staví [DOMICILE_BUILDING_TYPE.GetName]"
  DOMICILE_WINDOW_INTERNAL_SLOT_UPGRADING_TT: "Vylepšování na [DOMICILE_BUILDING_TYPE.GetName]"
  DOMICILE_WINDOW_INTERNAL_SLOT_UNDER_CONSTRUCTION_TT: "Staví se [DOMICILE_BUILDING_TYPE.GetName]"
+ DOMICILE_WINDOW_INTERNAL_SLOT_QUEUED_TT: "[DOMICILE_BUILDING_TYPE.GetName] zařazeno do fronty na výstavbu" # todo: NEW TRANSLATION
  DOMICILE_WINDOW_RESET_TREE_TT: "Skrýt vnitřní vylepšení\n#I Kliknutím zobrazíš budovu#!"
  DOMICILE_WINDOW_TREE_INSPECT_TT: "[DOMICILE_BUILDING_TYPE.GetName]\n#I Kliknutím prozkoumáš možná vylepšení#!"
  DOMICILE_WINDOW_TREE_NODE_TT: "#T [DOMICILE_BUILDING_TYPE.GetNameNoTooltip]\n#!#I Kliknutím zobrazíš#!"
@@ -63,11 +66,13 @@
  DOMICILE_WINDOW_BOOKMARK_DEBTORS_TITLE: "Soupis dlužníků" # todo: NEW TRANSLATION
  DOMICILE_WINDOW_BOOKMARK_DEBTORS_TT: "#T $DOMICILE_WINDOW_BOOKMARK_DEBTORS_TITLE$#!\n#I Kliknutím zobrazíš [Concept('debtors','dlužníci')|E], kteří dluží [DomicileWindow.GetCharacter.Custom('CZ_ShortUINameNoTooltip_D')] [Concept('gold','zlato')|E]#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  DOMICILE_WINDOW_BOOKMARK_DEBTORS_TOTAL: "[DomicileWindow.GetCharacter.Custom('CZ_ShortUINameNoTooltip_G')|U] [Concept('debtors','Dlužníci')|E]: #V [GetDataModelSize( DomicileWindow.GetRelationOfType( GetRelation( 'debtor' ) ) )]#!$TAB$Dluží: #V [Concept('gold_i','@gold_icon!')|E][DomicileWindow.GetCharacter.MakeScope.ScriptValue('sum_debtors_owed_gold_value')|0]#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- DOMICILE_WINDOW_BOOKMARK_DEBTORS_OWED: "#V [Concept('gold_i','@gold_icon!')|E][Character.MakeScope.Var('loan_amount_owed').GetValue|0]#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ DOMICILE_WINDOW_BOOKMARK_DEBTORS_OWED: "#V [gold_i|E][GuiScope.SetRoot( Character.MakeScope ).AddScope( 'lender', DomicileWindow.GetCharacter.MakeScope ).ScriptValue( 'debtor_owed_gold_value' )|0]#!" # todo: CHANGED (predtym: V [Concept('gold_i','@gold_icon!')|E][Character.MakeScope.Var('loan_amount_owed').GetValue|0] !)
  DOMICILE_WINDOW_BOOKMARK_DEBTORS_AGE: "#weak Stáří půjčky: [Character.MakeScope.Var('years_since_loan').GetValue|0] let#!" # todo: NEW TRANSLATION
  DOMICILE_WINDOW_DENY_UPGRADE_EXISTS_TT: "@warning_icon! #X [DOMICILE_BUILDING_TYPE.GetName] je již postaveno#!"
  DOMICILE_WINDOW_DENY_UPGRADE_CONSTRUCTION_TT: "@warning_icon! #X V tomto domicilu se již staví [DOMICILE_BUILDING_TYPE.GetName]#!\nDokončení za $DAYS$"
  DOMICILE_WINDOW_DENY_UPGRADE_MISSING_TT: "@warning_icon! #X Vyžaduje postavení budovy [DOMICILE_BUILDING_TYPE.GetName]#!"
+ DOMICILE_WINDOW_ALREADY_QUEUED_TT: "@warning_icon! #X [DOMICILE_BUILDING_TYPE.GetName] je již v tomto domicilu ve frontě#!" # todo: NEW TRANSLATION
+ DOMICILE_WINDOW_ALREADY_QUEUED_SLOT_TT: "@warning_icon! #X [DOMICILE_BUILDING_TYPE.GetName] je již v tomto slotu domicilu ve frontě#!" # todo: NEW TRANSLATION
  DOMICILE_WINDOW_PROVISIONS: "[Concept('provisions','Proviant')|E]:"
  DOMICILE_OVERVIEW_MOVE_BUTTON_TEXT: "Přesunout [Domicile.GetType.GetNameNoTooltip]"
  DOMICILE_WINDOW_CUSTOMIZE_NAME: "#T Upravit název#!"

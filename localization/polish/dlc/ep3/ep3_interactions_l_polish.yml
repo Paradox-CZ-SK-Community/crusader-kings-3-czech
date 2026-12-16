@@ -10,7 +10,7 @@
  LEVERAGE_CRIMINAL_SECRET_RECIPIENT: "Vyhrožovat odhalením [Concept('secret','tajemství')|E] příjemce"
  LEVERAGE_CRIMINAL_SECRET_SECONDARY_RECIPIENT: "Vyhrožovat odhalením [Concept('secret','tajemství')|E] guvernéra"
  influence_candidacy_interaction: "Ovlivnit kandidaturu"
- influence_candidacy_interaction_desc: "Utratit [Concept('influence','vliv')|E] za zvýšení nebo snížení [Concept('candidate_score','skóre kandidáta')|E] [Concept('character_possessive','postavy')|E] pro [recipient.GetTopLiege.Custom('GetGovernorConcept')] nebo [actor.GetTopLiege.GetTitleAsNameNoTooltip|V]"
+ influence_candidacy_interaction_desc: "Utratit [influence_i][Concept('influence','vliv')|E] za zvýšení nebo snížení [candidate_score_i][Concept('candidate_score','skóre kandidáta')|E] [Concept('character_possessive','postavy')|E] pro [recipient.GetTopLiege.Custom('GetGovernorConcept')] nebo [actor.GetTopLiege.GetTitleAsNameNoTooltip|V]" # todo: CHANGED (predtym: Utratit [Concept('influence','vliv')|E] za zvýšení nebo snížení [Concept('candidate_score','skóre kandidáta')|E] [Concep)
  CLICK_TO_INFLUENCE: "Kliknutím $influence_candidacy_interaction$"
  recipient_secondary_influence_candidacy_interaction: "Kandidát"
  medium_influence_loss_option_desc: "Střední snížení (#N $MEDIUM_INFLUENCE_LOSS_OPTION|0$#!)"
@@ -28,10 +28,10 @@
  PROMOTE_CANDIDATE_HEADER: "Podpořit kandidáta"
  promote_candidate_interaction_existing_holder_tt: "[THIS.Char.GetShortUIName|U] již [Select_CString( THIS.Char.IsLocalPlayer, 'máš', 'má' )] [target.Custom('CZ_LandedName_A')]"
  request_appointment_support: "Požádat o ovlivnění kandidatury"
- request_appointment_support_desc: "Zaplaťte [recipient.Custom('CZ_ShortUINameNoTooltip_D')], aby [Select_CString(recipient.IsFemale,'utratila','utratil')] svůj [Concept('influence','vliv')|E] na zvýšení [Concept('candidate_score','skóre kandidáta')|E] [Concept('character_possessive','postavy')|E] pro [recipient.GetTopLiege.Custom('GetGovernorConcept')] nebo [actor.GetTopLiege.GetTitleAsNameNoTooltip|V]"
+ request_appointment_support_desc: "Zaplaťte [recipient.Custom('CZ_ShortUINameNoTooltip_D')], aby [Select_CString(recipient.IsFemale,'utratila','utratil')] svůj [influence_i][Concept('influence','vliv')|E] na zvýšení [candidate_score_i][Concept('candidate_score','skóre kandidáta')|E] [Concept('character_possessive','postavy')|E] pro [recipient.GetTopLiege.Custom('GetGovernorConcept')] nebo [actor.GetTopLiege.GetTitleAsNameNoTooltip|V]" # todo: CHANGED (predtym: Zaplaťte [recipient.Custom('CZ_ShortUINameNoTooltip_D')], aby [Select_CString(recipient.IsFemale,'utratila','utratil')] )
  request_appointment_support_notification: "[secondary_recipient.GetTitledFirstNameNoTooltip] má [target.Custom('CZ_LandedNameNoTier_A')] na dosah a zlato otevírá dveře, které samotné zásluhy otevřít nedokážou. Podpořte svým vlivem [Select_CString(secondary_recipient.IsFemale,'její','jeho')] věc a získáte ve mně vděčného přítele."
  request_appointment_support_extra_icon: "$hook_extra_icon$"
- request_appointment_support_tt: "[recipient.GetShortUIName|U] utrácí [Concept('influence','vliv')|E] na podporu [secondary_recipient.GetShortUIName|U] pro [target.Custom('CZ_LandedName_A')]"
+ request_appointment_support_tt: "[recipient.GetShortUIName|U] utrácí [influence_i][Concept('influence','vliv')|E] na podporu [secondary_recipient.GetShortUIName|U] pro [target.Custom('CZ_LandedName_A')]" # todo: CHANGED (predtym: [recipient.GetShortUIName|U] utrácí [Concept('influence','vliv')|E] na podporu [secondary_recipient.GetShortUIName|U] pr)
  request_appointment_support_toast_tt: "[recipient.GetShortUIName|U] [Select_CString(recipient.IsFemale,'přijala','přijal')] tvou žádost o podporu"
  recipient_secondary_request_appointment_support: "Kandidát"
  appointment_cannot_support_themself: "Nemůžeš požádat [recipient.Custom('CZ_ShortUINameNoTooltip_A')], aby [Select_CString(recipient.IsFemale,'podpořila sama','podpořil sám')] sebe"
@@ -441,9 +441,9 @@
  any_valid_candidacy_tt: "[THIS.Char.GetShortUIName|U] musí být kandidátem pro jakýkoli [THIS.Char.GetTopLiege.GetPrimaryTitle.GetAdjective] [Concept('title','titul')|E]"
  is_candidate_for_title_tt: "[THIS.Char.GetShortUIName|U] musí být kandidátem na tento [Concept('title','titul')|E]"
  can_be_appointed_interaction_tt: "[THIS.Char.GetWomenMen|U] musí být ve tvé [Concept('faith','víře')|E] ([THIS.Char.GetFaith.GetName]) dominantním, rovnoprávným nebo kněžským pohlavím"
- has_appointment_succession_tt: "Titulu [target.GetName] musí být přiřazeno některé [Concept('appointment_succession_law','zákon nástupnictví jmenováním')|E]"
- acclamation_succession_warning_tt: "@warning_icon! #X Titul [target.GetName] nebo jeho [Concept('holder','držitele')|E] má aklamaci [Concept('succession_law','zákon nástupnictví')|E], která přepíše skóre kandidátů a připadne primárnímu dědici.#!"
- follows_other_title_appointment_tt: "Kandidáti nemohou soupeřit o [Concept('titles','tituly')|E], které automaticky připadnou k [Concept('title','titulu')|E] vyšší [Concept('title_tier','úrovně')|E]"
+ has_appointment_succession_tt: "[Concept('title','titulu')|E] [target.GetName] musí být přiřazeno některé [Concept('appointment_succession_law','zákon nástupnictví jmenováním')|E]" # todo: CHANGED (predtym: Titulu [target.GetName] musí být přiřazeno některé [Concept('appointment_succession_law','zákon nástupnictví jmenováním')
+ acclamation_succession_warning_tt: "@warning_icon! #X [Concept('title','titul')|E] [target.GetName] nebo jeho [Concept('holder','držitele')|E] má aklamaci [Concept('succession_law','zákon nástupnictví')|E], která přepíše skóre kandidátů a připadne primárnímu dědici.#!" # todo: CHANGED (predtym: @warning_icon! X Titul [target.GetName] nebo jeho [Concept('holder','držitele')|E] má aklamaci [Concept('succession_law')
+ follows_other_title_appointment_tt: "Kandidáti nemohou soupeřit o [Concept('titles','tituly')|E], které automaticky připadnou k $game_concept_title$ vyšší [Concept('title_tier','úrovně')|E]" # todo: CHANGED (predtym: Kandidáti nemohou soupeřit o [Concept('titles','tituly')|E], které automaticky připadnou k [Concept('title','titulu')|E])
  ep3_interactions_events.0101.t: "Žádost patrona: Pronajmout [recipient.Custom('KnightCultureNoTooltip')]"
  ep3_interactions_events.0101.desc: "„S ohledem na to, koho mohu propustit...“ říká [recipient.GetName]. „[Select_CString(recipient.IsFemale,'Vybrala','Vybral')] jsem několik mých nejnestřídmějších [recipient.Custom('KnightCulturePluralNoTooltip')|l]. Představte se!“\n\n"
  ep3_interactions_events.0101.desc_knight_1_trait: "„Jsem proslulý [cool_trait_1.GetName(knight_to_rent_1)]!“ chlubí se [knight_to_rent_1.GetName].\n\n"

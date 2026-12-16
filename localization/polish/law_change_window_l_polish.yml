@@ -25,16 +25,16 @@
  LAW_CHANGE_WINDOW_CLAN_DESC: "V [Concept('government','vládě')|E] typu [GetGovernment('clan_government').GetName] se [Concept('succession_laws','zákony nástupnictví')|E] řídí aktuálním skóre [Concept('house_unity','jednota rodu')|E]. Každá úroveň [Concept('house_unity_level','úroveň jednoty rodu')|E] aktivuje odpovídající [Concept('succession_law','zákon nástupnictví')|E], pokud vládce nepoužívá zákon $LAW_CHANGE_WINDOW_SINGLE_HEIR_LAWS$, například $single_heir_succession_law$." # todo: NEW TRANSLATION # todo: CONCEPT CASE
  LAW_CHANGE_WINDOW_CLAN_CHANGE_LAW_BUTTON_TOOLTIP: "Jste [Concept('clan','klan')|E] a tímto způsobem nemůžete měnit [Concept('succession_laws','zákony nástupnictví')|E]. [Concept('succession_laws','Zákony nástupnictví')|E] [Concept('clan','Klan')|E] se řídí jeho [Concept('house_unity_level','úrovní jednoty rodu')|E]." # todo: NEW TRANSLATION # todo: CONCEPT CASE
  LAW_CHANGE_WINDOW_ASSEMBLY_MEMBERS_APPROVE: "Souhlas členů shromáždění" # todo: NEW TRANSLATION
- LAW_CHANGE_WINDOW_ASSEMBLY_MEMBERS_APPROVE_DESC: "Členové shromáždění, kteří s tímto zákonem souhlasí" # todo: NEW TRANSLATION
  LAW_CHANGE_WINDOW_ASSEMBLY_MEMBERS_DISSENT: "Nesouhlas členů shromáždění" # todo: NEW TRANSLATION
- LAW_CHANGE_WINDOW_ASSEMBLY_MEMBERS_DISSENT_DESC: "Členové shromáždění, kteří s tímto zákonem nesouhlasí nebo se ještě nerozhodli" # todo: NEW TRANSLATION
  LAW_CHANGE_WINDOW_ASSEMBLY_APPROVE: "@law_approve_icon! #P Souhlasí#!" # todo: NEW TRANSLATION
  LAW_CHANGE_WINDOW_ASSEMBLY_OPPOSE: "@law_dissent_icon! #N Nesouhlasí#!" # todo: NEW TRANSLATION
  LAW_CHANGE_WINDOW_ASSEMBLY_APPROVE_TT: "#T Souhlasí se změnou zákona#!\n[Character.GetShortUIName] tuto změnu podporuje, nebo se jí přinejmenším nemůže postavit.\n\n[Character.GetSheHe|U] souhlasí z jednoho z těchto důvodů:\n$BULLET_WITH_TAB$S tímto zákonem kladně souhlasí\n$BULLET_WITH_TAB$Je vámi [Concept('cowed','vyděšeným')|E]\n$BULLET_WITH_TAB$Je [Concept('imprisoned','uvězněný')|E] (kýmkoli)" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  LAW_CHANGE_WINDOW_ASSEMBLY_OPPOSE_TT: "#T Nesouhlasí se změnou zákona#!\n[Character.GetShortUIName] této změně zákona zabrání.\n\nAby souhlasil, musí [Character.GetShortUIName]:\n$BULLET_WITH_TAB$S tímto zákonem kladně souhlasit\n$BULLET_WITH_TAB$Být vámi [Concept('cowed','vyděšeným')|E]\n$BULLET_WITH_TAB$Být [Concept('imprisoned','uvězněný')|E] (kýmkoli)" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- LAW_CHANGE_WINDOW_ASSEMBLY_UNDECIDED: "#High Nerozhodnut#!" # todo: NEW TRANSLATION
+ LAW_CHANGE_WINDOW_ASSEMBLY_UNDECIDED: "#low Nerozhodnut#!" # todo: CHANGED (predtym: High Nerozhodnut !)
  LAW_CHANGE_WINDOW_ASSEMBLY_UNDECIDED_TT: "[Character.GetShortUIName] k tomu nemá vyhraněný názor." # todo: NEW TRANSLATION
- LAW_CHANGE_WINDOW_ASSEMBLY_PROPOSER: "#High Navrhovatel#!" # todo: NEW TRANSLATION
+ LAW_CHANGE_WINDOW_ASSEMBLY_PROPOSER: "#V Navrhovatel#!" # todo: CHANGED (predtym: High Navrhovatel !)
+ LAW_CHANGE_WINDOW_ASSEMBLY_APPROVE_LABEL: "[SelectLocalization( LawChangeWindow.IsProposer( Character.Self ), 'LAW_CHANGE_WINDOW_ASSEMBLY_PROPOSER', 'LAW_CHANGE_WINDOW_ASSEMBLY_APPROVE' )]" # todo: NEW TRANSLATION
+ LAW_CHANGE_WINDOW_ASSEMBLY_REJECT_LABEL: "[SelectLocalization( LawChangeWindow.IsProposer( Character.Self ), 'LAW_CHANGE_WINDOW_ASSEMBLY_PROPOSER', SelectLocalization( Or( LawChangeWindow.HasVotedReject( Character.Self ), LawChangeWindow.WouldVoteReject( Character.Self ) ), 'LAW_CHANGE_WINDOW_ASSEMBLY_OPPOSE', 'LAW_CHANGE_WINDOW_ASSEMBLY_UNDECIDED' ) )]" # todo: NEW TRANSLATION
  LAW_APPROVAL_LOCAL_PLAYER: "$THIS_IS_YOU_STATIC$" # todo: NEW TRANSLATION
  LAW_APPROVAL_OTHER_PLAYER: "Tento člen shromáždění hlasuje nepředvídatelně" # todo: NEW TRANSLATION
  LAW_CHANGE_WINDOW_APPROVAL_REQUIREMENT: "#T Ke schválení je potřeba [LawChangeWindow.GetApprovalThreshold]#! #weak ([LawChangeWindow.GetApprovalThresholdPercent] %)#! #T hlasů#!" # todo: NEW TRANSLATION
@@ -66,8 +66,6 @@
  VOTING_SESSION_RESULT_WINDOW_APPROVALS: "#P Souhlas: [VotingSessionResultWindow.GetNumberOfApprovals]#!" # todo: NEW TRANSLATION
  VOTING_SESSION_RESULT_WINDOW_REJECTIONS: "#N Nesouhlas: [VotingSessionResultWindow.GetNumberOfRejections]#!" # todo: NEW TRANSLATION
  VOTING_SESSION_RESULT_WINDOW_UNDECIDEDS: "Nerozhodnutí: [VotingSessionResultWindow.GetNumberOfUndecided]" # todo: NEW TRANSLATION
- VOTING_SESSION_RESULT_MEMBERS_APPROVE_DESC: "Členové shromáždění, kteří hlasovali pro schválení tohoto zákona" # todo: NEW TRANSLATION
- VOTING_SESSION_RESULT_MEMBERS_REJECT_DESC: "Členové shromáždění, kteří hlasovali proti tomuto zákonu nebo zůstali nerozhodnutí" # todo: NEW TRANSLATION
  VOTING_SESSION_RESULT_NUM_APPROVE: "@law_approve_icon! #P [VotingSessionResultWindow.GetNumberOfApprovals]#!" # todo: NEW TRANSLATION
  VOTING_SESSION_RESULT_NUM_REJECT: "#N [VotingSessionResultWindow.GetNumberOfRejections]#! @law_dissent_icon!" # todo: NEW TRANSLATION
  VOTING_SESSION_RESULT_END_DATE: "Skončilo [VotingSessionResultWindow.GetResultEndDate.GetString|V]" # todo: NEW TRANSLATION

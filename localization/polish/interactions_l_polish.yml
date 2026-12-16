@@ -101,7 +101,7 @@
  dummy_declare_war: "Vyhlásit válku (N/A)"
  dummy_arrange_marriage: "Sjednat sňatek (N/A)"
  gift_interaction: "Poslat dar"
- gift_interaction_desc: "Pošli [Concept('gift','dar')|E] a zlepši tím mínění, které o tobě má [recipient.GetShortUINameNoTooltip]"
+ gift_interaction_desc: "Pošli [Concept('gift','dar')|E] a zlepši tím [Concept('opinion','mínění')|E], které o tobě má [recipient.GetShortUINameNoTooltip]" # todo: CHANGED (predtym: Pošli [Concept('gift','dar')|E] a zlepši tím mínění, které o tobě má [recipient.GetShortUINameNoTooltip])
  gift_interaction_notification: "Dar odeslán"
  puppet_gift_cooldown_tt: "[puppet_or_actor.GetShortUIName|U] [Select_CString(puppet_or_actor.IsLocalPlayer,'můžeš','může')|l] poslat dar pouze jednou za #V 5 let#! #weak (znovu za [GetTimeDifferenceWithDays( puppet_or_actor.MakeScope.VarRemaining( 'puppet_gift_cooldown' ) )])#!"
  demote_to_simple_peasant: "#D Sesadit na obyčejného rolníka#!"
@@ -297,6 +297,8 @@
  AI_HAS_ALLIANCE: "Spojenectví: $VALUE|=+0$"
  AI_NOT_CULTURE: "Nesdílíme stejnou [Concept('culture','kulturu')|E]: $VALUE|=+0$"
  AI_RELIGION: "Tvá [Concept('tolerance','tolerance')|E] vůči mé [Concept('faith','víře')|E]: $VALUE|=+0$"
+ AI_RELIGION_FUNDAMENTALIST: "Vaše [Concept('tolerance','tolerance')|E] vůči mé [Concept('faith','víře')|E] #weak ([GetDoctrineType('doctrine_pluralism_fundamentalist').GetBaseName])#!: $VALUE|=+0$" # todo: NEW TRANSLATION
+ AI_RELIGION_PLURALISTIC: "Vaše [Concept('tolerance','tolerance')|E] vůči mé [Concept('faith','víře')|E] #weak ([GetDoctrineType('doctrine_pluralism_pluralistic').GetBaseName])#!: $VALUE|=+0$" # todo: NEW TRANSLATION
  AI_GUARDIAN_SKILL_DIPLOMACY: "Poručníkova [Concept('diplomacy','diplomacie')|E]: $VALUE|=+0$"
  AI_GUARDIAN_SKILL_MARTIAL: "Poručníkovo [Concept('martial','válečnictví')|E]: $VALUE|=+0$"
  AI_GUARDIAN_SKILL_STEWARDSHIP: "Poručníkovo [Concept('stewardship','správcovství')|E]: $VALUE|=+0$"
@@ -314,12 +316,12 @@
  recipient_secondary_educate_child_interaction: "[Concept('ward','Svěřenec')|E]"
  educate_child_interaction_notification: "Výchova dítěte"
  offer_ward_interaction: "Nabídnout svěřence"
- offer_ward_interaction_desc: "Nabídni [recipient.Custom('CZ_ShortUIName_D')] [Concept('ward','svěřence')|E], čímž se [Select_CString(recipient.IsFemale,'ona','on')] nebo někdo z [Select_CString(recipient.IsFemale,'jejího','jeho')] [Concept('court','dvora')|E] stane [Concept('guardian','poručníkem')|E] vybraného dítěte"
+ offer_ward_interaction_desc: "Nabídni [recipient.Custom('CZ_ShortUIName_D')] [Concept('ward','svěřence')|E], čímž se [recipient.GetHerHim] nebo někdo z [Select_CString(recipient.IsFemale,'jejího','jeho')] [Concept('court','dvora')|E] stane [Concept('guardian','poručníkem')|E] vybraného dítěte" # todo: CHANGED (predtym: Nabídni [recipient.Custom('CZ_ShortUIName_D')] [Concept('ward','svěřence')|E], čímž se [Select_CString(recipient.IsFemal)
  offer_ward_interaction_extra_icon: "$hook_extra_icon$"
  actor_secondary_offer_ward_interaction: "Svěřenec"
  recipient_secondary_offer_ward_interaction: "Poručník"
  offer_guardianship_interaction: "Nabídnout poručenství"
- offer_guardianship_interaction_desc: "Nabídni [recipient.Custom('CZ_ShortUIName_D')] [Concept('guardian','poručníka')|E], čímž se někdo z [Select_CString(recipient.IsFemale,'jejího','jeho')] [Concept('court','dvora')|E] stane [Concept('ward','svěřencem')|E] vybraného dospělého"
+ offer_guardianship_interaction_desc: "Nabídni [recipient.Custom('CZ_ShortUIName_D')] [Concept('guardian','poručníka')|E], čímž se někdo z [Select_CString(recipient.IsFemale,'jejího','jeho')] [Concept('court','dvora')|E] stane [Concept('ward','svěřencem')|E] vybraného dospělého" # todo: CHANGED (predtym: Nabídni [recipient.Custom('CZ_ShortUIName_D')] [Concept('guardian','poručníka')|E], čímž se někdo z [Select_CString(reci)
  offer_guardianship_interaction_extra_icon: "$hook_extra_icon$"
  actor_secondary_offer_guardianship_interaction: "Poručník"
  recipient_secondary_offer_guardianship_interaction: "Svěřenec"
@@ -454,7 +456,7 @@
  RELEASE_TAKE_VOWS_INVALID_RECRUIT: "Než můžeš postavu přinutit složit řeholní sliby, musíš ji přijmout do služeb."
  take_vows_decline_summary: "Pokud [recipient.GetShortUINameNoTooltip] odmítne, zůstane ve tvém [Concept('court','dvoře')|E]"
  take_vows_decline_summary_puppeteer: "Pokud [recipient.GetShortUINameNoTooltip] odmítne, zůstane u [Concept('court','dvora')|E] [puppet_or_actor.Custom('CZ_ShortUINameNoTooltip_G')]"
- RELEASE_MAKE_PUPPET: "Učinit loutkou"
+ RELEASE_MAKE_PUPPET: "Učinit [Concept('puppet','loutkou')|E]" # todo: CHANGED (predtym: Učinit loutkou)
  RELEASE_CHANGE_PRISON: "Přesunout do vězení [Concept('puppeteer_possessive','loutkáře')|E]"
  RELEASE_RECRUIT: "Přijmout do služeb"
  RELEASE_AS_EXECUTIONER: "Zaměstnat jako kata"
@@ -666,7 +668,7 @@
  BLACKMAIL_NOTIFICATION_SECRET_UNMARRIED_ILLEGITIMATE_CHILD_TARGET_ACTOR: "\nVím, že tvým skutečným otcem jsem já."
  BLACKMAIL_NOTIFICATION_SECRET_UNMARRIED_ILLEGITIMATE_CHILD_TARGET_OTHER: "\nZnám totožnost tvého skutečného otce. Je jím [secret_target.GetRealFather.GetShortUIName]!"
  seek_indulgences_interaction: "Požádat o odpustky"
- seek_indulgences_interaction_desc: "Vynalož [Concept('gold','zlato')|E] výměnou za odpuštění svých hříchů a získej [Concept('piety','zbožnost')|E]"
+ seek_indulgences_interaction_desc: "Vynalož [gold_i][Concept('gold','zlato')|E] výměnou za odpuštění svých hříchů a získej [piety_i][Concept('piety','zbožnost')|E] a trochu [spiritual_fulfillment_i][spiritual_fulfillment|E]" # todo: CHANGED (predtym: Vynalož [Concept('gold','zlato')|E] výměnou za odpuštění svých hříchů a získej [Concept('piety','zbožnost')|E])
  SEEK_INDULGENCES_EXCOMMUNICATED: "Nemůžeš žádat o odpustky, dokud trvá tvá [Concept('excommunicated','exkomunikace')|E]!"
  declaration_of_repentance_interaction: "Učinit prohlášení o pokání"
  declaration_of_repentance_interaction_extra_icon: "$hook_extra_icon$"
@@ -678,15 +680,27 @@
  DECLARATION_OF_REPENTANCE_VIRTUES: "Máš [Concept('virtuous','ctnostné')|E] [Concept('traits','rysy')|E]: $VALUE|=+0$"
  DECLARATION_OF_REPENTANCE_SINS: "Máš [Concept('sinful','hříšné')|E] [Concept('traits','rysy')|E]: $VALUE|=+0$"
  excommunicate_interaction: "Exkomunikovat"
- excommunicate_interaction_desc: "Hanebné skutky [recipient.GetFirstNamePossessive] jsou jedem, jímž je [actor.GetFaith.GetAdjective] [Concept('faith','víra')|E] otravována. Za to bude [Concept('excommunicated', Select_CString( recipient.IsFemale, 'exkomunikována', 'exkomunikován' ))|E], dokud nebude svých hanebných činů litovat."
+ excommunicate_interaction_desc: "Hanebné skutky [recipient.Custom('CZ_ShortUIName_G')] jsou jedem, jímž je [actor.GetFaith.GetAdjective] [Concept('faith','víra')|E] otravována, [recipient.GetSheHe] za to bude [Concept('excommunicated', Select_CString( recipient.IsFemale, 'exkomunikována', 'exkomunikován' ))|E], dokud [recipient.GetSheHe] nebude litovat svých hanebných činů." # todo: CHANGED (predtym: Hanebné skutky [recipient.GetFirstNamePossessive] jsou jedem, jímž je [actor.GetFaith.GetAdjective] [Concept('faith','ví)
  excommunicate_interaction_desc.tt: "[recipient.GetShortUIName] [Select_CString( recipient.IsFemale, 'exkomunikována', 'exkomunikován' )]!"
  excommunicate_message: "[religious_head.GetShortUIName|U] tě [Concept('excommunicated', Select_CString( religious_head.IsFemale, 'exkomunikovala', 'exkomunikoval' ))|E]!"
  excommunicated_other_message: "Exkomunikace"
  other_excommunicated_message: "[excommunicator.GetShortUIName] [Concept('excommunicated', Select_CString( excommunicator.IsFemale, 'exkomunikovala', 'exkomunikoval' ))|E] [target_character.Custom('CZ_ShortUIName_A')]"
  lift_excommunication_interaction: "Zrušit exkomunikaci"
- lift_excommunication_interaction_desc: "[recipient.GetFirstName] dostatečně litoval[Select_CString( recipient.IsFemale, 'a', '' )] svých prohřešků a [actor.GetFaith.GetAdjective] [Concept('faith','víra')|E] [Select_CString( recipient.IsFemale, 'ji', 'ho' )] znovu přijme do svého společenství."
+ lift_excommunication_interaction_desc: "[recipient.GetShortUINameNoTooltip|U] dostatečně litoval[Select_CString( recipient.IsFemale, 'a', '' )] svých prohřešků a [actor.GetFaith.GetAdjective] [Concept('faith','víra')|E] [Select_CString( recipient.IsFemale, 'ji', 'ho' )] znovu přijme do svého společenství." # todo: CHANGED (predtym: [recipient.GetFirstName] dostatečně litoval[Select_CString( recipient.IsFemale, 'a', '' )] svých prohřešků a [actor.GetF)
  lift_excommunication_interaction_desc.tt: "[recipient.GetFirstName] se vrací k víře [actor.GetFaithGetName]"
  lift_excommunicate_interaction_desc.tt: "Exkomunikace zrušena"
+ EXCOMMUNICATED_ME_REASON: "Vy jste [excommunicated|E] [recipient.GetHerHim] exkomunikoval/a: $VALUE|+0=$" # todo: NEW TRANSLATION
+ DEMANDING_PILGRIMAGE_REASON: "Náročná [Concept('pilgrimage','pouť')|E]: $VALUE|+0=$" # todo: NEW TRANSLATION
+ LIFT_EXCOMMUNICATION_INTERACTION_OPTION_PILGRIMAGE: "Požadovat [Concept('pilgrimage','pouť')|E]" # todo: NEW TRANSLATION
+ LIFT_EXCOMMUNICATION_INTERACTION_NOTIFICATION_GOLD: "Dokaž, že lituješ svých provinění, a věnuj štědrý dar, $LIFT_EXCOMMUNICATION_INTERACTION_NOTIFICATION_DEMAND$" # todo: NEW TRANSLATION
+ LIFT_EXCOMMUNICATION_INTERACTION_NOTIFICATION_HOOK: "Dokaž, že lituješ svých provinění, a slib poslušnost, $LIFT_EXCOMMUNICATION_INTERACTION_NOTIFICATION_DEMAND$" # todo: NEW TRANSLATION
+ LIFT_EXCOMMUNICATION_INTERACTION_NOTIFICATION_PILGRIMAGE: "Dokaž, že lituješ svých provinění, a přísahej, že vykonáš pouť, $LIFT_EXCOMMUNICATION_INTERACTION_NOTIFICATION_DEMAND$" # todo: NEW TRANSLATION
+ LIFT_EXCOMMUNICATION_INTERACTION_NOTIFICATION: "Dostatečně jsi litoval/a svých provinění a [actor.GetFaith.GetAdjective] tě opět přijme mezi své." # todo: NEW TRANSLATION
+ LIFT_EXCOMMUNICATION_INTERACTION_NOTIFICATION_DEMAND: "a [actor.GetFaith.GetAdjective] tě opět přijme mezi své." # todo: NEW TRANSLATION
+ excommunication_lifted_desc: "[Concept('excommunication','exkomunikace')|E] [target_character.Custom('CZ_ShortUIName_G')] byla zrušena [requesting_character.Custom('CZ_ShortUIName_I')]" # todo: NEW TRANSLATION
+ RANSOM_EXCOMMUNICATION_OPTION: "Zrušit [Concept('excommunication','exkomunikaci')|E]" # todo: NEW TRANSLATION
+ LIFT_EXCOMMUNICATION_POSITIVE_REASON: "Zrušení [Select_CString(recipient.IsFemale,'její','jeho')] [excommunication|E]: $VALUE|+0=$" # todo: NEW TRANSLATION
+ LIFT_YOUR_EXCOMMUNICATION_REASON: "Zrušení tvé [Concept('excommunication','exkomunikace')|E]: $VALUE|+0=$" # todo: NEW TRANSLATION
  request_excommunication_interaction: "Požádat o exkomunikaci"
  recipient_secondary_request_excommunication_interaction: "Cíl"
  request_excommunication_interaction_extra_icon: "$hook_extra_icon$"
@@ -823,7 +837,7 @@
  ASK_FOR_CONVERSION_RECIPIENT_DIPLOMACY: "[recipient.GetShortUINamePossessive] [Concept('diplomacy_skill','diplomatická dovednost')|E] v porovnání s tvou: $VALUE|=+0$"
  ASK_FOR_CONVERSION_CAN_NOT_CREATE_CADET_BRANCH: "[recipient.GetShortUIName] nemůže založit [Concept('cadet_branch','kadetskou větev')|E]: $VALUE|=+0$"
  ASK_FOR_CONVERSION_CAN_CREATE_CADET_BRANCH: "[recipient.GetShortUIName] může založit [Concept('cadet_branch','kadetskou větev')|E]: $VALUE|=+0$"
- IS_PROTECTED_VIA_CONTRACT: "[CHARACTER.GetShortUINamePossessive] smlouva zakazuje násilnou konverzi"
+ IS_PROTECTED_VIA_CONTRACT: "[CHARACTER.GetShortUINamePossessive] [Concept('vassal_contract','vazalská smlouva')|E] zakazuje násilnou konverzi" # todo: CHANGED (predtym: [CHARACTER.GetShortUINamePossessive] smlouva zakazuje násilnou konverzi)
  IS_PROTECTED_VIA_CONTRACT_SELF_OR_LIEGE: "[vassals_possessive] smlouva chrání jeho území před konverzí"
  ASK_FOR_CONVERSION_RECIPIENT_FERVOR: "Rozdíl v [Concept('fervor','horlivosti')|E] mezi [recipient.GetFaith.GetAdjective|U] a [actor.GetFaith.GetAdjective|U] vírou: $VALUE|=+0$"
  ASK_FOR_CONVERSION_TAQIYA: "[recipient.GetFaith.GetAdjective|U] [Concept('core_tenet','zásada')|E] — $tenet_temporal_condemnation_taqiya$: $VALUE|=+0$"
@@ -943,11 +957,11 @@
  foreign_realm_court_language_spoken_interaction_reason: "[Concept('realm','Panství')|E] [recipient.Custom('CZ_ShortUIName_G')] je cizí a používá stejný [Concept('court_language','dvorní jazyk')|E] jako ty #weak (ty osobně jazyk [actor.GetCourtLanguage.GetNameNoTooltip] ovládáš)#!: $VALUE|=+0$"
  just_widowed_interaction_reason: "[recipient.GetShortUINameNoTooltip] podezírá, že tvá předchozí choť během velkolepé svatby nezemřela náhodou: $VALUE|=+0$"
  ai_will_do_debug: "$VALUE|=+0$"
- offer_fealty_interaction_aibehavior_hightier_tt: "[actor.GetShortUINameNoTooltip|U] [Select_CString( actor.IsLocalPlayer, 'jsi', 'je' )] na [Concept('title_tier','úrovni')|E] [actor.GetTitleTierName]: $VALUE|=+0$"
+ offer_fealty_interaction_aibehavior_hightier_tt: "[actor.GetShortUINameNoTooltip|U] [CharAreIs(actor)] na [Concept('title_tier','úrovni')|E] [actor.GetPrimaryTitle.Custom('GetTierBaseConcept')]: $VALUE|=+0$" # todo: CHANGED (predtym: [actor.GetShortUINameNoTooltip|U] [Select_CString( actor.IsLocalPlayer, 'jsi', 'je' )] na [Concept('title_tier','úrovni')
  demand_tributary_interaction_aibehavior_dominance_tt: "Rozdíl v [Concept('dominance','dominanci')|E]: $VALUE|=+0$"
  demand_tributary_interaction_steppe_admin: "[actor.GetShortUINameNoTooltip|U] [Select_CString( actor.IsLocalPlayer, 'jsi', 'je' )] vládcem [Concept('steppe_admin','meritokratického chanátu')|E]: $VALUE|=+0$"
- tributary_interaction_aibehavior_recipient_tier_tt: "[recipient.GetShortUINameNoTooltip|U] [Select_CString( recipient.IsLocalPlayer, 'jsi', 'je' )] na [Concept('title_tier','úrovni')|E] [recipient.GetTitleTierName]: $VALUE|=+0$"
- tributary_interaction_aibehavior_actor_tier_tt: "[actor.GetShortUINameNoTooltip|U] [Select_CString( actor.IsLocalPlayer, 'jsi', 'je' )] na [Concept('title_tier','úrovni')|E] [actor.GetTitleTierName]: $VALUE|=+0$"
+ tributary_interaction_aibehavior_recipient_tier_tt: "[recipient.GetShortUINameNoTooltip|U] [CharAreIs(recipient)] na [Concept('title_tier','úrovni')|E] [recipient.GetPrimaryTitle.Custom('GetTierBaseConcept')]: $VALUE|=+0$" # todo: CHANGED (predtym: [recipient.GetShortUINameNoTooltip|U] [Select_CString( recipient.IsLocalPlayer, 'jsi', 'je' )] na [Concept('title_tier',)
+ tributary_interaction_aibehavior_actor_tier_tt: "[actor.GetShortUINameNoTooltip|U] [CharAreIs(recipient)] na [Concept('title_tier','úrovni')|E] [actor.GetPrimaryTitle.Custom('GetTierBaseConcept')]: $VALUE|=+0$" # todo: CHANGED (predtym: [actor.GetShortUINameNoTooltip|U] [Select_CString( actor.IsLocalPlayer, 'jsi', 'je' )] na [Concept('title_tier','úrovni')
  tributary_interaction_aibehavior_recipient_capital_complex: "[recipient.GetShortUINameNoTooltip|U] [Select_CString( recipient.IsLocalPlayer, 'máš', 'má' )] [CZPrepV(recipient.GetCapitalLocation.GetTitle.GetNameNoTierNoTooltip)] [recipient.GetCapitalLocation.GetTitle.Custom('CZ_LandedNameNoTierNoTooltip_L')] komplex $building_type_mandala_capital_01$: $VALUE|=+0$"
  tributary_interaction_aibehavior_actor_capital_complex: "[actor.GetShortUINameNoTooltip|U] [Select_CString( actor.IsLocalPlayer, 'máš', 'má' )] [CZPrepV(actor.GetCapitalLocation.GetTitle.GetNameNoTierNoTooltip)] [actor.GetCapitalLocation.GetTitle.Custom('CZ_LandedNameNoTierNoTooltip_L')] komplex $building_type_mandala_capital_01$: $VALUE|=+0$"
  tributary_interaction_aibehavior_recipient_same_faith: "[recipient.GetShortUINameNoTooltip|U] [Select_CString( recipient.IsLocalPlayer, 'jsi', 'je' )] [Select_CString( recipient.IsFemale, 'božskou královnou', 'božským králem' )] a [Select_CString( recipient.IsLocalPlayer, 'vyznáváš', 'vyznává' )] [actor.GetFaith.GetName]: $VALUE|=+0$"
@@ -1857,6 +1871,7 @@
  demand_dynasty_banner_interaction_desc: "Jako [Concept('dynast','hlava dynastie')|E] [actor.GetDynasty.GetName] můžeš od ostatních členů požadovat praporové [Concept('artifacts','artefakty')|E] této [Concept('dynasty','dynastie')|E]"
  demand_dynasty_banner_artifact_tt: "[Concept('artifact','Artefakt')|E] musí být praporem tvé [Concept('dynasty','dynastie')|E]"
  any_unequipped_artifact_tt: "Musíš mít nenasazený [Concept('artifact','artefakt')|E]"
+ sell_artifact_cannot_afford_any_tt: "[recipient.GetShortUIName|U] si nemůže dovolit žádný z tvých [artifacts|E]" # todo: NEW TRANSLATION
  MODIFY_NON_FEUDAL_VASSAL_CONTRACT_SELECT_DIFFERENT_OBLIGATION_LEVEL: "Musíš navrhnout změnu nové [Concept('vassal_contract','vazalské smlouvy')|E]"
  INTERACTION_COST_MARRIAGE: "Cena: [CharacterInteractionConfirmationWindow.GetCostDescription]"
  ARTIFACT_USELESS_BANNER_REASON: "Tento prapor nemá s [recipient.Custom('CZ_ShortUINameNoTooltip_I')] žádnou spojitost: $VALUE|=+0$"
@@ -2125,7 +2140,7 @@
  AI_NEW_BLOC_HEAD_AVERAGE_OPINION_REASON: "Mínění [Concept('house_heads','hlav rodů')|E] nový [Concept('bloc','bloku')|E]: $VALUE|0+=$" # todo: CONCEPT CASE
  AI_RELATIVE_MILITARY_POWER: "Relativní [Concept('military_power','vojenská síla')|E] [Concept('house','rodu')|E]: $VALUE|0+=$"
  AI_THREATENED_SORYO_REASON: "Ohrožení ze strany [Concept('rulers','vládců')|E] typu [Concept('soryo','sórjó')|E]: $VALUE|0+=$"
- AI_THREATENED_RITSURYO_REASON: "Ohrožení ze strany [Concept('rulers','vládců')|E] typu [Concept('soryo','sórjó')|E]: $VALUE|0+=$"
+ AI_THREATENED_RITSURYO_REASON: "Ohrožení ze strany [Concept('rulers','vládců')|E] typu [Concept('ritsuryo','ritsuryó')|E]: $VALUE|0+=$" # todo: CHANGED (predtym: Ohrožení ze strany [Concept('rulers','vládců')|E] typu [Concept('soryo','sórjó')|E]: $VALUE|0+=$)
  AI_THREATENED_BLOC_REASON: "Ohrožení vládnoucím [Concept('bloc','blokem')|E]: $VALUE|0+=$"
  AI_RELATIVE_BLOC_SIZE: "Relativní velikost [Concept('bloc','bloku')|E]: $VALUE|0+=$"
  AI_RELATIVE_BLOC_MILITARY_POWER: "Relativní [Concept('military_power','vojenská síla')|E] [Concept('bloc','bloku')|E]: $VALUE|0+=$"
@@ -2134,6 +2149,7 @@
  AI_ALREADY_IN_BLOC_REASON: "Již je členem [Concept('bloc','bloku')|E]: $VALUE|0+=$"
  AI_DISTANT_SORYO_BLOC_REASON: "Vzdálenost členů [Concept('bloc','bloku')|E]: $VALUE|0+=$"
  AI_VULNERABLE_GOVERNMENT_REASON: "Zranitelná [Concept('government','vláda')|E]: $VALUE|0+=$"
+ AI_VULNERABLE_CRIMINAL_REASON: "Zranitelný [Concept('criminal','zločinec')|E]: $VALUE|0+=$" # todo: NEW TRANSLATION
  AI_LANDED_HOUSE_MEMBERS_REASON: "Členové [Concept('house','rodu')|E], kteří jsou [Concept('landed','zeměpány')|E]: $VALUE|0+=$"
  AI_LANDLESS_REASON: "Bezzemek bez [Concept('military_power','vojenské síly')|E]: $VALUE|0+=$"
  AI_RELATIVE_BLOC_OPINION_REASON: "Relativní mínění o [Concept('bloc','bloku')|E]: $VALUE|0+=$"
@@ -2178,7 +2194,7 @@
  influence_house_ambition_interaction_notification: "Ovlivnit ambici rodu" # todo: NEW TRANSLATION
  SIMONY_RITE_REASON: "[Concept('rite','Ritus')|EU] [recipient.Custom('CZ_ShortUIName_G')] se řídí [Concept('core_tenet','zásadou')|E] [GetTenetType('tenet_simony').GetBaseName]: $VALUE|+0=$"
  HIGHLIGHTED_IS_DIARCH_REASON: "Zvýrazněno, protože jsi [Concept('diarch','diarchou')|E] [recipient.Custom('CZ_ShortUIName_G')]"
- TITLE_IS_NOT_CLERICAL_REGION: "[TITLE.GetName|U] #bold nesmí být#! [Concept('clerical_title','duchovním titulem')|E]"
+ TITLE_IS_NOT_CLERICAL_REGION: "[TITLE.GetName|U] #bold nesmí být#! [GetPlayer.Custom('CZ_GetClericalRegionConcept_I')]" # todo: CHANGED (predtym: [TITLE.GetName|U] bold nesmí být ! [Concept('clerical_title','duchovním titulem')|E])
  NOT_TITLE_IS_NOT_CLERICAL_REGION: "$TITLE_IS_NOT_CLERICAL_REGION$"
  TITLE_IS_NOT_CLERICAL_ELECTOR: "[TITLE.GetName|U] #bold nesmí být#! [Concept('cardinalate','kardinálským titulem')|E]"
  NOT_TITLE_IS_NOT_CLERICAL_ELECTOR: "$TITLE_IS_NOT_CLERICAL_ELECTOR$"

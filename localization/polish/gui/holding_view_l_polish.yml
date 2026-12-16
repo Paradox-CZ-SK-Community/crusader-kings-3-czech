@@ -16,7 +16,7 @@
  CONSTRUCT: "Postavit"
  CONSTRUCT_COST: "Cena stavby"
  UPGRADE: "Vylepšit"
- QUEUE_UPGRADE: "Zařadit vylepšení do fronty" # todo: NEW TRANSLATION
+ QUEUE_UPGRADE: "Zařadit vylepšení do fronty jako $QUEUE_SUFFIX$" # todo: CHANGED (predtym: Zařadit vylepšení do fronty)
  UPGRADE_DOMICILE: "Vylepšit na úroveň [DomicileBuilding.GetTierNumber]"
  UPGRADE_COST: "Cena vylepšení"
  UPGRADE_HOLDING: "Vylepšit na úroveň [GUITrackItem.GetSelectedBuilding.GetLevel]" # todo: NEW TRANSLATION
@@ -43,7 +43,7 @@
  REPLACE_DISTRICT_TOOLTIP: "#T Nahradit $game_concept_district$#!" # todo: NEW TRANSLATION
  CONSTRUCT_HOLDING_TYPE_TITLE: "#T Postavit $NAME|V$#!" # todo: CHANGED (predtym: T Postavit V $NAME$ ! !)
  CONSTRUCT_BUILDING_TYPE_TITLE: "#T Postavit $NAME|V$#!" # todo: CHANGED (predtym: T Postavit V $NAME$ ! !)
- HOLDING_VIEW_CONSTRUCT_NEXT_BUILDING_TOOLTIP: "[GUITrackItem.GetNextBuildingTooltip( GetPlayer.Self )]\n\n[GUITrackItem.GetNextBuilding.GetEffectDescriptionAtProvinceWithoutNeeds( GetPlayer.Self, HoldingView.GetProvince )]" # todo: NEW TRANSLATION
+ HOLDING_VIEW_CONSTRUCT_NEXT_BUILDING_TOOLTIP: "[GUITrackItem.GetNextBuildingTooltip( GetPlayer.Self )]\n\n[GUITrackItem.GetNextBuilding.GetEffectDescriptionAtProvinceWithoutNeedsOrMarketEffect( GetPlayer.Self, HoldingView.GetProvince )]" # todo: CHANGED (predtym: [GUITrackItem.GetNextBuildingTooltip( GetPlayer.Self )]\n\n[GUITrackItem.GetNextBuilding.GetEffectDescriptionAtProvinceW)
  CONSTRUCTION_IN_QUEUE: "#T Výstavba [BUILDING_TYPE.GetName] #V byla zařazena do fronty#!#!" # todo: NEW TRANSLATION
  CONSTRUCT_DISTRICT_TYPE_TITLE: "#T Postavit #V $NAME$#!#!" # todo: NEW TRANSLATION
  REPLACE_BUILDING_TYPE_TITLE: "#T Nahrazení #V $CURRENT_NAME$#! za #V $REPLACEMENT_NAME$#!#!"
@@ -105,7 +105,7 @@
  HOLDING_BARTER_INCOME_TOOLTIP_HEADER: "#T Kořist#!"
  HOLDING_BARTER_INCOME_TOOLTIP_TOTAL: "Celková [Concept('loot','kořist')|E]"
  BARTER_TT_MONTHLY_LOOT: "Měsíční [Concept('loot','kořist')|E]"
- HOLDING_TAXES_TOOLTIP_PLAYER: "Můj příjem"
+ HOLDING_TAXES_TOOLTIP_PLAYER: "Tvůj celkový [tax|E] příjem" # todo: CHANGED (predtym: Můj příjem)
  HOLDING_TAXES_TOOLTIP_TOTAL: "Celková [Concept('tax','daň')|E]"
  HOLDING_LEVIES_TOOLTIP_HEADER: "#T Odvedenci#!"
  HOLDING_LEVIES_TOOLTIP_PLAYER: "Moji [Concept('levies','odvedenci')|E]"
@@ -141,6 +141,7 @@
  BUILDING_GARRISON: "[Concept('garrison','Posádka')|E]: @garrison_icon!$VALUE|+=$"
  BUILDING_GARRISON_REINFORCEMENT_FACTOR: "[Concept('garrison_reinforcement','Doplňování posádky')|E]: @garrison_icon!$VALUE|+=0%$"
  ALREADY_CONSTRUCTING: "@alert_icon! #alert_trial Každá [Concept('holding','država')|E] může v jednu chvíli stavět pouze jednu [Concept('building','budovu')|E] nebo [Concept('district','okrsek')|E]#!" # todo: CHANGED (predtym: @warning_icon! X V tomto baronství již probíhá stavba !)
+ ALREADY_CONSTRUCTING_DOMICILE: "@alert_icon! #alert_trial Každý [domicile|E] může současně stavět pouze jednu [domicile_building|E]#!" # todo: NEW TRANSLATION
  ABORT_BUILDING_CONFIRM_TITLE: "Přerušit stavbu"
  ABORT_BUILDING_CONFIRM: "Přerušení této stavby vrátí náklady a umožní zde postavit jinou budovu."
  ABORT_BUILDING_CONFIRM_ACCEPT: "Přerušit"
@@ -153,8 +154,8 @@
  REPLACE_DISTRICT_PROMPT: "#X @warning_icon! Stávající okrsek i všechny budovy v něm budou zničeny bez jakékoli náhrady#!" # todo: NEW TRANSLATION
  NO_POTENTIAL_BUILDINGS_WARNING: "#X @warning_icon! V tomto slotu momentálně nejsou dostupné žádné budovy ke stavbě#!" # todo: CHANGED (predtym: X V tomto slotu momentálně nejsou dostupné žádné budovy ke stavbě !)
  NO_POTENTIAL_DISTRICTS_WARNING: "#X @warning_icon! V tuto chvíli v tomto místě nelze postavit žádné dostupné okrsky#!" # todo: NEW TRANSLATION
- DISTRICT_TOO_LOW_LEVEL: "#X @warning_icon!Hlavní [Concept('building','budova')|E] musí být alespoň na úrovni $REQUIRED_LEVEL|V$#! #weak (Současná úroveň: $DISTRICT_LEVEL$)#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- BUILDING_DISTRICT_LEVEL_REQUIREMENT: "@warning_icon!Hlavní [Concept('building','budova')|E] musí být na úrovni [GUIPotentialBuildingItem.GetDistrictLevelRequirement|V]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ DISTRICT_TOO_LOW_LEVEL: "#X @warning_icon!Hlavní [Concept('building','budova')|E] musí být alespoň na úrovni $REQUIRED_LEVEL|V$#! #weak (Současná úroveň: $DISTRICT_LEVEL$)#!" # todo: CHANGED MINOR
+ BUILDING_DISTRICT_LEVEL_REQUIREMENT: "@warning_icon!Hlavní [Concept('building','budova')|E] musí být na úrovni [GUIPotentialBuildingItem.GetDistrictLevelRequirement|V]" # todo: CHANGED MINOR
  FUTURE_POSSIBLE_BUILDINGS: "Budoucí možné budovy" # todo: NEW TRANSLATION
  SET_COUNTY_CAPITAL_CONFIRM_TITLE: "Přesunout [Concept('county_capital','hlavní sídlo hrabství')|E]"
  SET_COUNTY_CAPITAL_CONFIRM: "[TITLE.GetName] bude nové hlavní sídlo hrabství.\n\nNěkteré budovy [CZPrepV(TITLE_2.GetNameNoTooltip)] [TITLE_2.Custom('CZ_LandedName_L')] se mohou stát neaktivními." # todo: CONCEPT CASE
@@ -309,6 +310,11 @@
  BUILDING_EFFECT_COUNTY_HOLDER_CHARACTER_HEADER: "#low Držitel tohoto hrabství:#!"
  BUILDING_EFFECT_DUCHY_CAPITAL_HEADER: "#low Všechny državy v tomto vévodství:#!"
  BUILDING_EFFECT_MARKET_HEADER: "#low [Concept('profit_routes','Výnosné trasy')|E] tohoto trhu:#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ BUILDING_MARKET_EFFECTS: "Účinky na $game_concept_merchants$" # todo: NEW TRANSLATION
+ BUILDING_MARKET_EFFECTS_AFFECTED_MERCHANTS: "Ovlivňuje každého [merchant|E] obchodujícího na trhu [Province.GetTitle.GetTradeMarket.GetName|l]\n" # todo: NEW TRANSLATION
+ BUILDING_MARKET_EFFECTS_TOOLTIP: "#T $BUILDING_MARKET_EFFECTS$#!\n[AddLocalizationIf( Province.GetTitle.GetTradeMarket.IsValid, 'BUILDING_MARKET_EFFECTS_AFFECTED_MERCHANTS' )][BuildingType.GetMarketEffectDescriptionAtProvince( GetPlayer.Self, Province.Self )]" # todo: NEW TRANSLATION
+ BUILDING_TYPE_MARKET_EFFECTS_TOOLTIP: "#T $BUILDING_MARKET_EFFECTS$#!\n[BuildingType.GetMarketEffectDescription( GetPlayer.Self )]" # todo: NEW TRANSLATION
+ BUILDING_NEED_MARKET_EFFECTS_TOOLTIP: "#T $BUILDING_MARKET_EFFECTS$#!\n[AddLocalizationIf( Province.GetTitle.GetTradeMarket.IsValid, 'BUILDING_MARKET_EFFECTS_AFFECTED_MERCHANTS' )][GUIBuildingNeedItem.GetPerLevelMarketEffectDescription( Character.Self )]" # todo: NEW TRANSLATION
  BUILDING_CONSTRUCTION_COMPLETE_EFFECT_HEADER: "#low Po dokončení stavby:#!\n"
  BUILDING_UPGRADE_VIA_GREAT_PROJECT: "#v To ti umožní naplánovat [Concept('great_project','velký projekt')|E] „$ProjectName$“#!"
  CONSTRUCT_BUILDING_PLAN_EXPANSION: "Naplánovat rozšíření"
@@ -369,10 +375,10 @@
  HOLDING_VIEW_FAITH_LABEL: "[Concept('faith','Víra')|E]:"
  HOLDING_VIEW_RITE_LABEL: "[Concept('rite','ritus')|EU]:"
  HOLDING_VIEW_SUPPLY_VALUE: "[HoldingView.GetSupplyLimit|k]" # todo: NEW TRANSLATION
- HOLDING_VIEW_CURRENT_FOOD_SUPPLY: "[SelectLocalization( GreaterThan_int32( Holding.GetFoodRequirement, '(int32)0' ), 'HOLDING_VIEW_CURRENT_FOOD_SUPPLY_ACTIVE', 'HOLDING_VIEW_CURRENT_FOOD_SUPPLY_EMPTY' )]" # todo: NEW TRANSLATION
  HOLDING_VIEW_FOOD_SUPPLY_BELOW_MAX: "@alert_icon!#alert_trial Chybí $game_concept_food_supply$!#!\n#weak Základní hodnota $game_concept_settlement_size$ se snižuje#!" # todo: NEW TRANSLATION
- HOLDING_VIEW_CURRENT_FOOD_SUPPLY_ACTIVE: "Zásoby potravin: [Holding.GetFoodSupply|V]/[Holding.GetFoodRequirement]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- HOLDING_VIEW_CURRENT_FOOD_SUPPLY_EMPTY: "Zásoby potravin: 0/0" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ HOLDING_VIEW_FOOD_SUPPLY_VALUE: "[SelectLocalization( GreaterThan_int32( Holding.GetFoodRequirement, '(int32)0' ), 'HOLDING_VIEW_FOOD_SUPPLY_VALUE_ACTIVE', 'HOLDING_VIEW_FOOD_SUPPLY_VALUE_EMPTY' )]" # todo: NEW TRANSLATION
+ HOLDING_VIEW_FOOD_SUPPLY_VALUE_ACTIVE: "[Holding.GetFoodSupply|V]/[Holding.GetFoodRequirement]" # todo: NEW TRANSLATION
+ HOLDING_VIEW_FOOD_SUPPLY_VALUE_EMPTY: "0/0" # todo: NEW TRANSLATION
  HOLDING_VIEW_FOOD_SUPPLY_HEADER: "Zásoby potravin v državě" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  HOLDING_VIEW_FOOD_SUPPLY: "#S Celkový $game_concept_food_supply$#!" # todo: NEW TRANSLATION
  HOLDING_VIEW_FOOD_REQUIREMENT: "#S Celková potřeba jídla#!" # todo: NEW TRANSLATION
@@ -427,14 +433,15 @@
  COUNTY_PRODUCTION_EXPLOITATIVE_ACCESS: "@trade_monopoly_exploitative!#H [TradeMarket.GetTradeBalanceForGood( TradeGoodType.Self ).GetTotalProduction|1^]#! #weak k dispozici k odebrání#!" # todo: NEW TRANSLATION
  COUNTY_PRODUCTION_EXPLOITATIVE_ACCESS_TT: "#T [Concept('exploitative_monopoly','Vykořisťovatelský monopol')|E]#!\nTvůj [Concept('monopoly','monopol')|E] umožňuje tvým [Concept('trade_routes','obchodními trasami')|E] nakupovat [Concept('production','produkce')|E] zboží [TradeGoodType.GetName] v [TradeMarket.GetNameNoTooltip] dříve, než je uspokojena jakákoli místní [Concept('need','potřeba')|E]." # todo: NEW TRANSLATION # todo: CONCEPT CASE
  COUNTY_PRODUCTION_BREAKDOWN_TITLE: "[Concept('production','Produkce')|E] zboží [TradeGoodType.GetNameNoTooltip] v hrabství [County.GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- DISTRICT_NEEDS_TOOLTIP_HEADER: "Potřeby budovu" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- DISTRICT_PRODUCTION_TOOLTIP_HEADER: "Produkce $game_concept_trade_good$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ DISTRICT_NEEDS_TOOLTIP_HEADER: "Všechny potřeby budov $game_concept_building$ $game_concept_needs$" # todo: CHANGED (predtym: Potřeby budovu)
+ DISTRICT_PRODUCTION_TOOLTIP_HEADER: "Celková produkce $game_concept_trade_good$ $game_concept_production$" # todo: CHANGED (predtym: Produkce $game_concept_trade_good$)
  DISTRICT_PRODUCTION_BREAKDOWN_TITLE: "[Concept('production','Produkce')|E] zboží [TradeGoodType.GetNameNoTooltip] v okrsku [District.GetType.GetNameNoTooltip]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  HOLDING_VIEW_PRODUCTION_AMOUNT: "[GUIProductionItem.GetAmount|-+0]" # todo: NEW TRANSLATION
  HOLDING_VIEW_DISTRICT_EFFECTS: "Všechny aktivní účinky:" # todo: NEW TRANSLATION
  BUILDING_SLOTS: "Stavební sloty: $VALUE|V$\n" # todo: NEW TRANSLATION
  BUILDING_SLOTS_FROM_PROVINCE: "Z provincie" # todo: NEW TRANSLATION
  BUILDING_SLOTS_FROM_PRIMARY_BUILDING: "Z hlavní budovy" # todo: NEW TRANSLATION
+ BUILDING_SLOTS_MAX: "Maximální počet stavebních slotů je omezen na $NUM|V$" # todo: NEW TRANSLATION
  BUILDING_NEED_AMOUNT: "[GUIBuildingNeedItem.GetCurrentlyConsumedAmount|V1^]/[GUIBuildingNeedItem.GetMaxNeededAmount|1^]" # todo: NEW TRANSLATION
  BUILDING_NEED_AMOUNT_AVAILABLE: "[GUIBuildingNeedItem.GetAvailableAmount|V1^]/[GUIBuildingNeedItem.GetMaxNeededAmount|1^]" # todo: NEW TRANSLATION
  BUILDING_NEED_AMOUNT_MAX_ONLY: "[GUIBuildingNeedItem.GetMaxNeededAmount|V1^]" # todo: NEW TRANSLATION
@@ -488,5 +495,7 @@
  DISTRICT_TT_CLICK_TO_SELECT: "Kliknutím vyberete" # todo: NEW TRANSLATION
  DISTRICT_TT_CLICK_AND_DRAG_PRIORITY: "Kliknutím a tažením změníte prioritu" # todo: NEW TRANSLATION
  HOLDING_BUILDING_CAN_UPGRADE_NOW: "#T Lze nyní vylepšit#!" # todo: NEW TRANSLATION
- HOLDING_DISTRICT_CAN_CONSTRUCT_BUILDING_NOW: "#I V tomto obvodu lze postavit novou budovu#!" # todo: NEW TRANSLATION
- HOLDING_DISTRICT_CAN_UPGRADE_BUILDING_NOW: "#I V tomto obvodu lze vylepšit budovu#!" # todo: NEW TRANSLATION
+ HOLDING_DISTRICT_CAN_CONSTRUCT_BUILDING_NOW: "#I V tomto obvodu je možná nová výstavba#!" # todo: CHANGED (predtym: I V tomto obvodu lze postavit novou budovu !)
+ HOLDING_DISTRICT_CAN_UPGRADE_BUILDING_NOW: "#I V tomto obvodu je možné vylepšení#!" # todo: CHANGED (predtym: I V tomto obvodu lze vylepšit budovu !)
+ HOLDING_RECOMMENDED_CONSTRUCTION_HERE: "#I Doporučená stavba#!" # todo: NEW TRANSLATION
+ HOLDING_RECOMMENDED_CONSTRUCTION: "#I Doporučená stavba#!" # todo: NEW TRANSLATION

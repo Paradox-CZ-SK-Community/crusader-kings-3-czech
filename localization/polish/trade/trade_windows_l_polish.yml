@@ -15,17 +15,30 @@
  TRADE_ROUTE_PLANNER_LENGTH_LABEL: "Délka [Concept('trade_route_length','délka obchodní trasy')|E]:" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  TRADE_ROUTE_PLANNER_LENGTH_CURRENT_VALUE: "[TradeRoutePlanner.GetCurrentRouteLength|V0]" # todo: NEW TRANSLATION
  TRADE_ROUTE_PLANNER_LENGTH_MAX_VALUE: "/[TradeRoutePlanner.GetMaxTradeRouteLength|V0]" # todo: NEW TRANSLATION
- TRADE_ROUTE_PLANNER_ROADS_LABEL: "Průměrná [Concept('road_tier','úroveň silnice')|E]: #underline [TradeRoutePlanner.GetAverageRoadTier|V0]#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  TRADE_ROUTE_PLANNER_ROAD_BONUS_NONE: "#weak Tyto cesty neposkytují žádný bonus#!" # todo: NEW TRANSLATION
  TRADE_ROUTE_PLANNER_MAX_LENGTH_BREAKDOWN_TITLE: "Maximální [Concept('trade_route_length','délka obchodní trasy')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  TRADE_ROUTE_PLANNER_CURRENT_LENGTH_BREAKDOWN_TITLE: "Aktuální délka obchodní trasy" # todo: NEW TRANSLATION
  TRADE_ROUTE_PLANNER_LENGTH_ROADS_HEADER: "Použité cesty" # todo: NEW TRANSLATION
  TRADE_ROUTE_PLANNER_LENGTH_PATH_HEADER: "Provincie na trase" # todo: NEW TRANSLATION
  TRADE_ROUTE_PLANNER_LENGTH_PATH_BRANCH: "Nová odbočka" # todo: NEW TRANSLATION
- TRADE_ROUTE_PLANNER_ROADS_TOOLTIP: "#T Průměrná [Concept('road_tier','úroveň silnice')|E]: [TradeRoutePlanner.GetAverageRoadTier|V0]#!\n[TradeRoutePlanner.GetRoadsDescription]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- TRADE_ROUTE_PLANNER_ROADS_TIER_HEADER: "\n#S Cesty úrovně $TIER|V0$#!" # todo: NEW TRANSLATION
+ TRADE_ROUTE_PLANNER_ROADS_TOOLTIP: "#T Bonus za silnice na trase#!\n[TradeRoutePlanner.GetRoadsDescription]" # todo: CHANGED (predtym: T Průměrná [Concept('road_tier','úroveň silnice')|E]: [TradeRoutePlanner.GetAverageRoadTier|V0] !\n[TradeRoutePlanner.Ge)
+ TRADE_ROUTE_PLANNER_ROADS_BONUS_HEADER: "\n#S Bonus ze [Concept('roads','silnic')|E] podél trasy#!" # todo: NEW TRANSLATION
  ROAD_NAME: "$FromMarket$ až $ToMarket$" # todo: NEW TRANSLATION
  ROAD_EFFECTS_TRADE_ROUTE: "#S Účinek na [Concept('route','trasu')|E]#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ ROAD_EFFECTS_BARONY_HEADER: "#low V každém baronství#!" # todo: NEW TRANSLATION
+ ROAD_EFFECTS_TRADE_ROUTE_HEADER: "#low Podél každé obchodní trasy#!" # todo: NEW TRANSLATION
+ ROAD_EFFECTS_NONE: "#weak Žádné účinky#!" # todo: NEW TRANSLATION
+ ROAD_TIER_NAME: "Úroveň $TIER$" # todo: NEW TRANSLATION
+ ROAD_TIER_RULES: "Potřebuje alespoň #V 1#! obchodní trasu, aby nechátrala, a po $DURATION$ se zlepší, nebo ihned při dosažení $THRESHOLD|V$ [Concept('trade_routes','obchodních tras')|E]" # todo: NEW TRANSLATION
+ ROAD_TIER_RULES_LOWEST: "Potřebuje alespoň #V 1#! obchodní trasu, aby se po $DURATION$ zlepšila, nebo se zlepší ihned při dosažení $THRESHOLD|V$ [Concept('trade_routes','obchodních tras')|E]" # todo: NEW TRANSLATION
+ ROAD_TIER_RULES_HIGHEST: "Potřebuje alespoň #V 1#! obchodní trasu, aby nechátrala" # todo: NEW TRANSLATION
+ ROAD_TIER_TOOLTIP_TITLE: "Silnice úrovně [RoadTier.GetTier]" # todo: NEW TRANSLATION
+ ROAD_TOOLTIP_TIER: "[road_tier_short|E] [Road.GetTier|V]/[Road.GetMaxTier]" # todo: NEW TRANSLATION
+ ROAD_TOOLTIP_ACTIVE_TRADE_ROUTES: "#S Aktivní [Concept('trade_routes','obchodní trasy')|E]: [Road.GetTradeRouteCount|V]#!" # todo: NEW TRANSLATION
+ ROAD_TOOLTIP_IMPROVING: "@change_up_good_1! #P Zlepšuje se#! na [Road.GetTierLink( Add_int32( Road.GetTier, '(int32)1' ) )] za [Road.GetTimeUntilTierChange]" # todo: NEW TRANSLATION
+ ROAD_TOOLTIP_DETERIORATING: "@change_down_bad_1! #N Chátrá#! na [Road.GetTierLink( Subtract_int32( Road.GetTier, '(int32)1' ) )] za [Road.GetTimeUntilTierChange]" # todo: NEW TRANSLATION
+ ROAD_TOOLTIP_OTHER_ROADS_HEADER: "#S Ostatní [Concept('roads','silnice')|E] v $BARONY$#!" # todo: NEW TRANSLATION
+ ROAD_TOOLTIP_OTHER_ROAD: "$EFFECT_LIST_BULLET$$NAME$ (úroveň $TIER|V$)" # todo: NEW TRANSLATION
  TRADE_ROUTE_PLANNER_NO_MARKETS_ADDED: "#weak Přidejte obchodní trh a zobrazí se zde informace#!" # todo: NEW TRANSLATION
  TRADE_ROUTE_PLANNER_MARKET_STOP_HINT: "Kliknutím přidáte trh na trasu jako zastávku nebo jej z ní odeberete\nK zahájení obchodu potřebujete jeden trh s přebytkem a druhý s nedostatkem" # todo: NEW TRANSLATION
  TRADE_ROUTE_GOODS_HEADER: "Přepravované [Concept('goods','zboží')|E]: [GetDataModelSize(TradeRouteDraft.GetTradeGoods)|V]/[TradeRoutePlanner.GetMaxTradeGoodsOnRoute]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
@@ -33,6 +46,8 @@
  CARRIED_GOODS_BAR_SEGMENT_TOOLTIP: "[TradeRouteDraft.GetPurchasedAmountOfGood( TradeGoodType.Self )|V1^] $TRADE_GOODS_UNITS_OF_TYPE$" # todo: NEW TRANSLATION
  TRADE_ROUTE_PLANNER_EXPECTED_PROFIT_IN_MARKET: "[gold_i][TradeRouteDraft.GetProfitInMarket( TradeMarket.Self )|+=3]" # todo: NEW TRANSLATION
  TRADE_ROUTE_PLANNER_EXPECTED_PROFIT: "@gold_icon! [TradeRouteDraft.GetTotalExpectedProfit|+=2]" # todo: NEW TRANSLATION
+ TRADE_ROUTE_PLANNER_DRAFT_PROFIT_LABEL: "[SelectLocalization( And( TradeRoutePlanner.IsEditingTradeRoute, Not( TradeRouteDraft.ContainsChangesFromSource ) ), 'TRADE_ROUTE_PLANNER_PROJECTED_PROFIT_LABEL', 'TRADE_ROUTE_PLANNER_EXPECTED_PROFIT_LABEL' )]" # todo: NEW TRANSLATION
+ TRADE_ROUTE_PLANNER_PROJECTED_PROFIT_LABEL: "Zisk v příštím měsíci" # todo: NEW TRANSLATION
  TRADE_ROUTE_PLANNER_EXPECTED_PROFIT_LABEL: "Očekávaný zisk" # todo: NEW TRANSLATION
  TRADE_ROUTE_PLANNER_EXPECTED_PROFIT_BREAKDOWN_TITLE: "Očekávaný zisk" # todo: NEW TRANSLATION
  TRADE_ROUTE_PLANNER_EXPECTED_PROFIT_BREAKDOWN_MARKET: "[TradeMarket.GetName]" # todo: NEW TRANSLATION
@@ -56,7 +71,14 @@
  TRADE_ROUTE_PLANNER_ROUTE_NEEDS_YOUR_HOLDINGS_TT: "#T $MARKET_WINDOW_PLAYER_HOLDINGS$#!\n#i Kliknutím zobrazíte pouze [Concept('holdings','državy')|E] držené vámi nebo [Concept('barons','baroni')|E] přímo podřízenými vám#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  TRADE_ROUTE_PLANNER_ROUTE_NEEDS_GAIN: "[TradeNeedGoodAmount.GetAmount|1^]" # todo: NEW TRANSLATION
  TRADE_ROUTE_PLANNER_ROUTE_NEEDS_LOSS: "#W [TradeNeedGoodAmount.GetAmount|1^]#!" # todo: NEW TRANSLATION
- TRADE_ROUTE_PLANNER_ROUTE_NEEDS_ROW_TT: "#T $TRADE_ROUTE_PLANNER_ROUTE_NEEDS_TITLE$#!\nPotřeby: #trade_need [TradeNeedColumn.GetUnmetNeed|1^]#!\nPotřeby pokryté touto trasou: [GetColoredValueString( TradeNeedColumn.GetCoveredByDraft, 'trade', '(int32)1' )]\nNepokryté potřeby: #trade_need [TradeNeedColumn.GetRemainingNeed|1^]#!" # todo: NEW TRANSLATION
+ TRADE_ROUTE_PLANNER_ROUTE_NEEDS_COVERED: "#V [TradeNeedColumn.GetCoveredByDraft|1^]#!/[TradeNeedColumn.GetUnmetNeed|1^]" # todo: NEW TRANSLATION
+ TRADE_ROUTE_PLANNER_ROUTE_NEEDS_COVERED_LOSS: "#W [TradeNeedColumn.GetCoveredByDraft|1^]#!/[TradeNeedColumn.GetUnmetNeed|1^]" # todo: NEW TRANSLATION
+ TRADE_ROUTE_PLANNER_ROUTE_NEEDS_GOOD_TITLE: "Potřeby [TradeRouteNeed.GetNameNoTooltip] jsou naplněny" # todo: NEW TRANSLATION
+ TRADE_ROUTE_PLANNER_ROUTE_NEEDS_AMOUNTS: "Potřeby: #trade_need [TradeNeedColumn.GetUnmetNeed|1^]#!\nTato trasa pokrývá potřeby v množství: [GetColoredValueString( TradeNeedColumn.GetCoveredByDraft, 'trade', '(int32)1' )]\nNeuspokojené potřeby: #trade_need [TradeNeedColumn.GetRemainingNeed|1^]#!" # todo: NEW TRANSLATION
+ TRADE_ROUTE_PLANNER_ROUTE_NEEDS_GOODS_HEADER: "Uspokojené potřeby podle zboží" # todo: NEW TRANSLATION
+ TRADE_ROUTE_PLANNER_ROUTE_NEEDS_EFFECTS_HEADER: "Ovlivněné budovy" # todo: NEW TRANSLATION
+ TRADE_ROUTE_PLANNER_ROUTE_NEEDS_EFFECT_GAINED: "#high;L $BUILDING$#!" # todo: NEW TRANSLATION
+ TRADE_ROUTE_PLANNER_ROUTE_NEEDS_EFFECT_LOST: "#N;L $BUILDING$#!" # todo: NEW TRANSLATION
  CREATE_TRADE_ROUTE_CONFIRM_LABEL: "Vytvořit obchodní trasu" # todo: NEW TRANSLATION
  CREATE_TRADE_ROUTE_CONFIRM_TT: "#T $CREATE_TRADE_ROUTE_CONFIRM_LABEL$#!\nZřídit [TradeRouteDraft.GetName|l]. [ConcatIfNeitherEmpty('\n\n#bold Nastane:\n#!', TradeRoutePlanner.GetConfirmTradeRouteEffects)]" # todo: NEW TRANSLATION
  EDIT_TRADE_ROUTE_CONFIRM_LABEL: "Potvrdit změny" # todo: NEW TRANSLATION
@@ -64,7 +86,7 @@
  EDIT_TRADE_ROUTE_PRIMARY_GOOD_CHANGE_WARNING: "\n\n@warning_icon! #warning Změna [Concept('primary_good','hlavní komodita')|E] vynuluje dobu, po kterou je tato [Concept('trade_route','obchodní trasa')|E] v provozu, a odstraní [Concept('modifier','modifikátor')|E] [GetModifier( 'gdp_trade_route_maturity_modifier' ).GetNameWithTooltip]#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  edit_trade_route_cost_route_age: "10 prestiže za každý rok, kdy tato obchodní trasa fungovala se současným hlavním druhem zboží" # todo: NEW TRANSLATION
  EDIT_TRADE_ROUTE_LABEL: "Změnit" # todo: NEW TRANSLATION
- EDIT_TRADE_ROUTE_TT: "Změnit [Concept('trade_route','obchodní trasa')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ EDIT_TRADE_ROUTE_TT: "#T Změnit [Concept('trade_route','obchodní trasu')|E]#!" # todo: CHANGED (predtym: Změnit [Concept('trade_route','obchodní trasa')|E])
  TRADE_ROUTE_ADD_GOOD_SLOT_TT: "Další [Concept('good','zboží')|E] lze přidat změnou trasy" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  TRADE_ROUTE_ADD_GOOD_SLOT_CAPACITY_FULL_TT: "#T Žádná volná kapacita#!\n@warning_icon! #X Uvolněte [Concept('capacity','kapacita')|E], než bude možné na této [Concept('trade_route','obchodní trase')|E] přepravovat další [Concept('good','zboží')|E]#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  TRADE_ROUTE_PLANNER_ADD_GOOD_SLOT_TT: "#T Dostupné místo pro zboží#!\nVyberte [Concept('good','zboží')|E], které chcete přidat na tuto [Concept('trade_route','obchodní trasu')|E]." # todo: NEW TRANSLATION # todo: CONCEPT CASE
@@ -75,9 +97,11 @@
  DISCARD_TRADE_ROUTE_TT: "#T $DISCARD_TRADE_ROUTE_LABEL$#!\nZahodit změny v [TradeRouteDraft.GetName|l]." # todo: NEW TRANSLATION
  TRADE_ROUTE_PLANNER_PRIMARY_GOOD_PROFIT: "@gold_icon![TradeRouteDraft.GetExpectedProfitForGood( TradeGoodType.Self )|+=2]" # todo: NEW TRANSLATION
  TRADE_ROUTE_PLANNER_GOOD_PROFIT: "@gold_icon![TradeRouteDraft.GetExpectedProfitForGood( TradeGoodType.Self )|+=2]" # todo: NEW TRANSLATION
- TRADE_ROUTE_PLANNER_PRIMARY_GOOD_ACTIVE: "[TradeGoodType.GetNameNoTooltip] je aktuální [Concept('primary_good','hlavní komodita')|E].\nObchodováním s tímto zbožím získáte #bold [Concept('trade_expertise','obchodní zkušenost')|E]#! v jeho kategorii.\n\n#i Kliknutím odeberete jako $game_concept_primary_good$.#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ TRADE_ROUTE_PLANNER_PRIMARY_GOOD_ACTIVE: "[TradeGoodType.GetNameNoTooltip] je aktuální [Concept('primary_good','hlavní komodita')|E].\nObchodováním s tímto zbožím získáte #bold [Concept('trade_expertise','obchodní zkušenost')|E]#! v jeho kategorii." # todo: CHANGED (predtym: [TradeGoodType.GetNameNoTooltip] je aktuální [Concept('primary_good','hlavní komodita')|E].\nObchodováním s tímto zbožím)
  TRADE_ROUTE_PLANNER_PRIMARY_GOOD_SELECT: "Vyberte #bold [TradeGoodType.GetNameNoTooltip]#! jako svůj [Concept('primary_good','hlavní komoditu')|E].\n\n#i Hlavní komodita určuje, která obchodní kategorie získá díky této trase [Concept('trade_expertise','obchodní zkušenosti')|E].#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  TRADE_ROUTE_PLANNER_NO_VALID_TRADE: "@warning_icon!#X S [TradeGoodType.GetNameNoTooltip] se nebude obchodovat, protože na [Concept('route','trasu')|E] není současně [Concept('surplus','přebytek')|E] i [Concept('need','potřeba')|E]#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ TRADE_ROUTE_PLANNER_INVALID_ENTREPOT_IMPORTS_TT: "#T Neplatný obchod#!" # todo: NEW TRANSLATION
+ TRADE_ROUTE_PLANNER_INVALID_ENTREPOT_IMPORT_ENTRY: "Nemůžeš dovážet [TradeGoodType.GetName] z [Concept('entrepot','obchodní stanice')|E] v $SOURCE$ do obchodní stanice v $DESTINATION$." # todo: NEW TRANSLATION
  CARRIED_GOOD_DETAILS: "Množství: [TradeRouteDraft.GetPurchasedAmountOfGood( TradeGoodType.Self )|V1^]\nZisk: @gold_icon![TradeRouteDraft.GetExpectedProfitForGood( TradeGoodType.Self )|+=2]" # todo: NEW TRANSLATION
  CARRIED_GOOD_REMOVE: "#I Kliknutím pravým tlačítkem odeberete přepravované [Concept('good','zboží')|E]#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  CARRIED_GOOD_OPEN: "#I Kliknutím vyberete#!" # todo: NEW TRANSLATION
@@ -98,6 +122,7 @@
  CANNOT_CREATE_TRADE_ROUTE_DISTRIBUTION_NOT_BASIC_GOOD: "@warning_icon! #warning Distribuční trasy mohou přepravovat pouze základní obchodní zboží#!" # todo: NEW TRANSLATION
  CANNOT_CREATE_TRADE_ROUTE_DISTRIBUTION_TIER_TOO_LOW: "@warning_icon! #warning [Concept('distribution_route','Zásobovací trasa')|E] ve svém [Concept('realm','panství')|E] může vytvořit pouze [Concept('duke','vévoda')|E] nebo někdo s vyšším titulem#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  CANNOT_CREATE_TRADE_ROUTE_DISTRIBUTION_TOO_MANY_MARKETS: "@warning_icon! #warning Distribuční trasa může propojit pouze #V 2#! [Concept('trade_markets','obchodní trhy')|E]#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ CANNOT_CREATE_TRADE_ROUTE_DISTRIBUTION_TOO_FEW_MARKETS: "@warning_icon! #warning [Concept('distribution_route','distribuční trasa')|E] vyžaduje alespoň #V 2#! [Concept('trade_markets','obchodní trhy')|E] ve tvém [Concept('realm','panství')|E]#!" # todo: NEW TRANSLATION
  TRADE_ROUTE_PLANNER_DISTRIBUTION_GOODS_AUTOMATIC: "@warning_icon! #warning Distribuční trasa přepravuje každé dostupné základní obchodní zboží, jehož výběr probíhá automaticky#!" # todo: NEW TRANSLATION
  CANNOT_CREATE_TRADE_ROUTE_NO_FOCUS_GOOD: "@warning_icon! #warning Nebylo vybráno žádné zaměření na [Concept('good','zboží')|E]#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  CANNOT_CREATE_TRADE_ROUTE_UNPAIRED_GOODS: "@warning_icon! #warning Některé převážené [Concept('goods','zboží')|E] nemají na současné [Concept('route','trasu')|E] platný pár [Concept('surplus','přebytek')|E]–[Concept('need','potřeba')|E]#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
@@ -148,6 +173,7 @@
  TRADE_MARKETS_MAPMODE_TT_PLANNER_REMOVE: "#I Kliknutím levým tlačítkem odeberete tento [Concept('trade_market','obchodní trh')|E] z [Concept('trade_route','obchodní trasy')|E]#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  TRADE_MARKETS_MAPMODE_TT_PLANNER_RIGHT_CLICK: "#I Kliknutím pravým tlačítkem otevřete okno [Concept('trade_market','obchodní trh')|E]#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  CANNOT_EDIT_CONTRACT_TRADE_ROUTE: "Tato [Concept('trade_route','obchodní trasa')|E] je vázána smlouvou a nelze ji upravovat" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ CANNOT_EDIT_CONTRACT_TRADE_ROUTE_TT: "$EDIT_TRADE_ROUTE_TT$\n$CANNOT_EDIT_CONTRACT_TRADE_ROUTE$" # todo: NEW TRANSLATION
  TRADE_ROUTE_COMMISSIONED_BY: "[Concept('merchant_patron','Patron')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  TRADE_ROUTE_COMMISSION_EXPIRES_ON: "Platnost skončí [TradeRoute.GetCommissionExpirationDate.GetStringShort]" # todo: NEW TRANSLATION
  TRADE_ROUTE_COMMISSION_ENDS_IN: "Skončí za [TradeRoute.GetCommissionTimeRemaining]" # todo: NEW TRANSLATION
@@ -169,6 +195,7 @@
  TRADE_INCOME_FROM_TOLLS: "Příjmy z [Concept('market_tolls','tržních cel')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  TOLL_INCOME_FROM_MARKET: "Z trhu [TradeMarket.GetName]" # todo: NEW TRANSLATION
  BASE_TOLL_INCOME: "Základní příjem" # todo: NEW TRANSLATION
+ OTHER_TRADE_ROUTES_EXCESS_LABEL: "Ostatní [Concept('trade_routes','obchodní trasy')|E] ($EXCESS_COUNT$)" # todo: NEW TRANSLATION
  TOLL_INCOME_TAX_MOD: "Z [Concept('modifiers','modifikátorů')|E] [Concept('commerce_tax','obchodní daně')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  ROUTE_OWNER_TOLL: "[TollLevel.GetRouteOwnerTollRate|N%0]" # todo: NEW TRANSLATION
  MARKET_OWNER_TOLL: "[TollLevel.GetMarketOwnerTollRate|P%0]" # todo: NEW TRANSLATION
@@ -401,8 +428,13 @@
  TRADE_ROUTE_PLANNER_DISTRIBUTION_CARRIED_GOODS: "Přepravované [Concept('goods','zboží')|E]" # todo: NEW TRANSLATION
  TRADE_ROUTE_PLANNER_NO_PROFIT_GOODS: "Nenalezeno žádné [Concept('goods','zboží')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  TRADE_ROUTE_PLANNER_NO_MARKETS_FOR_RECOMMENDATIONS: "Přidej [Concept('market','trh')|E], aby se zobrazila doporučení" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- TRADE_ROUTE_PLANNER_MORE_TRADABLE_GOODS: "Další [Concept('goods','zboží')|E] obchodovatelné na této [Concept('route','trase')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- MORE_TRADABLE_GOODS_TOOLTIP: "#T [TradeGoodType.GetNameNoTooltip]#!\nOčekává se, že obchodování s [RecommendedGood.GetTradeableAmount|V1^] $TRADE_GOODS_UNITS_OF_TYPE$ napříč [Concept('markets','trhy')|E] na této trase vynese @gold_icon![RecommendedGood.GetProfit|2=+]\n\n#I Kliknutím budeš na této trase přepravovat [TradeGoodType.GetNameNoTooltip]#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ TRADE_ROUTE_PLANNER_MORE_TRADABLE_GOODS: "Jiné [Concept('goods','zboží')|E] obchodovatelné na této [Concept('route','trase')|E]" # todo: CHANGED (predtym: Další [Concept('goods','zboží')|E] obchodovatelné na této [Concept('route','trase')|E])
+ TRADE_ROUTE_PLANNER_MORE_TRADABLE_GOODS_INSTRUCTION: "[SelectLocalization( TradeRoutePlanner.HasTradeGoodToReplace, 'TRADE_ROUTE_PLANNER_MORE_TRADABLE_GOODS_REPLACE', 'TRADE_ROUTE_PLANNER_MORE_TRADABLE_GOODS_ADD' )]" # todo: NEW TRANSLATION
+ TRADE_ROUTE_PLANNER_MORE_TRADABLE_GOODS_REPLACE: "Nahradí [TradeRoutePlanner.GetTradeGoodToReplace.GetName] jedním z těchto $game_concept_goods$" # todo: NEW TRANSLATION
+ TRADE_ROUTE_PLANNER_MORE_TRADABLE_GOODS_ADD: "Přidá toto $game_concept_goods$ na [Concept('route','trasu')|E]" # todo: NEW TRANSLATION
+ MORE_TRADABLE_GOODS_TOOLTIP: "#T [TradeGoodType.GetNameNoTooltip]#!\nOčekává se, že obchodování s [RecommendedGood.GetTradeableAmount|V1^] $TRADE_GOODS_UNITS_OF_TYPE$ napříč [Concept('markets','trhy')|E] na této trase vynese @gold_icon![RecommendedGood.GetProfit|2=+]\n\n#I [SelectLocalization( TradeRoutePlanner.HasTradeGoodToReplace, 'MORE_TRADABLE_GOODS_CLICK_REPLACE', 'MORE_TRADABLE_GOODS_CLICK_ADD' )]#!" # todo: CHANGED (predtym: T [TradeGoodType.GetNameNoTooltip] !\nOčekává se, že obchodování s [RecommendedGood.GetTradeableAmount|V1^] $TRADE_GOODS)
+ MORE_TRADABLE_GOODS_CLICK_ADD: "Kliknutím bude tato trasa přepravovat [RecommendedGood.GetTradeGoodType.GetNameNoTooltip]" # todo: NEW TRANSLATION
+ MORE_TRADABLE_GOODS_CLICK_REPLACE: "Kliknutím bude tato trasa přepravovat [RecommendedGood.GetTradeGoodType.GetNameNoTooltip] místo [TradeRoutePlanner.GetTradeGoodToReplace.GetNameNoTooltip]" # todo: NEW TRANSLATION
  TRADE_ROUTE_PLANNER_BEST_TRADES: "@debug_icon! #D Nejvýhodnější obchody v dosahu#!" # todo: NEW TRANSLATION
  BEST_TRADES_TOOLTIP: "[SelectLocalization( RecommendedGood.HasExtraStopMarket, 'BEST_TRADES_TOOLTIP_EXTRA_STOP', 'BEST_TRADES_TOOLTIP_PAIR' )]" # todo: NEW TRANSLATION
  BEST_TRADES_TOOLTIP_EXTRA_STOP: "[SelectLocalization( RecommendedGood.IsExtraStopSell, 'BEST_TRADES_TOOLTIP_EXTRA_SELL', 'BEST_TRADES_TOOLTIP_EXTRA_BUY' )]" # todo: NEW TRANSLATION
@@ -462,7 +494,7 @@
  TRADE_WINDOW_TRADE_EXPERIENCE: "Obchodní odbornost" # todo: NEW TRANSLATION
  TRADE_WINDOW_TRADE_EXPERIENCE_FOR_NEXT_LEVEL: "[SelectLocalization( TradeGoodCategory.IsActivelyTradedGood( Character.Self ), 'TRADE_WINDOW_TRADE_EXPERIENCE_PROGRESS', 'TRADE_WINDOW_TRADE_EXPERIENCE_NO_ROUTE')]" # todo: NEW TRANSLATION
  TRADE_WINDOW_TRADE_EXPERIENCE_PROGRESS: "[SelectLocalization( TradeGoodCategory.IsMaxLevel( Character.Self ), 'TRADE_WINDOW_TRADE_EXPERIENCE_AT_MAX_LEVEL', 'TRADE_WINDOW_TRADE_EXPERIENCE_MONTHS_REMAINING')]" # todo: NEW TRANSLATION
- TRADE_WINDOW_TRADE_EXPERIENCE_MONTHS_REMAINING: "#weak Další úrovně dosáhneš za [TradeGoodCategory.GetPredictedTimeForNextLevel( Character.Self )] měsíců#!" # todo: NEW TRANSLATION
+ TRADE_WINDOW_TRADE_EXPERIENCE_MONTHS_REMAINING: "#weak Další úrovně dosáhneš za [GetGameTimeDifferenceForDiffMonths( TradeGoodCategory.GetPredictedTimeForNextLevel( Character.Self ), '(bool)no' )]#!" # todo: CHANGED (predtym: weak Další úrovně dosáhneš za [TradeGoodCategory.GetPredictedTimeForNextLevel( Character.Self )] měsíců !)
  TRADE_WINDOW_TRADE_EXPERIENCE_AT_MAX_LEVEL: "#weak Maximální odbornost#!" # todo: NEW TRANSLATION
  TRADE_WINDOW_TRADE_EXPERIENCE_NO_ROUTE: "[TradeGoodCategory.GetTradeGoodCategoryXpDeclineDesc( Character.Self )]" # todo: NEW TRANSLATION
  TRADE_WINDOW_TRADE_EXPERIENCE_LOSING: "#weak Ztráta odbornosti:#! #N $VALUE$#! měsíčně" # todo: NEW TRANSLATION
@@ -493,7 +525,7 @@
  TRADE_GOOD_WINDOW_FOCUSED_GOOD_TRADE: "[TradeGoodType.GetName|V] — [Concept('market_balances','bilance trhů')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  TRADE_GOOD_WINDOW_FOCUSED_GOOD_PRODUCTION: "[TradeGoodType.GetName|V] — [Concept('production','produkce')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  TRADE_GOOD_WINDOW_NO_FOCUS_GOOD: "Momentálně není vybráno žádné [Concept('trade_good','obchodní zboží')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- TRADE_MARKET_TOOLTIP_OWNER: "[Concept('market_owner','Vlastník trhu')|E]: [TradeMarket.GetLocationTitle.GetHolder.GetUIName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ TRADE_MARKET_TOOLTIP_OWNER: "[Concept('market_owner','Vlastník trhu')|E]: [TradeMarket.GetOwner.GetUIName]" # todo: CHANGED (predtym: [Concept('market_owner','Vlastník trhu')|E]: [TradeMarket.GetLocationTitle.GetHolder.GetUIName])
  TRADE_MARKET_TOOLTIP_CAPITAL: "[Concept('market_capital','Tržní hlavní sídlo')|E]: [TradeMarket.GetLocationTitle.GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  TRADE_MARKET_TOOLTIP_PROSPERITY: "Průměrná [Concept('prosperity','rozkvět')|E]: [TradeMarket.GetAvgProsperity|V0]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  TRADE_MARKET_TOOLTIP_TOLL: "[Concept('market_toll','Tržní clo')|E]: [TradeMarket.GetTollLevel.GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
@@ -503,8 +535,8 @@
  TRADE_MAP_CARD_SELL_AMOUNT: "#trade_need [TradeMarketIcon.GetAccessibleDeficitForFocusedGood|1^]#!#low /[TradeMarketIcon.GetMaxSellForFocusedGood|1^]#!" # todo: NEW TRANSLATION
  TRADE_MAP_CARD_AT_PRICE: "za" # todo: NEW TRANSLATION
  TRADE_MAP_CARD_SET_AS_START: "Vybrat jako výchozí trh" # todo: NEW TRANSLATION
- TRADE_MAP_CARD_DRAFT_ROUTE_BUY_TT: "#T Přebytek na trhu#![SelectLocalization( TradeMarketIcon.IsFocusedGoodBoughtOnOtherPlayerRoute, 'TRADE_MAP_CARD_OTHER_ROUTE_WARNING_ROW', '' )]\n\n[SelectLocalization( TradeMarketIcon.IsPlanningRoute, 'TRADE_MAP_CARD_THIS_ROUTE_BUY', 'TRADE_MAP_CARD_NEW_ROUTE_BUY' )][SelectLocalization( TradeMarketIcon.GetBuyShareForFocusedGood.IsContested, 'TRADE_MAP_CARD_BUY_MARKET_SHARE_ROW', '' )]\n$BULLET$Celkové obchodovatelné množství: [TradeMarketIcon.GetMaxBuyForFocusedGood|V1^][SelectLocalization( TradeMarketIcon.IsBuyLimitedByCapacityForFocusedGood, 'TRADE_MAP_CARD_LIMITED_BY_CAPACITY_ROW', '' )]\n\n$TRADE_PRICE_PER_UNIT$: @gold_icon![TradeMarketIcon.GetBuyPriceForFocusedGood|V3]\nCena za [TradeMarketIcon.GetAccessibleSurplusForFocusedGood|1^] [TradeGoodType.Custom('GetTradeGoodUnitPlural')|U]: @gold_icon![Negate_CFixedPoint( TradeMarketIcon.GetBuyPaymentForFocusedGood )|V2]" # todo: NEW TRANSLATION
- TRADE_MAP_CARD_DRAFT_ROUTE_SELL_TT: "#T Nedostatek na trhu#![SelectLocalization( TradeMarketIcon.IsFocusedGoodSoldOnOtherPlayerRoute, 'TRADE_MAP_CARD_OTHER_ROUTE_WARNING_ROW', '' )]\n\n[SelectLocalization( TradeMarketIcon.IsPlanningRoute, 'TRADE_MAP_CARD_THIS_ROUTE_SELL', 'TRADE_MAP_CARD_NEW_ROUTE_SELL' )][SelectLocalization( TradeMarketIcon.GetSellShareForFocusedGood.IsContested, 'TRADE_MAP_CARD_SELL_MARKET_SHARE_ROW', '' )]\n$BULLET$Celkové obchodovatelné množství: [TradeMarketIcon.GetMaxSellForFocusedGood|V1^][SelectLocalization( TradeMarketIcon.IsSellLimitedByCapacityForFocusedGood, 'TRADE_MAP_CARD_LIMITED_BY_CAPACITY_ROW', '' )]\n\n$TRADE_PRICE_PER_UNIT$: @gold_icon![TradeMarketIcon.GetSellPriceForFocusedGood|V3]\nCena za [TradeMarketIcon.GetAccessibleDeficitForFocusedGood|1^] [TradeGoodType.Custom('GetTradeGoodUnitPlural')|U]: @gold_icon![TradeMarketIcon.GetSellPaymentForFocusedGood|V2]" # todo: NEW TRANSLATION
+ TRADE_MAP_CARD_DRAFT_ROUTE_BUY_TT: "#T Přebytek na trhu#![SelectLocalization( And( TradeMarketIcon.IsPlanningRoute, TradeMarketIcon.IsFocusedGoodBoughtOnOtherPlayerRoute ), 'TRADE_MAP_CARD_OTHER_ROUTE_WARNING_ROW', '' )]\n\n[SelectLocalization( TradeMarketIcon.IsPlanningRoute, 'TRADE_MAP_CARD_THIS_ROUTE_BUY', 'TRADE_MAP_CARD_NEW_ROUTE_BUY' )][SelectLocalization( TradeMarketIcon.GetBuyShareForFocusedGood.IsContested, 'TRADE_MAP_CARD_BUY_MARKET_SHARE_ROW', '' )]\n$BULLET$Celkové obchodovatelné množství: [TradeMarketIcon.GetMaxBuyForFocusedGood|V1^][SelectLocalization( TradeMarketIcon.IsBuyLimitedByCapacityForFocusedGood, 'TRADE_MAP_CARD_LIMITED_BY_CAPACITY_ROW', '' )]\n\n$TRADE_PRICE_PER_UNIT$: @gold_icon![TradeMarketIcon.GetBuyPriceForFocusedGood|V3]\nCena za [TradeMarketIcon.GetAccessibleSurplusForFocusedGood|1^] [TradeGoodType.Custom('GetTradeGoodUnitPlural')|U]: @gold_icon![Negate_CFixedPoint( TradeMarketIcon.GetBuyPaymentForFocusedGood )|V2]" # todo: CHANGED (predtym: T Přebytek na trhu ![SelectLocalization( TradeMarketIcon.IsFocusedGoodBoughtOnOtherPlayerRoute, 'TRADE_MAP_CARD_OTHER_RO)
+ TRADE_MAP_CARD_DRAFT_ROUTE_SELL_TT: "#T Nedostatek na trhu#![SelectLocalization( And( TradeMarketIcon.IsPlanningRoute, TradeMarketIcon.IsFocusedGoodSoldOnOtherPlayerRoute ), 'TRADE_MAP_CARD_OTHER_ROUTE_WARNING_ROW', '' )]\n\n[SelectLocalization( TradeMarketIcon.IsPlanningRoute, 'TRADE_MAP_CARD_THIS_ROUTE_SELL', 'TRADE_MAP_CARD_NEW_ROUTE_SELL' )][SelectLocalization( TradeMarketIcon.GetSellShareForFocusedGood.IsContested, 'TRADE_MAP_CARD_SELL_MARKET_SHARE_ROW', '' )]\n$BULLET$Celkové obchodovatelné množství: [TradeMarketIcon.GetMaxSellForFocusedGood|V1^][SelectLocalization( TradeMarketIcon.IsSellLimitedByCapacityForFocusedGood, 'TRADE_MAP_CARD_LIMITED_BY_CAPACITY_ROW', '' )]\n\n$TRADE_PRICE_PER_UNIT$: @gold_icon![TradeMarketIcon.GetSellPriceForFocusedGood|V3]\nCena za [TradeMarketIcon.GetAccessibleDeficitForFocusedGood|1^] [TradeGoodType.Custom('GetTradeGoodUnitPlural')|U]: @gold_icon![TradeMarketIcon.GetSellPaymentForFocusedGood|V2]" # todo: CHANGED (predtym: T Nedostatek na trhu ![SelectLocalization( TradeMarketIcon.IsFocusedGoodSoldOnOtherPlayerRoute, 'TRADE_MAP_CARD_OTHER_RO)
  TRADE_MAP_CARD_THIS_ROUTE_BUY: "Tato trasa by zde mohla nakoupit [TradeMarketIcon.GetAccessibleSurplusForFocusedGood|V1^] [TradeMarketIcon.GetFocusedGood.Custom('GetTradeGoodUnitPlural')|U] [TradeMarketIcon.GetFocusedGood.GetName]:" # todo: NEW TRANSLATION
  TRADE_MAP_CARD_NEW_ROUTE_BUY: "„#bold Nová#!“ trasa by zde mohla nakoupit [TradeMarketIcon.GetAccessibleSurplusForFocusedGood|V1^] [TradeMarketIcon.GetFocusedGood.Custom('GetTradeGoodUnitPlural')|U] [TradeMarketIcon.GetFocusedGood.GetName]:" # todo: NEW TRANSLATION
  TRADE_MAP_CARD_THIS_ROUTE_SELL: "Tato trasa by zde mohla prodat [TradeMarketIcon.GetAccessibleDeficitForFocusedGood|V1^] [TradeMarketIcon.GetFocusedGood.Custom('GetTradeGoodUnitPlural')|U] [TradeMarketIcon.GetFocusedGood.GetName]:" # todo: NEW TRANSLATION
@@ -547,6 +579,10 @@
  TRADE_MARKET_SHARE_TT_CATEGORY_NEED: "[TradeGoodCategory.GetName|V] [Concept('need','Potřeba')|E]: $TRADE_MARKET_SHARE_TT_PART$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  TRADE_MARKET_SHARE_TT_CATEGORY_COMPETITION: "Každý prodejce zboží kategorie [TradeGoodCategory.GetName|V] soutěží o tuto [Concept('need','potřebu')|E]." # todo: NEW TRANSLATION # todo: CONCEPT CASE
  TRADE_MARKET_SHARE_TT_EXPLANATION: "O zboží [TradeGoodType.GetName] musíš na tomto [Concept('trade_market','obchodním trhu')|E] soupeřit s ostatními [Concept('characters','postavami')|E]. Zvyš svou [Concept('competitiveness','konkurenceschopnost')|E] a získej větší [Concept('market_share','podíl na trhu')|E]." # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ TRADE_MARKET_SHARE_TT_PLAYER_COMPETITIVENESS: "Tvoje [Concept('competitiveness','konkurenceschopnost')|E]" # todo: NEW TRANSLATION
+ TRADE_MARKET_SHARE_TT_PLAYER_COMPETITIVENESS_VALUE: "@competitiveness_icon![TradeMarketCompetition.GetPlayerCompetitiveness|V0]" # todo: NEW TRANSLATION
+ TRADE_MARKET_SHARE_TT_COMPETITORS_HEADER: "#T Největší konkurenti#!" # todo: NEW TRANSLATION
+ TRADE_MARKET_SHARE_TT_COMPETITOR_COMPETITIVENESS: "@competitiveness_icon![TradeMarketCompetitor.GetCompetitiveness|V0]" # todo: NEW TRANSLATION
  TRADE_MARKET_MERCHANT_TRADED_TT_BUYING: "#T Nakupuje [TradeMarketShare.GetAmount|V0] $TRADE_GOODS_UNITS_OF_TYPE$#!" # todo: NEW TRANSLATION
  TRADE_MARKET_MERCHANT_TRADED_TT_SELLING: "#T Prodává [TradeMarketShare.GetAmount|V0] $TRADE_GOODS_UNITS_OF_TYPE$#!" # todo: NEW TRANSLATION
  TRADE_MARKET_MERCHANT_TRADED_TT_COMPETITIVENESS: "[Character.Custom('CZ_ShortUIName_G')|U] [Concept('competitiveness','Konkurenceschopnost')|E]: [TradeMarketMerchant.GetCompetitivenessTooltip.GetFixedPointValue|V0]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
@@ -614,6 +650,6 @@
  YOUR_COMMISSION_ROUTES_TITLE: "Tvé [Concept('commission_routes','zakázkové trasy')|E] ([TradeWindow.GetCharacter.GetCurrentCommissionRouteCount]/[TradeWindow.GetCharacter.GetMaxCommissionRouteCount])" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  YOUR_ISSUED_COMMISSION_ROUTES_TITLE: "Tvé [Concept('commissioned_routes','trasy na zakázku')|E] ([TradeWindow.GetCharacter.GetCurrentIssuedCommissionRouteCount])" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  COMMISSION_ROUTE_TRADE_GOOD_FLAVOR_TEXT: "[TradeRouteItem.GetTotalPurchased|V1^] $TRADE_GOODS_UNITS_OF_TYPE$" # todo: NEW TRANSLATION
- DELETE_DISTRIBUTION_ROUTE_TEXT: "Odstranit [Concept('distribution_route','zásobovací trasa')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  REMOVE_ROUTE_LABEL: "Odstranit" # todo: NEW TRANSLATION
  REMOVE_ROUTE_TT: "Odstranit [Concept('trade_route','obchodní trasa')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ NO_GOODS_SOLD_ROUTE: "@warning_icon! #X Na této [Concept('trade_route','obchodní trase')|E] se neprodává žádné [Concept('trade_goods','obchodní zboží')|E]#!" # todo: NEW TRANSLATION

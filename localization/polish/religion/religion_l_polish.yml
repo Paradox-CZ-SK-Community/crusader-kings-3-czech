@@ -794,7 +794,7 @@
  doctrine_parameter_allows_aunt_nephew_and_uncle_niece_marriage: ""
  doctrine_parameter_allows_unrestricted_marriage: ""
  doctrine_pluralism_name: "Náboženský postoj"
- doctrine_parameter_hostility_towards_us_mult: "Vyznavači jiných [Concept('faiths','věr')|E] budou mít postih k mínění ve výši $VALUE|%V0$"
+ doctrine_parameter_hostility_towards_us_mult: "Dopad [Concept('opinion','mínění')|E] [faith_hostility|E]: $VALUE|%V0$" # todo: CHANGED (predtym: Vyznavači jiných [Concept('faiths','věr')|E] budou mít postih k mínění ve výši $VALUE|%V0$)
  doctrine_pluralism_fundamentalist_name: "Fundamentalistický"
  doctrine_pluralism_fundamentalist_descriptive_name: "Fundamentalistický postoj"
  doctrine_pluralism_fundamentalist_desc: "Naše víra je jedinou pravou vírou a naše slovo jediným pravým slovem. Jakákoli odchylka od [ROOT.Faith.ReligiousText] je ze své podstaty rouhavá."
@@ -876,18 +876,18 @@
  doctrine_usury_discouraged_descriptive_name: "Odradit od úrokových půjček" # todo: NEW TRANSLATION
  doctrine_usury_discouraged_desc: "Peníze jsou neplodné: nepracují, nesejí ani nenesou plody a mince zrozená z mincí světu nic nepřináší. Půjčovat na úrok není zločin, ale čest si tím člověk nezíská." # todo: NEW TRANSLATION
  doctrine_parameter_usury_discouraged: "Půjčování [Concept('gold','zlato')|E] na otevřený [Concept('usury','lichva')|E]: #N Menší ztráta zbožnosti a duchovního naplnění#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- doctrine_parameter_usury_discouraged_creditor_standing: "[Concept('merchants','Kupci')|E], jejichž [Concept('company','společnost')|E] má účel $company_purpose_creditor$: #N -10%#! k zisku [Concept('prestige','prestiži')|E], #N -10#! k mínění [Concept('clergy','duchovenstvu')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ doctrine_parameter_usury_discouraged_creditor_standing: "[Concept('merchants','Kupci')|E], jejichž [Concept('company','společnost')|E] má účel $company_purpose_creditor$ a kteří půjčují [gold|E] na otevřenou [usury|E] nebo jim bylo odhaleno jejich $secret_disguised_usury$ [secret|E]: #N -10%#! k zisku [Concept('prestige','prestiži')|E], #N -10#! k mínění [Concept('clergy','duchovenstvu')|E]" # todo: CHANGED (predtym: [Concept('merchants','Kupci')|E], jejichž [Concept('company','společnost')|E] má účel $company_purpose_creditor$: N -10%)
  doctrine_usury_outsiders_only_name: "Pouze vůči cizincům" # todo: NEW TRANSLATION
  doctrine_usury_outsiders_only_descriptive_name: "Úrokové půjčky cizincům povoleny" # todo: NEW TRANSLATION
  doctrine_usury_outsiders_only_desc: "Nesmíme těžit z nouze těch, kdo sdílejí naše náboženství, neboť nás pojí příbuzenství, nikoli obchod. Co je zakázáno uvnitř naší obce, je za jejími hranicemi dovoleno." # todo: NEW TRANSLATION
  doctrine_parameter_usury_outsiders_only: "Půjčování [Concept('gold','zlato')|E] na otevřený [Concept('usury','lichva')|E] v rámci vlastní [Concept('religion','náboženství')|E]: #N Ztráta zbožnosti a duchovního naplnění#!; půjčování mimo ni se nepostihuje" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- doctrine_parameter_usury_outsider_creditor_standing: "[Concept('merchants','Kupci')|E], jejichž [Concept('company','společnost')|E] má účel $company_purpose_creditor$: #N -10%#! k zisku [Concept('prestige','prestiži')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ doctrine_parameter_usury_outsider_creditor_standing: "[Concept('merchants','Kupci')|E], jejichž [Concept('company','společnost')|E] má účel $company_purpose_creditor$ a kteří půjčují [gold|E] na otevřenou [usury|E] nebo jim bylo odhaleno jejich $secret_disguised_usury$ [secret|E]: #N -10%#! k zisku [Concept('prestige','prestiži')|E]" # todo: CHANGED (predtym: [Concept('merchants','Kupci')|E], jejichž [Concept('company','společnost')|E] má účel $company_purpose_creditor$: N -10%)
  doctrine_parameter_usury_outsider_debts_voidable: "Dluhy z půjček na otevřený [Concept('usury','lichva')|E] od věřitele stejné [Concept('religion','náboženství')|E] lze místo splacení zrušit pomocí [Concept('decision','rozhodnutí')|E] [GetDecisionWithKey('gdp_repudiate_usurious_loan_decision').GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  doctrine_usury_forbidden_name: "Zakázané" # todo: NEW TRANSLATION
  doctrine_usury_forbidden_descriptive_name: "Zakázané úrokové půjčky" # todo: NEW TRANSLATION
  doctrine_usury_forbidden_desc: "Požadovat zpět více, než bylo půjčeno, znamená bohatnout na cizím neštěstí a hřešit proti [ROOT.Faith.HighGodName]. Ti, kdo obchodují s nouzí druhých, si žádnou úctu nezaslouží." # todo: NEW TRANSLATION
  doctrine_parameter_usury_forbidden: "Půjčování [Concept('gold','zlato')|E] na otevřený [Concept('usury','lichva')|E]: #N Ztráta zbožnosti a duchovního naplnění#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- doctrine_parameter_usury_forbidden_creditor_standing: "[Concept('merchants','Kupci')|E] s [Concept('company_purpose','zaměřením společnosti')|E] [GetLaw('company_purpose_creditor').GetName]:\n$EFFECT_LIST_BULLET$Zisk [Concept('prestige','prestiž')|E]: [prestige_i]#N -20%#!\n$EFFECT_LIST_BULLET$Zisk [Concept('piety','zbožnost')|E]: [piety_i]#N -20%#!\n$EFFECT_LIST_BULLET$[Concept('opinion','Mínění')|E] [Concept('clergy','Duchovenstvo')|E]: #N -20#!\n$EFFECT_LIST_BULLET$[Concept('opinion','Mínění')|E] stejné [Concept('faith','víra')|E]: #N -10#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ doctrine_parameter_usury_forbidden_creditor_standing: "[Concept('merchants','Kupci')|E] s [Concept('company_purpose','zaměřením společnosti')|E] [GetLaw('company_purpose_creditor').GetName], kteří půjčují [gold|E] na otevřenou [usury|E] nebo jim bylo odhaleno jejich $secret_disguised_usury$ [secret|E]:\n$EFFECT_LIST_BULLET$Zisk [Concept('prestige','prestiž')|E]: [prestige_i]#N -20%#!\n$EFFECT_LIST_BULLET$Zisk [Concept('piety','zbožnost')|E]: [piety_i]#N -20%#!\n$EFFECT_LIST_BULLET$[Concept('opinion','Mínění')|E] [Concept('clergy','Duchovenstvo')|E]: #N -20#!\n$EFFECT_LIST_BULLET$[Concept('opinion','Mínění')|E] stejné [Concept('faith','víra')|E]: #N -10#!" # todo: CHANGED (predtym: [Concept('merchants','Kupci')|E] s [Concept('company_purpose','zaměřením společnosti')|E] [GetLaw('company_purpose_credi)
  doctrine_parameter_usury_debts_voidable: "Dluhy z půjček na otevřený [Concept('usury','lichva')|E] lze místo splacení zrušit pomocí [Concept('decision','rozhodnutí')|E] [GetDecisionWithKey('gdp_repudiate_usurious_loan_decision').GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  doctrine_parameter_usury_charitable_lending: "Půjčování [Concept('gold','zlato')|E] bez [Concept('usury','lichvy')|E]: #P Menší zisk zbožnosti#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  usury_accepted_name: "$doctrine_usury_accepted_descriptive_name$" # todo: NEW TRANSLATION
@@ -974,7 +974,7 @@
  doctrine_parameter_hostility_override_tenet_eastern_syncretism: "Nedharmické [Concept('faiths','víry')|E] se zásadou $tenet_eastern_syncretism_name$ jsou považovány za [GetHostilityLevelName( TOKEN_PARAMETER.GetIntValue )|V] namísto $hostility_evil_tooltippable$"
  special_doctrine_is_sinitic_faith_name: "Sinitská kosmologie"
  is_sinitic_faith_name: "$special_doctrine_is_sinitic_faith_name$"
- special_doctrine_is_sinitic_faith_desc: "$special_doctrine_is_eastern_faith_desc$"
+ special_doctrine_is_sinitic_faith_desc: "Uznáváme moc kosmického řádu a proudění čchi, které udržuje všechny živé bytosti. Pokud ostatní víry tuto moc chápou, můžeme s nimi soucítit." # todo: CHANGED (predtym: $special_doctrine_is_eastern_faith_desc$)
  doctrine_parameter_hostility_override_tenet_sinitic_syncretism: "Nesinitské [Concept('faiths','víry')|E] se zásadou $tenet_sinitic_syncretism_name$ jsou považovány za [GetHostilityLevelName( TOKEN_PARAMETER.GetIntValue )|V] namísto $hostility_evil_tooltippable$"
  special_doctrine_is_gnostic_faith_name: "$tenet_gnosticism_name$"
  is_gnostic_faith_name: "$special_doctrine_is_gnostic_faith_name$"

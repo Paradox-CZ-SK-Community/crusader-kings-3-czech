@@ -18,7 +18,7 @@
  merchant_trade_opportunity_scheme_desc_success_boilerplate: "Úspěšné dokončení této [Concept('trade_opportunity_scheme','intrice obchodní příležitosti')|E] bude přínosem pro tvou [Concept('merchant_family','kupeckou rodinu')|E]." # todo: NEW TRANSLATION # todo: CONCEPT CASE
  merchant_base_trade_opportunity_schemes.0000.generic_option.success_chance: "Nejistota obchodu škodí." # todo: NEW TRANSLATION
  merchant_base_trade_opportunity_schemes.0000.generic_option.speed: "Čas jsou peníze, tak si pospěšme!" # todo: NEW TRANSLATION
- merchant_base_trade_opportunity_schemes.0000.generic_option.secrecy: "Kdo má dlouhý jazyk, ten přijde o [ROOT.Char.CustomFixedRandom('GetCurrencyDenominationPlural')]..." # todo: NEW TRANSLATION
+ merchant_base_trade_opportunity_schemes.0000.generic_option.secrecy: "Kdo má dlouhý jazyk, ten přijde o [ROOT.Char.CustomFixedRandom('GetLocalCurrencyDenominationPlural')]..." # todo: CHANGED (predtym: Kdo má dlouhý jazyk, ten přijde o [ROOT.Char.CustomFixedRandom('GetCurrencyDenominationPlural')]...)
  merchant_base_trade_opportunity_schemes.0000.generic_option.nothing: "Pusťme se do práce, všichni známe své role." # todo: NEW TRANSLATION
  merchant_base_trade_opportunity_schemes.0000.f.contract_concluded: "Další den, další mince..." # todo: NEW TRANSLATION
  gdp_merchant_contract_failure_reputation_low_modifier: "Pochybné obchody" # todo: NEW TRANSLATION
@@ -129,6 +129,14 @@
  gdp_sabotage_competition_trade_opportunity_failure_modifier: "Prohraná nabídková válka" # todo: NEW TRANSLATION
  gdp_sabotage_competition_trade_opportunity_critical_failure_modifier_desc: "Tento rod utrpěl v nabídkové válce drtivou porážku a [Select_CString(ROOT.Char.IsFemale,'přišla','přišel')] o značnou část své konkurenční výhody" # todo: NEW TRANSLATION # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
  gdp_sabotage_competition_trade_opportunity_critical_failure_modifier: "Drtivá porážka v nabídkové válce" # todo: NEW TRANSLATION
+ gdp_sabotage_competition_target_tt: "[contract_taker.GetShortUIName] [Select_CString(contract_taker.IsFemale,'porazila','porazil')] [contract_target.Custom('CZ_ShortUIName_A')] v nabídkovém souboji." # todo: NEW TRANSLATION
+ gdp_sabotage_competition_target_title: "Sabotáž konkurenta" # todo: NEW TRANSLATION
+ gdp_sabotage_competition_failed_target_title: "Sabotáž konkurenta selhala" # todo: NEW TRANSLATION
+ gdp_sabotage_competition_failed_target_tt: "[contract_taker.GetShortUIName] [Select_CString(contract_taker.IsFemale,'vyzvala','vyzval')] [contract_target.Custom('CZ_ShortUIName_A')] v nabídkovém souboji a [Select_CString(contract_taker.IsFemale,'prohrála','prohrál')]." # todo: NEW TRANSLATION
+ gdp_challenge_competitor_target_tt: "[contract_taker.GetShortUIName|U] [Select_CString(contract_taker.IsFemale,'soutěžila','soutěžil')] s [contract_target.Custom('CZ_ShortUIName_I')] o dominanci na trhu [market.GetName|l] a [Select_CString(contract_taker.IsFemale,'zvítězila','zvítězil')]" # todo: NEW TRANSLATION
+ gdp_challenge_competitor_failed_target_title: "Výzva konkurentovi selhala" # todo: NEW TRANSLATION
+ gdp_challenge_competitor_failed_target_tt: "[contract_taker.GetShortUIName|U] [Select_CString(contract_taker.IsFemale,'vyzvala','vyzval')] [contract_target.Custom('CZ_ShortUIName_A')] k boji o dominanci na trhu [market.GetName|l] a [Select_CString(contract_taker.IsFemale,'prohrála','prohrál')]" # todo: NEW TRANSLATION
+ gdp_challenge_competitor_target_critical_tt: "[contract_taker.GetShortUIName|U] [Select_CString(contract_taker.IsFemale,'navázala','navázal')] spolupráci s [contract_target.Custom('CZ_ShortUIName_I')], aby vyřešila konkurenci na trhu [market.GetName|l]" # todo: NEW TRANSLATION
  build_category_connections_contract: "Prozkoumat zboží" # todo: NEW TRANSLATION
  build_category_connections_contract_contract: "$build_category_connections_contract$" # todo: NEW TRANSLATION
  build_category_connections_desc_title: "$task_contract_trade_opportunity_desc_title$" # todo: NEW TRANSLATION
@@ -231,7 +239,7 @@
  smuggle_goods_contract: "Pašovat zboží" # todo: NEW TRANSLATION
  smuggle_goods_contract_contract: "$smuggle_goods_contract$" # todo: NEW TRANSLATION
  smuggle_goods_desc_title: "$task_contract_trade_opportunity_desc_title$" # todo: NEW TRANSLATION
- smuggle_goods_desc: "Přemrštěné mýtné, které [TaskContract.MakeScope.Var('task_contract_market').TradeMarket.GetLocationTitle.GetHolder.Custom('CZ_TitledFirstName_G')] vybírá v [TaskContract.MakeScope.Var('task_contract_market').TradeMarket.GetName|l], ukrajuje z našich zisků z trasy [TaskContract.MakeScope.Var('task_contract_route').TradeRoute.GetName|l], ale existují i jiné cesty..." # todo: NEW TRANSLATION
+ smuggle_goods_desc: "Přemrštěné mýtné, které [TaskContract.MakeScope.Var('task_contract_market').TradeMarket.GetOwner.Custom('CZ_TitledFirstName_G')] vybírá v [TaskContract.MakeScope.Var('task_contract_market').TradeMarket.GetName|l], ukrajuje z našich zisků z trasy [TaskContract.MakeScope.Var('task_contract_route').TradeRoute.GetName|l], ale existují i jiné cesty..." # todo: CHANGED (predtym: Přemrštěné mýtné, které [TaskContract.MakeScope.Var('task_contract_market').TradeMarket.GetLocationTitle.GetHolder.Custo)
  smuggle_goods_request: "$trade_opportunity_intrigue_scheme_request$" # todo: NEW TRANSLATION
  merchant_smuggle_goods_trade_opportunity_scheme: "Pašovat zboží" # todo: NEW TRANSLATION
  merchant_smuggle_goods_trade_opportunity_scheme_action: "Pašovat zboží po" # todo: NEW TRANSLATION

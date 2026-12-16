@@ -565,7 +565,7 @@
  DISABLE_EXPOSURE_THEIR_EFFECT: "[CHARACTER.GetShortUIName|U] nebude moci odhalit tajemství [SECRET.GetName|V], které skrývá [TARGET_CHARACTER.GetShortUIName], ani je použít k vydírání"
  ADD_SECRET_PARTICIPANT: "Přibude mezi účastníky tajemství [SECRET.GetName|V]"
  MY_ADD_SECRET_PARTICIPANT: "Přibudeš mezi účastníky tajemství [SECRET.GetName|V]"
- THEIR_ADD_SECRET_PARTICIPANT: "[CHARACTER.GetUIName] přibude mezi účastníky tajemství [SECRET.GetName|V]"
+ THEIR_ADD_SECRET_PARTICIPANT: "[CHARACTER.GetUIName|U] přibude mezi účastníky tajemství [SECRET.GetName|V]" # todo: CHANGED (predtym: [CHARACTER.GetUIName] přibude mezi účastníky tajemství [SECRET.GetName|V])
  ADD_TRAIT: "Získá [Concept('trait','rys')|E] [TRAIT.GetName( CHARACTER.Self )|LV]"
  ADD_MY_TRAIT: "Získáš [Concept('trait','rys')|E] [TRAIT.GetName( CHARACTER.Self )|LV]"
  ADD_THEIR_TRAIT: "[CHARACTER.GetShortUIName|U] získá [Concept('trait','rys')|E] [TRAIT.GetName( CHARACTER.Self )|LV]"
@@ -814,6 +814,8 @@
  I_LOSE_RIVAL: "[Concept('rivals','Rivalita')|E] mezi tebou a [TARGET_CHARACTER.Custom('CZ_ShortUIName_I')] skončí"
  I_LOST_RIVAL: "[Concept('rivals','Rivalita')|E] mezi tebou a [TARGET_CHARACTER.Custom('CZ_ShortUIName_I')] skončila"
  THEY_LOSE_RIVAL: "[Concept('rivals','Rivalita')|E] mezi [TARGET_CHARACTER.Custom('CZ_ShortUIName_I')] a [CHARACTER.Custom('CZ_ShortUIName_I')] skončí"
+ LOST_RIVAL: "Už nejsem [Concept('rival','rivalem')|E] [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')]" # todo: NEW TRANSLATION
+ THEY_LOST_RIVAL: "[TARGET_CHARACTER.GetShortUIName|U] a [CHARACTER.GetShortUIName] už nejsou [rivals|E]" # todo: NEW TRANSLATION
  GET_LOVER: "Vznikne [Concept('lover','milenecký vztah')|E] s [TARGET_CHARACTER.Custom('CZ_ShortUIName_I')]"
  GOT_LOVER: "Vznikl [Concept('lover','milenecký vztah')|E] s [TARGET_CHARACTER.Custom('CZ_ShortUIName_I')]"
  I_GET_LOVER: "Mezi tebou a [TARGET_CHARACTER.Custom('CZ_ShortUIName_I')] vznikne [Concept('lover','milenecký vztah')|E]"
@@ -1385,6 +1387,7 @@
  JOINED_FACTION_EFFECT: "Nyní patří k [Concept('faction','frakci')|E] [FACTION.GetName|V]"
  JOIN_FACTION_FORCED_EFFECT: "[CHARACTER.GetShortUIName|U] [Select_CString( CHARACTER.IsFemale, 'je donucena', 'je donucen' )] [TARGET_CHARACTER.Custom('CZ_ShortUIName_I')] připojit se k [Concept('faction','frakci')|E] [FACTION.GetName|V] až do $DURATION|V$"
  LEAVE_FACTION_EFFECT: "Opustí [Concept('faction','frakci')|E] [FACTION.GetName|V]"
+ LEFT_FACTION_EFFECT: "Opustil(a) [Concept('faction','frakci')|E] [FACTION.GetName|V]" # todo: NEW TRANSLATION
  I_LEAVE_FACTION_EFFECT: "Opustíš [Concept('faction','frakci')|E] [FACTION.GetName|V]"
  CHARACTER_LEAVES_FACTION_EFECT: "[CHARACTER.GetShortUIName|U] opustí [Concept('faction','frakci')|E] [FACTION.GetName|V]"
  THEY_CREATE_FACTION_EFFECT: "[CHARACTER.GetShortUIName|U] založí proti [TARGET_CHARACTER.GetUIName] [Concept('faction','frakci')|E] $TYPE|V$"
@@ -1444,9 +1447,9 @@
  ADD_REALM_LAW_GLOBAL_PAST: "Byl přijat [Concept('law','zákon')|E] [LAW.GetName|V]"
  ADD_REALM_LAW_FIRST_PAST: "Ve tvém panství nyní platí [Concept('law','zákon')|E] [LAW.GetName|V]"
  ADD_REALM_LAW_THIRD_PAST: "[CHARACTER.GetUIName] [Select_CString( CHARACTER.IsFemale, 'přijala', 'přijal' )] [Concept('law','zákon')|E] [LAW.GetName|V]"
- SET_DESIGNATED_HEIR_GLOBAL: "[TARGET_CHARACTER.GetShortUIName|U] se stane [Concept('designated_heir', Select_CString( TARGET_CHARACTER.IsFemale, 'určenou dědičkou', 'určeným dědicem' ))|E]"
+ SET_DESIGNATED_HEIR_GLOBAL: "[TARGET_CHARACTER.GetShortUIName|U] se stane [Concept('designated_heir', Select_CString( TARGET_CHARACTER.IsFemale, 'určenou dědičkou', 'určeným dědicem' ))|E] [CHARACTER.Custom('CZ_ShortUIName_G')]" # todo: CHANGED (predtym: [TARGET_CHARACTER.GetShortUIName|U] se stane [Concept('designated_heir', Select_CString( TARGET_CHARACTER.IsFemale, 'urč)
  SET_DESIGNATED_HEIR_FIRST: "Za svého [Concept('designated_heir', Select_CString( TARGET_CHARACTER.IsFemale, 'určenou dědičku', 'určeného dědice' ))|E] určíš [TARGET_CHARACTER.Custom('CZ_ShortUIName_A')]"
- SET_DESIGNATED_HEIR_FIRST_PAST: "[TARGET_CHARACTER.GetShortUIName] je tvým [Concept('designated_heir', Select_CString( TARGET_CHARACTER.IsFemale, 'určenou dědičkou', 'určeným dědicem' ))|E]"
+ SET_DESIGNATED_HEIR_FIRST_PAST: "Za svého [Concept('designated_heir', Select_CString( TARGET_CHARACTER.IsFemale, 'určenou dědičku', 'určeného dědice' ))|E] jsi určil [TARGET_CHARACTER.GetShortUIName]" # todo: CHANGED (predtym: [TARGET_CHARACTER.GetShortUIName] je tvým [Concept('designated_heir', Select_CString( TARGET_CHARACTER.IsFemale, 'určeno)
  SET_DESIGNATED_HEIR_THIRD: "[CHARACTER.GetShortUIName|U] určí [TARGET_CHARACTER.Custom('CZ_ShortUIName_A')] za svého [Concept('designated_heir', Select_CString( TARGET_CHARACTER.IsFemale, 'určenou dědičku', 'určeného dědice' ))|E]"
  CLEAR_DESIGNATED_HEIR_GLOBAL: "Již nebude mít [Concept('designated_heir','určeného dědice')|E]"
  CLEAR_DESIGNATED_HEIR_FIRST: "Již nebudeš mít [Concept('designated_heir','určeného dědice')|E]"
@@ -1798,28 +1801,36 @@
  replace_building_effect_no_remove_third_past: "$replace_building_effect_no_remove_global_past$"
  add_special_district_slot_global: "[PROVINCE.GetBaronyNameExplicitly] získává slot pro [Concept('special_district','zvláštní čtvrť')|E] typu [DISTRICT_TYPE.GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  add_special_district_slot_global_past: "[PROVINCE.GetBaronyNameExplicitly] získalo slot pro [Concept('special_district','zvláštní čtvrť')|E] typu [DISTRICT_TYPE.GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- add_special_district_slot_third: "[PROVINCE.GetBaronyNameExplicitly] získává slot pro [Concept('special_district','zvláštní čtvrť')|E] typu [DISTRICT_TYPE.GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- add_special_district_slot_third_past: "[PROVINCE.GetBaronyNameExplicitly] získalo slot pro [Concept('special_district','zvláštní čtvrť')|E] typu [DISTRICT_TYPE.GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ add_special_district_slot_third: "$add_special_district_slot_global$" # todo: CHANGED (predtym: [PROVINCE.GetBaronyNameExplicitly] získává slot pro [Concept('special_district','zvláštní čtvrť')|E] typu [DISTRICT_TYPE)
+ add_special_district_slot_third_past: "$add_special_district_slot_global_past$" # todo: CHANGED (predtym: [PROVINCE.GetBaronyNameExplicitly] získalo slot pro [Concept('special_district','zvláštní čtvrť')|E] typu [DISTRICT_TYPE)
  add_special_district_global: "[PROVINCE.GetBaronyNameExplicitly] získává [Concept('special_district','zvláštní čtvrť')|E] typu [DISTRICT_TYPE.GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  add_special_district_global_past: "[PROVINCE.GetBaronyNameExplicitly] získalo [Concept('special_district','zvláštní čtvrť')|E] typu [DISTRICT_TYPE.GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- add_special_district_third: "[PROVINCE.GetBaronyNameExplicitly] získává [Concept('special_district','zvláštní čtvrť')|E] typu [DISTRICT_TYPE.GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- add_special_district_third_past: "[PROVINCE.GetBaronyNameExplicitly] získalo [Concept('special_district','zvláštní čtvrť')|E] typu [DISTRICT_TYPE.GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ add_special_district_third: "$add_special_district_global$" # todo: CHANGED (predtym: [PROVINCE.GetBaronyNameExplicitly] získává [Concept('special_district','zvláštní čtvrť')|E] typu [DISTRICT_TYPE.GetName])
+ add_special_district_third_past: "$add_special_district_global_past$" # todo: CHANGED (predtym: [PROVINCE.GetBaronyNameExplicitly] získalo [Concept('special_district','zvláštní čtvrť')|E] typu [DISTRICT_TYPE.GetName])
  add_great_district_slot_global: "[PROVINCE.GetBaronyNameExplicitly] získává slot pro [Concept('great_district','velkolepou čtvrť')|E] typu [DISTRICT_TYPE.GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  add_great_district_slot_global_past: "[PROVINCE.GetBaronyNameExplicitly] získalo slot pro [Concept('great_district','velkolepou čtvrť')|E] typu [DISTRICT_TYPE.GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- add_great_district_slot_third: "[PROVINCE.GetBaronyNameExplicitly] získává slot pro [Concept('great_district','velkolepou čtvrť')|E] typu [DISTRICT_TYPE.GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- add_great_district_slot_third_past: "[PROVINCE.GetBaronyNameExplicitly] získalo slot pro [Concept('great_district','velkolepou čtvrť')|E] typu [DISTRICT_TYPE.GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ add_great_district_slot_third: "$add_great_district_slot_global$" # todo: CHANGED (predtym: [PROVINCE.GetBaronyNameExplicitly] získává slot pro [Concept('great_district','velkolepou čtvrť')|E] typu [DISTRICT_TYPE)
+ add_great_district_slot_third_past: "$add_great_district_slot_global_past$" # todo: CHANGED (predtym: [PROVINCE.GetBaronyNameExplicitly] získalo slot pro [Concept('great_district','velkolepou čtvrť')|E] typu [DISTRICT_TYPE)
  set_great_district_slot_global: "$add_great_district_slot_global$" # todo: NEW TRANSLATION
  set_great_district_slot_global_past: "$add_great_district_slot_global_past$" # todo: NEW TRANSLATION
  set_great_district_slot_third: "$add_great_district_slot_third$" # todo: NEW TRANSLATION
  set_great_district_slot_third_past: "$add_great_district_slot_third_past$" # todo: NEW TRANSLATION
  add_great_district_global: "[PROVINCE.GetBaronyNameExplicitly] získává [Concept('great_district','velkolepá čtvrť')|E] typu [DISTRICT_TYPE.GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  add_great_district_global_past: "[PROVINCE.GetBaronyNameExplicitly] získalo [Concept('great_district','velkolepá čtvrť')|E] typu [DISTRICT_TYPE.GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- add_great_district_third: "[PROVINCE.GetBaronyNameExplicitly] získává [Concept('great_district','velkolepá čtvrť')|E] typu [DISTRICT_TYPE.GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- add_great_district_third_past: "[PROVINCE.GetBaronyNameExplicitly] získalo [Concept('great_district','velkolepá čtvrť')|E] typu [DISTRICT_TYPE.GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ add_great_district_third: "$add_great_district_global$" # todo: CHANGED (predtym: [PROVINCE.GetBaronyNameExplicitly] získává [Concept('great_district','velkolepá čtvrť')|E] typu [DISTRICT_TYPE.GetName])
+ add_great_district_third_past: "$add_great_district_global_past$" # todo: CHANGED (predtym: [PROVINCE.GetBaronyNameExplicitly] získalo [Concept('great_district','velkolepá čtvrť')|E] typu [DISTRICT_TYPE.GetName])
  set_great_district_global: "$add_great_district_global$" # todo: NEW TRANSLATION
  set_great_district_global_past: "$add_great_district_global_past$" # todo: NEW TRANSLATION
  set_great_district_third: "$add_great_district_third$" # todo: NEW TRANSLATION
  set_great_district_third_past: "$add_great_district_third_past$" # todo: NEW TRANSLATION
+ add_duchy_capital_district_global: "[PROVINCE.GetBaronyNameExplicitly] získá [DISTRICT_TYPE.GetName] [Concept('duchy_district','vévodský okrsek')|E]" # todo: NEW TRANSLATION
+ add_duchy_capital_district_global_past: "[PROVINCE.GetBaronyNameExplicitly] získal(a) [DISTRICT_TYPE.GetName] [Concept('duchy_district','vévodský okrsek')|E]" # todo: NEW TRANSLATION
+ add_duchy_capital_district_third: "$add_duchy_capital_district_global$" # todo: NEW TRANSLATION
+ add_duchy_capital_district_third_past: "$add_duchy_capital_district_global_past$" # todo: NEW TRANSLATION
+ set_duchy_capital_district_global: "$add_duchy_capital_district_global$" # todo: NEW TRANSLATION
+ set_duchy_capital_district_global_past: "$add_duchy_capital_district_global_past$" # todo: NEW TRANSLATION
+ set_duchy_capital_district_third: "$add_duchy_capital_district_third$" # todo: NEW TRANSLATION
+ set_duchy_capital_district_third_past: "$add_duchy_capital_district_third_past$" # todo: NEW TRANSLATION
  CHANGE_DE_JURE_DRIFT_PROGRESS_EFFECT: "Proces [Concept('de_jure_drift','de iure posunu')|E] titulu [TITLE.GetName] směrem k titulu [TARGET_TITLE.GetName] pokročí o $VALUE|V0$"
  I_PLEDGE_ATTACKER_GHW_DESC: "Přislíbíš svou podporu [GREAT_HOLY_WAR.GetFaith.GHWName]"
  CUSTOM_SEIZE_TITLE_AND_BELOW_DE_JURE_EFFECT: "Zmocní se titulu [TARGET_TITLE.GetName] a jeho [Concept('de_jure','de iure')|E] území"
@@ -2235,6 +2246,9 @@
  I_REMOVE_SCHEME_COOLDOWN_AGAINST_EFFECT: "Pro mě končí doba čekání na $SCHEME_NAME|V$ proti [TARGET_CHARACTER.Custom('CZ_ShortUIName_D')] #weak (Přirozené vypršení: [DATE.GetStringLong])#!"
  THEY_REMOVE_SCHEME_COOLDOWN_AGAINST_EFFECT: "Pro [CHARACTER.Custom('CZ_ShortUIName_A')] končí doba čekání na $SCHEME_NAME|V$ proti [TARGET_CHARACTER.Custom('CZ_ShortUIName_D')] #weak (Přirozené vypršení: [DATE.GetStringLong])#!"
  I_LOSE_MEMORY_EFFECT: "[CHARACTER.GetShortUIName|U] přichází o jednu vzpomínku"
+ add_decision_cooldown_first: "Nastaví pro mě u rozhodnutí [DECISION_TYPE.GetTitleForCharacter( CHARACTER.Self )|V] čekací dobu #weak (Vyprší: $EXPIRATION_DATE$)#!" # todo: NEW TRANSLATION
+ add_decision_cooldown_third: "Nastaví pro [CHARACTER.GetShortUIName] u rozhodnutí [DECISION_TYPE.GetTitleForCharacter( CHARACTER.Self )|V] čekací dobu #weak (Vyprší: $EXPIRATION_DATE$)#!" # todo: NEW TRANSLATION
+ add_decision_cooldown_global: "$add_decision_cooldown_third$" # todo: NEW TRANSLATION
  CONCEDES_THEIR_RIGHT_TO_IMPRISON_CHARACTER: "Vzdává se svého [Concept( 'imprisonment_reason', 'důvodu k uvěznění' )|E] vůči [TARGET_CHARACTER.Custom('CZ_ShortUIName_D')]"
  YOU_CONCEDE_YOUR_RIGHT_TO_IMPRISON_CHARACTER: "Vzdáváš se svého [Concept( 'imprisonment_reason', 'důvodu k uvěznění' )|E] vůči [TARGET_CHARACTER.Custom('CZ_ShortUIName_D')]"
  CHARACTER_CONCEDES_THEIR_RIGHT_TO_IMPRISON_CHARACTER: "[CHARACTER.GetShortUIName|U] se vzdává svého [Concept( 'imprisonment_reason', 'důvodu k uvěznění' )|E] vůči [TARGET_CHARACTER.Custom('CZ_ShortUIName_D')]"
@@ -2360,8 +2374,8 @@
  SET_GENERATED_HOMOSEXUALITY_CHANCE_PAST_EFFECT: "Šance, že vygenerované postavy budou [Concept( 'homosexual', 'homosexuální' )|E], nyní činí #V $VALUE$%#!"
  CONSUME_DIVORCE_REASONS_EFFECT: "Vyčerpá všechny důvody k rozvodu vůči [TARGET_CHARACTER.Custom('CZ_ShortUIName_D')]"
  CONSUME_DIVORCE_REASONS_PAST_EFFECT: "Všechny důvody k rozvodu vůči [TARGET_CHARACTER.Custom('CZ_ShortUIName_D')] byly vyčerpány"
- COPY_TITLE_HISTORY_EFFECT: "Zkopíruje historii titulu [TARGET_TITLE.GetName]"
- COPY_TITLE_HISTORY_PAST_EFFECT: "Historie titulu [TARGET_TITLE.GetName] byla zkopírována"
+ COPY_TITLE_HISTORY_EFFECT: "[TITLE.GetName|U] kopíruje historii titulu [TARGET_TITLE.GetName]" # todo: CHANGED (predtym: Zkopíruje historii titulu [TARGET_TITLE.GetName])
+ COPY_TITLE_HISTORY_PAST_EFFECT: "[TITLE.GetName|U] zkopíroval historii titulu [TARGET_TITLE.GetName]" # todo: CHANGED (predtym: Historie titulu [TARGET_TITLE.GetName] byla zkopírována)
  REMOVE_ALL_DYNASTY_MODIFIER_INSTANCES_EFFECT: "Ztrácí všechny modifikátory $MODIFIER$"
  REMOVE_ALL_DYNASTY_MODIFIER_INSTANCES_PAST_EFFECT: "Všechny modifikátory $MODIFIER$ byly odebrány"
  ASSIGN_COMMANDER_EFFECT_FIRST: "Ustanov [TARGET_CHARACTER.Custom('CZ_ShortUIName_A')] velitelem armády [ARMY.GetName]"
@@ -2400,8 +2414,8 @@
  I_ADOPTED_EFFECT: "Přijetí [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')|U] za tvé dítě bylo dokončeno"
  THEY_ADOPT_EFFECT: "[CHARACTER.GetShortUIName] přijímá [TARGET_CHARACTER.Custom('CZ_ShortUIName_A')|U] za své dítě"
  THEY_ADOPTED_EFFECT: "[CHARACTER.GetShortUIName] [Select_CString( CHARACTER.IsFemale, 'přijala', 'přijal' )] [TARGET_CHARACTER.Custom('CZ_ShortUIName_A')|U] za své dítě"
- ADOPT_EFFECT: "Dochází k [Concept( 'adopted', 'adopci' )|E] [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')|U]"
- ADOPTED_EFFECT: "Proběhla [Concept( 'adopted', 'adopce' )|E] [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')]"
+ ADOPT_EFFECT: "[CHARACTER.GetShortUIName|U] [Concept( 'adopt', 'adoptuje' )|E] [TARGET_CHARACTER.Custom('CZ_ShortUIName_A')]" # todo: CHANGED (predtym: Dochází k [Concept( 'adopted', 'adopci' )|E] [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')|U])
+ ADOPTED_EFFECT: "[TARGET_CHARACTER.GetShortUIName|U] [Concept( 'adopted', 'adoptoval' )|E] [TARGET_CHARACTER.GetShortUIName]" # todo: CHANGED (predtym: Proběhla [Concept( 'adopted', 'adopce' )|E] [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')])
  SET_IMMORTAL_AGE_EFFECT: "Věk nesmrtelnosti se nastavuje na #V $VALUE$#!"
  SET_IMMORTAL_AGE_PAST_EFFECT: "Věk nesmrtelnosti byl nastaven na #V $VALUE$#!"
  ADD_DYNASTY_PERK_EFFECT: "Získává dynastický talent [DYNASTY_PERK.GetName]"
@@ -2927,18 +2941,18 @@
  MOVED_DOMICILE_EFFECT: "[DOMICILE.GetName|UV] [DOMICILE.GetType.GetName] [Concept( 'domicile', 'domicil' )|E] se přesunul do [PROVINCE.GetBaronyNameExplicitly] #weak ([PROVINCE.GetName])#!" # todo: CHANGED (predtym: [Concept( 'camp', 'Tábor' )|E] „[DOMICILE.GetName]“ byl přesunut do [CZProvName(PROVINCE,'G')])
  investment_cap_warning_tooltip: "Příspěvek bude kvůli dosažení [Concept( 'investment_cap', 'investičního limitu' )|E] nižší"
  investment_cap_warning: "#TOOLTIP:investment_cap_warning_tooltip @alert_icon! #!"
- change_appointment_investment_global_no_investor: "[Concept( 'candidate_score', Select_CString( TARGET_CHARACTER.IsLocalPlayer, 'Tvé skóre kandidáta', 'Skóre kandidáta' ) )|E][Select_CString(TARGET_CHARACTER.IsLocalPlayer,'',Concatenate(' ',TARGET_CHARACTER.Custom('CZ_ShortUINameNotMe_G')))] na [TITLE.Custom('CZ_LandedName_A')] se zvyšuje o $VALUE|P0$"
- change_appointment_investment_global_investor: "[CHARACTER.GetShortUIName|U] [Select_CString( CHARACTER.IsLocalPlayer, 'podporuješ', 'podporuje' )] [TARGET_CHARACTER.Custom('CZ_ShortUIName_A')], čímž [Select_CString( CHARACTER.IsLocalPlayer, 'zvyšuješ', 'zvyšuje' )] [Concept( 'candidate_score', Select_CString( TARGET_CHARACTER.IsLocalPlayer, 'tvé skóre kandidáta', 'skóre kandidáta' ) )|E][Select_CString(TARGET_CHARACTER.IsLocalPlayer,'',Concatenate(' ',TARGET_CHARACTER.Custom('CZ_ShortUINameNotMe_G')))] na [TITLE.Custom('CZ_LandedName_A')] o $EFFECTIVE_CHANGE|P0$$INVESTMENT_CAP_WARNING$"
- change_appointment_investment_global_no_investor_neg: "[Concept( 'candidate_score', Select_CString( TARGET_CHARACTER.IsLocalPlayer, 'Tvé skóre kandidáta', 'Skóre kandidáta' ) )|E][Select_CString(TARGET_CHARACTER.IsLocalPlayer,'',Concatenate(' ',TARGET_CHARACTER.Custom('CZ_ShortUINameNotMe_G')))] na [TITLE.Custom('CZ_LandedName_A')] se snižuje o $VALUE|N0$"
- change_appointment_investment_global_investor_neg: "[CHARACTER.GetShortUIName|U] [Select_CString( CHARACTER.IsLocalPlayer, 'odporuješ', 'odporuje' )] [TARGET_CHARACTER.Custom('CZ_ShortUIName_D')], čímž [Select_CString( CHARACTER.IsLocalPlayer, 'snižuješ', 'snižuje' )] [Concept( 'candidate_score', Select_CString( TARGET_CHARACTER.IsLocalPlayer, 'tvé skóre kandidáta', 'skóre kandidáta' ) )|E][Select_CString(TARGET_CHARACTER.IsLocalPlayer,'',Concatenate(' ',TARGET_CHARACTER.Custom('CZ_ShortUINameNotMe_G')))] na [TITLE.Custom('CZ_LandedName_A')] o $VALUE|N0$"
- change_appointment_investment_third_no_investor: "[Concept( 'candidate_score', Select_CString( TARGET_CHARACTER.IsLocalPlayer, 'Tvé skóre kandidáta', 'Skóre kandidáta' ) )|E][Select_CString(TARGET_CHARACTER.IsLocalPlayer,'',Concatenate(' ',TARGET_CHARACTER.Custom('CZ_ShortUINameNotMe_G')))] na [TITLE.Custom('CZ_LandedName_A')] se zvyšuje o $VALUE|P0$"
- change_appointment_investment_third_investor: "[CHARACTER.GetShortUIName|U] [Select_CString( CHARACTER.IsLocalPlayer, 'podporuješ', 'podporuje' )] [TARGET_CHARACTER.Custom('CZ_ShortUIName_A')], čímž [Select_CString( CHARACTER.IsLocalPlayer, 'zvyšuješ', 'zvyšuje' )] [Concept( 'candidate_score', Select_CString( TARGET_CHARACTER.IsLocalPlayer, 'tvé skóre kandidáta', 'skóre kandidáta' ) )|E][Select_CString(TARGET_CHARACTER.IsLocalPlayer,'',Concatenate(' ',TARGET_CHARACTER.Custom('CZ_ShortUINameNotMe_G')))] na [TITLE.Custom('CZ_LandedName_A')] o $EFFECTIVE_CHANGE|P0$$INVESTMENT_CAP_WARNING$"
- change_appointment_investment_third_no_investor_neg: "[Concept( 'candidate_score', Select_CString( TARGET_CHARACTER.IsLocalPlayer, 'Tvé skóre kandidáta', 'Skóre kandidáta' ) )|E][Select_CString(TARGET_CHARACTER.IsLocalPlayer,'',Concatenate(' ',TARGET_CHARACTER.Custom('CZ_ShortUINameNotMe_G')))] na [TITLE.Custom('CZ_LandedName_A')] se snižuje o $VALUE|N0$"
- change_appointment_investment_third_investor_neg: "[CHARACTER.GetShortUIName|U] [Select_CString( CHARACTER.IsLocalPlayer, 'odporuješ', 'odporuje' )] [TARGET_CHARACTER.Custom('CZ_ShortUIName_D')], čímž [Select_CString( CHARACTER.IsLocalPlayer, 'snižuješ', 'snižuje' )] [Concept( 'candidate_score', Select_CString( TARGET_CHARACTER.IsLocalPlayer, 'tvé skóre kandidáta', 'skóre kandidáta' ) )|E][Select_CString(TARGET_CHARACTER.IsLocalPlayer,'',Concatenate(' ',TARGET_CHARACTER.Custom('CZ_ShortUINameNotMe_G')))] na [TITLE.Custom('CZ_LandedName_A')] o $VALUE|N0$"
- change_appointment_investment_third_past_no_investor: "[Concept( 'candidate_score', Select_CString( TARGET_CHARACTER.IsLocalPlayer, 'Tvé skóre kandidáta', 'Skóre kandidáta' ) )|E][Select_CString(TARGET_CHARACTER.IsLocalPlayer,'',Concatenate(' ',TARGET_CHARACTER.Custom('CZ_ShortUINameNotMe_G')))] na [TITLE.Custom('CZ_LandedName_A')] se zvýšilo o $VALUE|P0$"
- change_appointment_investment_third_past_investor: "[CHARACTER.GetShortUIName|U] [Select_CString( CHARACTER.IsFemale, 'podpořila', 'podpořil' )] [TARGET_CHARACTER.Custom('CZ_ShortUIName_A')], čímž zvýšil [Concept( 'candidate_score', Select_CString( TARGET_CHARACTER.IsLocalPlayer, 'tvé skóre kandidáta', 'skóre kandidáta' ) )|E][Select_CString(TARGET_CHARACTER.IsLocalPlayer,'',Concatenate(' ',TARGET_CHARACTER.Custom('CZ_ShortUINameNotMe_G')))] na [TITLE.Custom('CZ_LandedName_A')] o $EFFECTIVE_CHANGE|P0$$INVESTMENT_CAP_WARNING$"
- change_appointment_investment_third_past_no_investor_neg: "[Concept( 'candidate_score', Select_CString( TARGET_CHARACTER.IsLocalPlayer, 'Tvé skóre kandidáta', 'Skóre kandidáta' ) )|E][Select_CString(TARGET_CHARACTER.IsLocalPlayer,'',Concatenate(' ',TARGET_CHARACTER.Custom('CZ_ShortUINameNotMe_G')))] na [TITLE.Custom('CZ_LandedName_A')] se snížilo o $VALUE|N0$"
- change_appointment_investment_third_past_investor_neg: "[CHARACTER.GetShortUIName|U] [Select_CString( CHARACTER.IsFemale, 'odmítla', 'odmítl' )] [TARGET_CHARACTER.Custom('CZ_ShortUIName_A')], čímž snížil [Concept( 'candidate_score', Select_CString( TARGET_CHARACTER.IsLocalPlayer, 'tvé skóre kandidáta', 'skóre kandidáta' ) )|E][Select_CString(TARGET_CHARACTER.IsLocalPlayer,'',Concatenate(' ',TARGET_CHARACTER.Custom('CZ_ShortUINameNotMe_G')))] na [TITLE.Custom('CZ_LandedName_A')] o $VALUE|N0$"
+ change_appointment_investment_global_no_investor: "[TARGET_CHARACTER.GetShortUINamePossessive|U] [candidate_score_i][candidate_score|E] na [TITLE.GetDefinitiveName|l] se zvyšuje o $VALUE|P0$" # todo: CHANGED (predtym: [Concept( 'candidate_score', Select_CString( TARGET_CHARACTER.IsLocalPlayer, 'Tvé skóre kandidáta', 'Skóre kandidáta' ) )
+ change_appointment_investment_global_investor: "[CHARACTER.GetShortUIName|U] [Select_CString( CHARACTER.IsLocalPlayer, 'podporuješ', 'podporuje' )], čímž [CharIncreaseIncreases(CHARACTER)] [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')] [candidate_score_i][candidate_score|E] na [TITLE.GetDefinitiveName] o $EFFECTIVE_CHANGE|P0$$INVESTMENT_CAP_WARNING$" # todo: CHANGED (predtym: [CHARACTER.GetShortUIName|U] [Select_CString( CHARACTER.IsLocalPlayer, 'podporuješ', 'podporuje' )] [TARGET_CHARACTER.Cu)
+ change_appointment_investment_global_no_investor_neg: "[TARGET_CHARACTER.GetShortUINamePossessive|U] [candidate_score_i][candidate_score|E] na [TITLE.GetDefinitiveName|l] se snižuje o $VALUE|N0$" # todo: CHANGED (predtym: [Concept( 'candidate_score', Select_CString( TARGET_CHARACTER.IsLocalPlayer, 'Tvé skóre kandidáta', 'Skóre kandidáta' ) )
+ change_appointment_investment_global_investor_neg: "[CHARACTER.GetShortUIName|U] [CharDecreaseDecreases(CHARACTER)] [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')] [candidate_score_i][candidate_score|E] na [TITLE.GetDefinitiveName|l] o $VALUE|N0$" # todo: CHANGED (predtym: [CHARACTER.GetShortUIName|U] [Select_CString( CHARACTER.IsLocalPlayer, 'odporuješ', 'odporuje' )] [TARGET_CHARACTER.Cust)
+ change_appointment_investment_third_no_investor: "[TARGET_CHARACTER.GetShortUINamePossessive|U] [candidate_score_i][candidate_score|E] na [TITLE.GetDefinitiveName|l] se zvyšuje o $VALUE|P0$" # todo: CHANGED (predtym: [Concept( 'candidate_score', Select_CString( TARGET_CHARACTER.IsLocalPlayer, 'Tvé skóre kandidáta', 'Skóre kandidáta' ) )
+ change_appointment_investment_third_investor: "[CHARACTER.GetShortUIName|U] [Select_CString( CHARACTER.IsLocalPlayer, 'podporuješ', 'podporuje' )], čímž [CharIncreaseIncreases(CHARACTER)] [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')] [candidate_score_i][candidate_score|E] na [TITLE.GetDefinitiveName|l] o $EFFECTIVE_CHANGE|P0$$INVESTMENT_CAP_WARNING$" # todo: CHANGED (predtym: [CHARACTER.GetShortUIName|U] [Select_CString( CHARACTER.IsLocalPlayer, 'podporuješ', 'podporuje' )] [TARGET_CHARACTER.Cu)
+ change_appointment_investment_third_no_investor_neg: "[TARGET_CHARACTER.GetShortUINamePossessive|U] [candidate_score_i][candidate_score|E] na [TITLE.GetDefinitiveName|l] se snižuje o $VALUE|N0$" # todo: CHANGED (predtym: [Concept( 'candidate_score', Select_CString( TARGET_CHARACTER.IsLocalPlayer, 'Tvé skóre kandidáta', 'Skóre kandidáta' ) )
+ change_appointment_investment_third_investor_neg: "[CHARACTER.GetShortUIName|U] [CharDecreaseDecreases(CHARACTER)] [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')] [candidate_score_i][candidate_score|E] na [TITLE.GetDefinitiveName|l] o $VALUE|N0$" # todo: CHANGED (predtym: [CHARACTER.GetShortUIName|U] [Select_CString( CHARACTER.IsLocalPlayer, 'odporuješ', 'odporuje' )] [TARGET_CHARACTER.Cust)
+ change_appointment_investment_third_past_no_investor: "[TARGET_CHARACTER.GetShortUINamePossessive|U] [candidate_score_i][candidate_score|E] na [TITLE.GetDefinitiveName|l] se zvýšilo o $VALUE|P0$" # todo: CHANGED (predtym: [Concept( 'candidate_score', Select_CString( TARGET_CHARACTER.IsLocalPlayer, 'Tvé skóre kandidáta', 'Skóre kandidáta' ) )
+ change_appointment_investment_third_past_investor: "[CHARACTER.GetShortUIName|U] [Select_CString( CHARACTER.IsFemale, 'zvýšila', 'zvýšil' )] [candidate_score_i][candidate_score|E] [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')] na [TITLE.GetDefinitiveName|l] o $EFFECTIVE_CHANGE|P0$$INVESTMENT_CAP_WARNING$" # todo: CHANGED (predtym: [CHARACTER.GetShortUIName|U] [Select_CString( CHARACTER.IsFemale, 'podpořila', 'podpořil' )] [TARGET_CHARACTER.Custom('C)
+ change_appointment_investment_third_past_no_investor_neg: "[TARGET_CHARACTER.GetShortUINamePossessive|U] [candidate_score_i][candidate_score|E] na [TITLE.GetDefinitiveName|l] se snížilo o $VALUE|N0$" # todo: CHANGED (predtym: [Concept( 'candidate_score', Select_CString( TARGET_CHARACTER.IsLocalPlayer, 'Tvé skóre kandidáta', 'Skóre kandidáta' ) )
+ change_appointment_investment_third_past_investor_neg: "[CHARACTER.GetShortUIName|U] [Select_CString( CHARACTER.IsFemale, 'snížila', 'snížil' )] [candidate_score_i][candidate_score|E] [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')] na [TITLE.GetDefinitiveName|l] o $VALUE|N0$" # todo: CHANGED (predtym: [CHARACTER.GetShortUIName|U] [Select_CString( CHARACTER.IsFemale, 'odmítla', 'odmítl' )] [TARGET_CHARACTER.Custom('CZ_Sh)
  I_GAINED_INFLUENCE_EFFECT: "[Select_CString(ROOT.Char.IsFemale,'Získala','Získal')] jsi [influence_i]$VALUE|+0$" # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
  I_LOST_INFLUENCE_EFFECT: "Utratil jsi [influence_i]$VALUE|-0$"
  THEY_GAINED_INFLUENCE_EFFECT: "[CHARACTER.GetShortUIName|U] [Select_CString( CHARACTER.IsFemale, 'získala', 'získal' )] [influence_i]$VALUE|+0$"

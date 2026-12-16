@@ -24,16 +24,17 @@
  merchant_patron_fund_mercenaries_modifier_desc: "Tato postava dostává sponzorský příspěvek na žoldnéře jako patron obchodníka." # todo: NEW TRANSLATION
  merchant_patron_request_interaction.fund_mercenaries_tt: "Žoldnéři sponzorováni" # todo: NEW TRANSLATION
  merchant_patron_request_interaction_fund_buildings: "Požádat o [building_i][Concept('building','budovu')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- merchant_patron_request_interaction_fund_buildings_desc: "Požádej [recipient.GetShortUIName], aby v jedné z tvých [Concept('holdings','držav')|E] vylepšil [Concept('building','budova')|E] pomocí [Concept('character_interaction','interakce s postavou')|E] $merchant_sponsor_construction_interaction$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ merchant_patron_request_interaction_fund_buildings_desc: "Požádej [recipient.GetShortUIName], aby ve tvém [Concept('realm','panství')|E] vylepšil [Concept('building','budova')|E] pomocí [Concept('character_interaction','interakce s postavou')|E] $merchant_sponsor_construction_interaction$" # todo: CHANGED (predtym: Požádej [recipient.GetShortUIName], aby v jedné z tvých [Concept('holdings','držav')|E] vylepšil [Concept('building','bu)
  merchant_patron_request_interaction.fund_buildings_recipient_cannot_sponsor: "[recipient.GetShortUIName|U] nemůže použít $merchant_sponsor_construction_interaction$" # todo: NEW TRANSLATION
  merchant_patron_request_interaction.fund_buildings_patron_not_landed: "Abys mohl požádat o [Concept('building','budovu')|E], musíš držet [Concept('land','pozemek')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  merchant_patron_request_interaction.fund_buildings_promise_active: "[recipient.GetShortUIName|U] už má nesplněný příslib výstavby" # todo: NEW TRANSLATION
+ merchant_patron_request_interaction.fund_buildings_nothing_to_upgrade: "Ve tvém [realm|E] není žádná [building|E], kterou by [recipient.GetShortUIName] mohl vylepšit" # todo: NEW TRANSLATION
  MERCHANT_PATRON_REQUEST_FUND_BUILDINGS_NOTIFICATION: "Musím tě požádat, abys dostál naší dohodě a sponzoroval vylepšení mých držav. $MERCHANT_PATRON_REQUEST_NOTIFICATION$" # todo: NEW TRANSLATION
  merchant_patron_request_interaction.fund_buildings: "[recipient.GetShortUIName|U] musí do #V 5#! let vylepšit [Concept('building','budova')|E] v jedné z tvých [Concept('holding','državy')|E] pomocí [Concept('character_interaction','interakce s postavou')|E] $merchant_sponsor_construction_interaction$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  merchant_patron_request_interaction.fund_buildings_patron_toast: "Výstavba přislíbena" # todo: NEW TRANSLATION
- merchant_patron_request_interaction.fund_buildings_patron_tt: "[recipient.GetShortUIName|U] slibuje, že do #V 5#! let vylepší [Concept('building','budova')|E] v jedné z tvých [Concept('holdings','držav')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ merchant_patron_request_interaction.fund_buildings_patron_tt: "Získá slib od [recipient.GetShortUIName], že do #V 5#! let vylepší [Concept('building','budovu')|E] [Select_CString(actor.IsLocalPlayer,'ve tvém',Select_CString(actor.IsFemale,'v jejím','v jeho'))] [Concept('realm','panství')|E]" # todo: CHANGED (predtym: [recipient.GetShortUIName|U] slibuje, že do V 5 ! let vylepší [Concept('building','budova')|E] v jedné z tvých [Concept()
  merchant_patron_request_interaction.fund_buildings_merchant_toast: "Výstavba dlužná" # todo: NEW TRANSLATION
- merchant_patron_request_interaction.fund_buildings_merchant_tt: "Pokud slib nesplní, ztratí [Concept('prestige_i','@prestige_icon!')|E] [EmptyScope.ScriptValue('medium_prestige_loss')|N0-]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ merchant_patron_request_interaction.fund_buildings_merchant_tt: "Pokud slib nesplní, ztratí [Concept('prestige_i','@prestige_icon!')|E] [EmptyScope.ScriptValue('medium_prestige_value')|-0]" # todo: CHANGED (predtym: Pokud slib nesplní, ztratí [Concept('prestige_i','@prestige_icon!')|E] [EmptyScope.ScriptValue('medium_prestige_loss')|N)
  merchant_patron_request_interaction.fund_buildings.stewardship_focus: "[recipient.GetShortUIName|U] se zaměřuje na správcovství: $VALUE|+=0$" # todo: NEW TRANSLATION
  merchant_patron_request_interaction.fund_buildings.recipient_poor: "[recipient.GetShortUIName|U] nemá na výstavbu dost zlata: $VALUE|+=0$" # todo: NEW TRANSLATION
  gdp_merchant_patron_fund_buildings_promise_fulfilled_toast: "Příslib výstavby splněn" # todo: NEW TRANSLATION
@@ -41,7 +42,7 @@
  gdp_merchant_patron_fund_buildings_promise_unfulfilled_toast: "Příslib výstavby porušen" # todo: NEW TRANSLATION
  action_merchant_patron_fund_buildings_promise: "Nesplněný příslib výstavby" # todo: NEW TRANSLATION
  action_merchant_patron_fund_buildings_promise_label: "@building_icon! Sponzorovat državy [patron.Custom('CZ_ShortUIName_G')|V]" # todo: NEW TRANSLATION
- action_merchant_patron_fund_buildings_promise_desc: "Souhlasil jsi s vylepšením [Concept('building','budovou')|E] v [Concept('holdings','državách')|E] [patron.Custom('CZ_ShortUIName_G')] pomocí [Concept('character_interaction','interakce s postavou')|E] $merchant_sponsor_construction_interaction$. Zbývá ti [RemainingTime('merchant_patron_fund_buildings_promise')]." # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ action_merchant_patron_fund_buildings_promise_desc: "Souhlasil jsi s vylepšením [Concept('building','budovou')|E] v [Concept('realm','panství')|E] [patron.Custom('CZ_ShortUIName_G')] pomocí [Concept('character_interaction','interakce s postavou')|E] $merchant_sponsor_construction_interaction$. Zbývá ti [RemainingTime('merchant_patron_fund_buildings_promise')]." # todo: CHANGED (predtym: Souhlasil jsi s vylepšením [Concept('building','budovou')|E] v [Concept('holdings','državách')|E] [patron.Custom('CZ_Sho)
  action_merchant_patron_fund_buildings_promise_click: "#I Kliknutím otevřeš jejich hlavní državu#" # todo: NEW TRANSLATION
  put_on_notice_interaction: "Upozornit" # todo: NEW TRANSLATION
  put_on_notice_interaction_desc: "Utrať [competitive_pressure_i][Concept('competitive_pressure','konkurenčního tlaku')|E] a zahaj proti [recipient.GetShortUIName] [Concept('trade_opportunity','obchodní příležitosti')|E] namířenou proti soupeři" # todo: NEW TRANSLATION # todo: CONCEPT CASE
@@ -58,7 +59,7 @@
  put_on_notice_disrupt_charter_target_tt: "[recipient.GetShortUIName|U] musí držet [Concept('charter','listina')|E] od [Concept('merchant_patron','patrona')|E] [recipient.GetHerHis]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  put_on_notice_no_existing_rival_trade_opportunity_tt: "Už nemáš [Concept('trade_opportunity','obchodní příležitost')|E] namířenou proti soupeři" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  merge_company_interaction: "Sloučit společnost" # todo: NEW TRANSLATION
- merge_company_interaction_desc: "Navrhni pohlcení [recipient.GetPrimaryTitle.GetDefinitiveName] do [actor.GetPrimaryTitle.GetDefinitiveName|l], rozpuštění její sítě a posílení tvé [Concept('trade_competitiveness','obchodní konkurenceschopnost')|E] na jejích bývalých [Concept('trade_markets','obchodních trhů')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ merge_company_interaction_desc: "Navrhni pohlcení [recipient.GetPrimaryTitle.GetDefinitiveNameNoTooltip|V] do vlastní společnosti, rozpuštění její sítě a posílení tvé [Concept('trade_competitiveness','obchodní konkurenceschopnost')|E] na jejích bývalých [Concept('trade_markets','obchodních trhů')|E]" # todo: CHANGED (predtym: Navrhni pohlcení [recipient.GetPrimaryTitle.GetDefinitiveName] do [actor.GetPrimaryTitle.GetDefinitiveName|l], rozpuštěn)
  merge_company_interaction_notification: "Vzdej se [recipient.GetPrimaryTitle.GetDefinitiveNameNoTooltip], jejích listin a obchodních tras a staň se součástí [actor.GetPrimaryTitle.GetDefinitiveNameNoTooltip]." # todo: NEW TRANSLATION
  merge_company_interaction_extra_icon: "$strong_hook_extra_icon$" # todo: NEW TRANSLATION
  merge_company_interaction_recipient_has_routes_tt: "[recipient.GetShortUIName|U] musí provozovat alespoň jednu [Concept('trade_route','obchodní trasu')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
@@ -118,6 +119,20 @@
  purchase_land_other_tribal_holdings_become_castles_tt: "Všechna ostatní [Concept('tribal_holdings','kmenové državy')|E] na kupované půdě se změní na [Concept('castle_holdings','hradní državy')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  merchant_purchase_land_interaction_patron_tt: "Půdu lze koupit pouze od [Concept('ruler','vládce')|E], který drží půdu na tvém [Concept('market','trhu')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  new_republic_population_effect_tt: "[THIS.Char.GetName|U] se připojil k [Concept('republic','republice')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ MERCHANT_PURCHASE_LAND_PERMISSION_NEEDED_TT: "K nákupu půdy v [realm|E] [TARGET_CHARACTER.GetShortUIName] potřebuješ [Select_CString(TARGET_CHARACTER.IsFemale,'její','jeho')] svolení. O to lze požádat prostřednictvím [interaction|E] #V $merchant_request_land_purchase_permission_interaction$#!" # todo: NEW TRANSLATION
+ MERCHANT_PURCHASE_LAND_ADMIN_COUNTY_ONLY_TT: "V tomto [realm|E] lze kupovat pouze [counties|E]" # todo: NEW TRANSLATION
+ merchant_request_land_purchase_permission_interaction: "Požádat o právo na nákup půdy" # todo: NEW TRANSLATION
+ merchant_request_land_purchase_permission_interaction_desc: "Požádej [recipient.GetShortUIName] o svolení kupovat půdu v [recipient.GetPrimaryTitle.GetDefinitiveName|l], dokud [recipient.GetSheHe] jej bude držet" # todo: NEW TRANSLATION
+ merchant_request_land_purchase_permission_interaction_extra_icon: "$hook_extra_icon$" # todo: NEW TRANSLATION
+ MERCHANT_REQUEST_LAND_PURCHASE_PERMISSION_PROPOSAL: "Pokorně vás žádám, abyste mi udělil právo kupovat půdu od některého ze svých guvernérů, abych mohl založit [republic_i|E] [republic|E] a lépe spravovat místní obchod." # todo: NEW TRANSLATION
+ merchant_request_land_purchase_permission_interaction_offer_gold: "Zdvojnásobit platbu" # todo: NEW TRANSLATION
+ merchant_request_land_purchase_permission_interaction_offer_gold_desc: "Zaplať dvojnásobek [gold_i|E][gold|E], aby byl [recipient.GetShortUIName] svolnější" # todo: NEW TRANSLATION
+ merchant_request_land_purchase_permission_company_size_tt: "Velikost tvé [company_size|E] musí být alespoň [GetLaw('company_size_large').GetName]" # todo: NEW TRANSLATION
+ merchant_request_land_purchase_permission_market_tt: "O svolení můžeš požádat pouze [ruler|E], jehož [realm|E] drží půdu na tvém [market|E]" # todo: NEW TRANSLATION
+ merchant_request_land_purchase_permission_granted_tt: "Můžeš kupovat půdu v [recipient.GetPrimaryTitle.GetDefinitiveName|l], dokud jej bude [recipient.GetShortUIName] držet" # todo: NEW TRANSLATION
+ merchant_request_land_purchase_permission_no_land_tt: "@warning_icon! #X Tímto půdu nekupuješ. Stále musíš koupit [county|E] od [ruler|E] v rámci [recipient.GetPrimaryTitle.GetDefinitiveName|l] prostřednictvím [interaction|E] #V $merchant_purchase_land_interaction$#! a zaplatit za něj zvlášť#!" # todo: NEW TRANSLATION
+ merchant_request_land_purchase_permission_accepted_toast: "Právo na nákup půdy uděleno" # todo: NEW TRANSLATION
+ merchant_request_land_purchase_permission_declined_toast: "Právo na nákup půdy odmítnuto" # todo: NEW TRANSLATION
  merchant_join_republic_interaction: "Připojit se k republice" # todo: NEW TRANSLATION
  merchant_join_republic_interaction_desc: "Požádat [recipient.Custom('CZ_ShortUIName_A')], aby přijal tvůj [Concept('merchant_family','kupecká rodina')|E] mezi [patricians|E] [recipient.GetHerHis] [Concept('republic','republikou')|E], přičemž si ponecháš svou [Concept('company','společnost')|E], její [Concept('trade_routes','obchodní trasy')|E] i [Concept('trade_monopolies','obchodní monopoly')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  merchant_join_republic_interaction_extra_icon: "$hook_extra_icon$" # todo: NEW TRANSLATION
@@ -171,7 +186,7 @@
  gdp_ennobled_merchant_modifier_3: "$gdp_ennobled_merchant_modifier_1$" # todo: NEW TRANSLATION
  gdp_ennobled_merchant_modifier_3_desc: "$gdp_ennobled_merchant_modifier_1_desc$" # todo: NEW TRANSLATION
  loan_money_interaction: "Půjčit zlato" # todo: NEW TRANSLATION
- loan_money_interaction_desc: "Nabídnout [recipient.Custom('CZ_ShortUIName_D')] [Concept('loan','půjčka')|E] ve výši [gold_i|E][Concept('gold','zlata')|E] výměnou za [strong_hook_i|E][Concept('strong_hook','silnou páku')|E], nebo [weak_hook_i|E][Concept('weak_hook','slabou páku')|E], pokud [Concept('loan','půjčka')|E] nesplatí [recipient.GetHerHis] [Concept('debt','dluh')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ loan_money_interaction_desc: "Nabídnout [recipient.Custom('CZ_ShortUIName_D')] [Concept('loan','půjčka')|E] ve výši [gold_i|E][Concept('gold','zlata')|E] výměnou za [weak_hook_i|E][Concept('weak_hook','slabou páku')|E], nebo [strong_hook_i|E][Concept('strong_hook','silnou páku')|E], pokud [Concept('loan','půjčka')|E] splatí [Concept('debt','dluh')|E]" # todo: CHANGED (predtym: Nabídnout [recipient.Custom('CZ_ShortUIName_D')] [Concept('loan','půjčka')|E] ve výši [gold_i|E][Concept('gold','zlata'))
  loan_money_interaction_repudiator_warning_desc: "\n@warning_icon! #X [recipient.GetShortUIName|U] nedávno odmítl splatit dluh a označil jej za [Concept('usury','lichvu')|E]#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  LEND_MONEY_IS_IN_DEBT_REASON_1: "[recipient.GetSheHe|U] má menší [Concept('debt','dluhu')|E]: $VALUE|+=0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  LEND_MONEY_IS_IN_DEBT_REASON_2: "[recipient.GetSheHe|U] je v [Concept('debt','dluhu')|E] #V 1#! rok: $VALUE|+=0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
@@ -181,13 +196,20 @@
  LEND_MONEY_IS_IN_DEBT_REASON_6: "[recipient.GetSheHe|U] je v [Concept('debt','dluhu')|E] déle než #V 5#! let: $VALUE|+=0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  LEND_MONEY_ACCRUED_DEBT: "Celkový [Concept('debt','dluh')|E] [recipient.GetHerHis|U]: $VALUE|+=0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  loan_money_interaction_gold_trigger_tt: "[recipient.GetShortUIName] musí mít méně než [Concept('gold_i','@gold_icon!')|E]#V [EmptyScope.ScriptValue('gdp_loan_money_debt_threshold_value')|0]#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ loan_money_interaction_warmonger_trigger_tt: "[recipient.GetShortUIName] je [warlike_i][ai_warlike_personality|E] a chybí mu [gold_i|E][gold|E]" # todo: NEW TRANSLATION
+ loan_money_interaction_builder_trigger_tt: "[recipient.GetShortUIName] je [builder_i][ai_economical_boom_personality|E] nebo [pious_builder_i][ai_pious_builder_personality|E] a chybí mu [gold_i|E][gold|E]" # todo: NEW TRANSLATION
+ LEND_MONEY_WARMONGER_REASON: "[warlike_i][ai_warlike_personality|E] a nedostatek [gold_i|E][gold|E]: $VALUE|+=0$" # todo: NEW TRANSLATION
+ LEND_MONEY_WAR_CHEST_FULL_REASON: "[loan|E] by výrazně posílila [Select_CString(recipient.IsFemale,'její','jeho')] válečnou pokladnu: $VALUE|+=0$" # todo: NEW TRANSLATION
+ LEND_MONEY_BUILDER_REASON: "[recipient.Custom('AIEconomicPersonality')] a nedostatek [gold_i|E][gold|E]: $VALUE|+=0$" # todo: NEW TRANSLATION
+ LEND_MONEY_PRESSED_CLAIM_REASON: "[recipient.GetSheHe|U] chce zahájit [war|E]: $VALUE|+=0$" # todo: NEW TRANSLATION
+ LEND_MONEY_BUILDING_SLOTS_REASON: "[recipient.GetSheHe|U] chce postavit [building|E]: $VALUE|+=0$" # todo: NEW TRANSLATION
  LEND_MONEY_USURY_SIN_REASON: "[recipient.GetSheHe|U] by se podílel na [Concept('sinful','hříšného')|E] [Concept('usury','lichvu')|E]: $VALUE|+=0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  gdp_usury_forbidden_loan_tt: "@alert_icon! #M Tvůj [Concept('rite','ritus')|E] odsuzuje [Concept('usury','lichva')|E]#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  gdp_usury_discouraged_loan_tt: "@alert_icon! #M Tvůj [Concept('rite','ritus')|E] se staví proti [Concept('usury','lichvě')|E]#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  loan_money_interaction_already_loaned_tt: "[recipient.GetShortUIName|U] ti už dluží [Concept('loan','půjčka')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  LEND_MONEY_HAS_LOANS_REASON: "[recipient.GetShortUIName|U] už má jiné [Concept('loans','půjček')|E]: $VALUE|+=0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  LEND_MONEY_HAS_LOANS_FROM_ACTOR_REASON: "[recipient.GetShortUIName|U] ti už dluží [Concept('loan','půjčka')|E]: $VALUE|+=0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- LOAN_MONEY_INTERACTION_NOTIFICATION: "Zpráva o tvých finančních potížích dorazila k mé společnosti." # todo: NEW TRANSLATION
+ LOAN_MONEY_INTERACTION_NOTIFICATION: "Zpráva o tvých finančních potížích dorazila k mé [actor.Custom('MerchantOrPatricianCompanyWord')]." # todo: CHANGED (predtym: Zpráva o tvých finančních potížích dorazila k mé společnosti.)
  LOAN_MONEY_INTERACTION_OPEN_NOTIFICATION: "$LOAN_MONEY_INTERACTION_NOTIFICATION$ Mohli bychom tvému panství pomoci překonat toto těžké období, ale samozřejmě očekáváme, že nám toto riziko splatíš." # todo: NEW TRANSLATION
  LOAN_MONEY_INTERACTION_DISGUISED_NOTIFICATION: "$LOAN_MONEY_INTERACTION_NOTIFICATION$ Rádi bychom tvému panství pomohli překonat toto smutné a těžké období." # todo: NEW TRANSLATION
  LOAN_MONEY_INTERACTION_FREE_NOTIFICATION: "$LOAN_MONEY_INTERACTION_NOTIFICATION$ Můžeme tvému panství pomoci překonat toto těžké období a neočekáváme žádný zisk nad rámec splacení půjčky." # todo: NEW TRANSLATION
@@ -197,6 +219,13 @@
  demand_repayment_interaction_loan_exists_tt: "Musíš [recipient.GetShortUIName] půjčit [Concept('loan','půjčka')|E] před více než #V 2#! lety" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  demand_repayment_interaction_duration_tt: "Splacení [Concept('loan','půjčka')|E] nemůžeš požadovat, dokud neuplynou alespoň #V 2#! roky #weak ([GetCurrentDateWithDiff( GetVarTimeRemaining( loan_temp.MakeScope, 'demand_cooldown') )])#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  demand_repayment_refusal_warning_tt: "@warning_icon! #X Každé další odmítnutí splatit půjčku dále sníží [Concept('prestige_i','@prestige_icon!')|E][Concept('prestige','prestiže')|E] a [Concept('opinion','mínění')|E]#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ DEMAND_REPAYMENT_CUT_LOSSES_OPTION: "Za [gold_i]$CUT_LOSSES_GOLD|0$ #weak (nemůže si dovolit splatit celý dluh ve výši [gold_i]$LOAN_OWED|0$)#!" # todo: NEW TRANSLATION
+ gdp_loan_cut_losses_forgiven_tt_global: "[TARGET_CHARACTER.GetShortUIName|U] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'promíjí', 'promíjí')] zbývajících [gold_i|E]$VALUE|V0$, které [CHARACTER.Custom('CZ_ShortUIName_D')] dluží" # todo: NEW TRANSLATION
+ gdp_loan_cut_losses_forgiven_tt_global_past: "[TARGET_CHARACTER.GetShortUIName|U] prominul zbývajících [gold_i|E]$VALUE|V0$, které [CHARACTER.Custom('CZ_ShortUIName_D')] dlužil" # todo: NEW TRANSLATION
+ gdp_loan_cut_losses_forgiven_tt_first: "[TARGET_CHARACTER.GetShortUIName|U] ti [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'promíjí', 'promíjí')] zbývajících [gold_i|E]$VALUE|V0$, které dlužíš" # todo: NEW TRANSLATION
+ gdp_loan_cut_losses_forgiven_tt_first_past: "[TARGET_CHARACTER.GetShortUIName|U] ti prominul zbývajících [gold_i|E]$VALUE|V0$, které jsi dlužil" # todo: NEW TRANSLATION
+ gdp_loan_cut_losses_forgiven_tt_third: "$gdp_loan_cut_losses_forgiven_tt_global$" # todo: NEW TRANSLATION
+ gdp_loan_cut_losses_forgiven_tt_third_past: "$gdp_loan_cut_losses_forgiven_tt_global_past$" # todo: NEW TRANSLATION
  DEMAND_REPAYMENT_INHERITED_DEBT_NOTIFICATION: "Kdysi jsem půjčil tvému zesnulému předchůdci určitou sumu zlata.\n\nJako jeho nástupce nyní neseš povinnost tuto půjčku splatit." # todo: NEW TRANSLATION
  DEMAND_REPAYMENT_INHERITED_LOAN_NOTIFICATION: "Můj předchůdce ti kdysi poskytl půjčku.\n\nJako jeho nástupce tě nyní žádám o její splacení." # todo: NEW TRANSLATION
  DEMAND_REPAYMENT_ALL_NEW_CHAR_NOTIFICATION: "Můj předchůdce kdysi půjčil tvému předchůdci určitou sumu zlata.\n\n„Jako jeho nástupce máš nyní povinnost tento dluh splatit ty.“" # todo: NEW TRANSLATION
@@ -204,6 +233,36 @@
  DEMAND_REPAYMENT_SECOND_TIME_NOTIFICATION: "Tahle hra mě nebaví. Dlužíš mi a věřím, že tvůj slib splatit dluh nebyl lží.„\n\n[lender.GetTitledFirstName] [lender.Custom('quirk_neg_present')], když přede mnou stojí už podruhé." # todo: NEW TRANSLATION
  DEMAND_REPAYMENT_THIRD_TIME_NOTIFICATION: "Začíná mě to unavovat, [actor.Char.Custom('FormOfAddressForLiege')]! Tohle je naposledy, co tě žádám slušně; kde jsou peníze, které mi dlužíš?" # todo: NEW TRANSLATION
  DEMAND_REPAYMENT_FOURTH_TIME_NOTIFICATION: "Kdybych věděl, že jsi takový [actor.Char.Custom2('InsultAdjectiveArticle', SCOPE.sC('recipient'))], nečestný [actor.Char.Custom2('InsultNoun', SCOPE.sC('recipient'))], nikdy bych ti takovou laskavost neprokázal." # todo: NEW TRANSLATION
+ sell_loan_interaction: "Prodat půjčku" # todo: NEW TRANSLATION
+ sell_loan_interaction_desc: "Prodej [recipient.Custom('CZ_ShortUIName_D')] nesplacenou [loan|E] za veškeré dosud dlužné [gold_i|E][gold|E]" # todo: NEW TRANSLATION
+ SELL_LOAN_SELECT_DEBTOR: "Vyber dlužníka" # todo: NEW TRANSLATION
+ SELL_LOAN_INTERACTION_NOTIFICATION: "Už mě unavuje nahánět ty zoufalé kumpány, kteří mě kdysi prosili o peníze. Možná budeš mít při vymáhání mého zlata větší štěstí.\n\nSmlouvy jsem připravil, stačí se podepsat #EMP právě#! tady…" # todo: NEW TRANSLATION
+ sell_loan_usury_secret_lost_tt: "Ztrácíš své [secret|E] $secret_disguised_usury$ týkající se [debtor.GetShortUIName]" # todo: NEW TRANSLATION
+ rival_sold_disguised_usury_loan: "[TARGET_CHARACTER.GetShortUIName|U] se pokusil prodat [CHARACTER.Custom('CZ_ShortUIName_D')] půjčku se skrytým [interest|E]." # todo: NEW TRANSLATION
+ rival_sold_disguised_usury_loan_corresponding: "[CHARACTER.GetShortUIName|U] se pokusil prodat [TARGET_CHARACTER.Custom('CZ_ShortUIName_D')] půjčku se skrytým [interest|E]." # todo: NEW TRANSLATION
+ house_relation_reason_sold_disguised_usury_loan_desc: "[char.GetShortUINameNotMe|U] se pokusil prodat [target_char.GetShortUINameNotMe] půjčku se skrytým [interest|E]" # todo: NEW TRANSLATION
+ sell_loan_usury_exposure_risk_tt: "@alert_icon! #M [recipient.GetShortUIName|U] odhalí tvé [secret|E] $secret_disguised_usury$#!" # todo: NEW TRANSLATION
+ sell_loan_interaction_afford_tt: "[recipient.GetShortUIName|U] si nemůže dovolit koupit tuto [loan|E]" # todo: NEW TRANSLATION
+ sell_loan_interaction_afford_single_tt: "[recipient.GetShortUIName|U] si nemůže dovolit koupit tvou [loan|E]" # todo: NEW TRANSLATION
+ sell_loan_interaction_afford_any_tt: "[recipient.GetShortUIName|U] si nemůže dovolit koupit žádnou z tvých [loans|E]" # todo: NEW TRANSLATION
+ sell_loan_interaction_toast: "Půjčka prodána" # todo: NEW TRANSLATION
+ sell_loan_transferred_tt_global: "[loan|E] [CHARACTER.Custom('CZ_ShortUIName_G')] ve výši [gold_i|E]$VALUE|V0$ přechází na [TARGET_CHARACTER.GetShortUIName]" # todo: NEW TRANSLATION
+ sell_loan_transferred_tt_global_past: "[loan|E] [CHARACTER.Custom('CZ_ShortUIName_G')] ve výši [gold_i|E]$VALUE|V0$ přešla na [TARGET_CHARACTER.GetShortUIName]" # todo: NEW TRANSLATION
+ sell_loan_transferred_tt_first: "Tvá [loan|E] ve výši [gold_i|E]$VALUE|V0$ přechází na [TARGET_CHARACTER.GetShortUIName]" # todo: NEW TRANSLATION
+ sell_loan_transferred_tt_first_past: "Tvoje [loan|E] ve výši [gold_i|E]$VALUE|V0$ přešla na [TARGET_CHARACTER.GetShortUIName]" # todo: NEW TRANSLATION
+ sell_loan_transferred_tt_third: "$sell_loan_transferred_tt_global$" # todo: NEW TRANSLATION
+ sell_loan_transferred_tt_third_past: "$sell_loan_transferred_tt_global_past$" # todo: NEW TRANSLATION
+ SELL_LOAN_ACTOR_FRIEND_REASON: "[actor.GetShortUIName|U] [CharAreIs(actor)] [recipient.GetShortUINamePossessive] [friend|E]: $VALUE|+=0$" # todo: NEW TRANSLATION
+ SELL_LOAN_DEBTOR_RIVAL_REASON: "[secondary_actor.GetShortUIName|U] [CharAreIs(secondary_actor)] [recipient.GetShortUINamePossessive] [rival|E]: $VALUE|+=0$" # todo: NEW TRANSLATION
+ SELL_LOAN_DEBTOR_FRIEND_REASON: "[secondary_actor.GetShortUIName|U] [CharAreIs(secondary_actor)] [recipient.GetShortUINamePossessive] [friend|E] nebo [lover|E]: $VALUE|+=0$" # todo: NEW TRANSLATION
+ SELL_LOAN_DEBTOR_HOUSE_RELATION_REASON: "Úroveň vztahu mezi [house_relation|E] a [house|E] [secondary_actor.Custom('CZ_ShortUIName_G')]: $VALUE|+=0$" # todo: NEW TRANSLATION
+ SELL_LOAN_DEBTOR_AT_WAR_REASON: "[recipient.GetShortUIName|U] [CharAreIs(recipient)] ve [war|E] s [secondary_actor.GetShortUIName]: $VALUE|+=0$" # todo: NEW TRANSLATION
+ SELL_LOAN_USURY_SIN_REASON: "[recipient.GetSheHe|U] by se podílel na [sinful|E] [usury|E]: $VALUE|+=0$" # todo: NEW TRANSLATION
+ SELL_LOAN_USURY_FORBIDDEN_REASON: "[faith|E] [recipient.GetFaith.GetAdjective|U] zakazuje [usury|E]: $VALUE|+=0$" # todo: NEW TRANSLATION
+ SELL_LOAN_DEBTOR_CAN_REPAY_REASON: "[secondary_actor.GetShortUIName|U] si může dovolit splatit dluh: $VALUE|+=0$" # todo: NEW TRANSLATION
+ SELL_LOAN_DEBTOR_IN_DEBT_REASON: "[secondary_actor.GetShortUIName|U] [CharAreIs(secondary_actor)] v [debt|E]: $VALUE|+=0$" # todo: NEW TRANSLATION
+ SELL_LOAN_DEBTOR_REPUDIATOR_REASON: "[secondary_actor.GetShortUIName|U] nedávno dosáhl zrušení dluhu kvůli [usury|E]: $VALUE|+=0$" # todo: NEW TRANSLATION
+ SELL_LOAN_DEBTOR_CAN_REPUDIATE_REASON: "[faith|E] [secondary_actor.Custom('CZ_ShortUIName_G')] může [usury|E] odmítnout: $VALUE|+=0$" # todo: NEW TRANSLATION
  gdp_usury_discouraged_modifier: "Penězoměnec" # todo: NEW TRANSLATION
  gdp_usury_discouraged_modifier_desc: "Tato postava si půjčováním [Concept('gold','zlatem')|E] na [Concept('interest','úrok')|E] vydělává na živobytí, a její [Concept('rite','ritus')|E] se na [Concept('usury','lichvu')|E] mračí." # todo: NEW TRANSLATION # todo: CONCEPT CASE
  gdp_usury_outsider_lending_modifier: "Věřitel cizincům" # todo: NEW TRANSLATION
@@ -214,6 +273,7 @@
  loan_money_interaction_open_interest_desc: "Půjčit [recipient.Custom('CZ_ShortUIName_A')] [Concept('gold_i','@gold_icon!')|E][Concept('gold','zlata')|E] na předem oznámený [Concept('interest','úrok')|E]. Dlužník tak bude dlužit o #V 25 %#! více, než dostane." # todo: NEW TRANSLATION # todo: CONCEPT CASE
  loan_money_interaction_open_interest_sin_desc: "Půjčit [Concept('loan','půjčka')|E] [recipient.Custom('CZ_ShortUIName_A')] [Concept('gold_i','@gold_icon!')|E][Concept('gold','zlata')|E] na předem oznámený [Concept('interest','úrok')|E]. Dlužník tak bude dlužit o #V 25 %#! více, než dostane, ale přijdeš o [piety_i|E][Concept('piety','zbožnost')|E] a @spiritual_fulfillment_icon![Concept('spiritual_fulfillment','duchovní naplnění')|E], protože tvůj [Concept('rite','ritus')|E] odsuzuje [Concept('usury','lichva')|E]." # todo: NEW TRANSLATION # todo: CONCEPT CASE
  loan_money_interaction_disguised_interest: "Zastřít úrok" # todo: NEW TRANSLATION
+ loan_money_interaction_disguised_interest_desc: "Půjč [recipient.Custom('CZ_ShortUIName_D')] [gold_i|E][gold|E] s [interest|E] skrytým mezi poplatky a dary, takže bude dlužit o #V 15 %#! více, než obdržíš. Získáš [secret|E] $secret_disguised_usury$" # todo: NEW TRANSLATION
  loan_money_interaction_disguised_interest_sin_desc: "Půjčit [recipient.Custom('CZ_ShortUIName_A')] [Concept('gold_i','@gold_icon!')|E][Concept('gold','zlata')|E] na [Concept('interest','úrok')|E] skrytý v poplatcích a darech. Dlužník tak bude dlužit o #V 15 %#! více, než dostane. Získáš [Concept('secret','tajemství')|E] $secret_disguised_usury$. Tvé [Concept('clergy','duchovenstvo')|E] v tom žádné [Concept('usury','lichvách')|E] nespatřuje, dokud toto [Concept('secret','tajemství')|E] nevyjde najevo." # todo: NEW TRANSLATION # todo: CONCEPT CASE
  loan_money_interaction_interest_free: "Půjčit bez úroku" # todo: NEW TRANSLATION
  loan_money_interaction_interest_free_desc: "Půjčit [Concept('loan','půjčka')|E] [recipient.Custom('CZ_ShortUIName_A')] [Concept('gold_i','@gold_icon!')|E][Concept('gold','zlata')|E] zcela bez [Concept('interest','úroku')|E], čímž získáš od dlužníka [Concept('opinion','mínění')|E] #P +[actor.MakeScope.ScriptValue('gdp_interest_free_loan_opinion_value')|0]#!." # todo: NEW TRANSLATION # todo: CONCEPT CASE
@@ -247,16 +307,16 @@
  secret_disguised_usury_type_desc: "Tato postava půjčila [Concept('gold','zlato')|E] na [Concept('interest','úrok')|E] skrytý v poplatcích a darech, což její [Concept('rite','ritus')|E] odsuzuje jako [Concept('usury','lichva')|E]." # todo: NEW TRANSLATION # todo: CONCEPT CASE
  secret_disguised_usury_desc: "Půjčil [Concept('gold','zlato')|E] [TARGET_CHARACTER.Custom('CZ_ShortUIName_D')] na skrytý [Concept('interest','úrok')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  secret_disguised_usury_tooltip_desc: "Tato postava půjčila [Concept('gold','zlato')|E] [TARGET_CHARACTER.Custom('CZ_ShortUIName_D')] na [Concept('interest','úrok')|E] skrytý v poplatcích a darech, což [CHARACTER.GetHerHis] [Concept('rite','ritus')|E] odsuzuje jako [Concept('usury','lichva')|E]." # todo: NEW TRANSLATION # todo: CONCEPT CASE
- gdp_usury_secret_exposed_toast: "Tvůj skrytý [Concept('interest','úrok')|E] z [Concept('loan','půjčky')|E] [secret_target.Custom('CZ_ShortUIName_D')] vyšel najevo jako [Concept('usury','lichva')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ gdp_usury_secret_exposed_toast_title: "$secret_disguised_usury$ odhaleno" # todo: NEW TRANSLATION
  gdp_usury_charitable_loan_tt: "Půjčovat bez [Concept('interest','úroku')|E] je podle tvého [Concept('rite','ritu')|E] dobročinný čin." # todo: NEW TRANSLATION # todo: CONCEPT CASE
  forgive_loan_tt: "[CHARACTER.GetShortUIName|U] odpustí [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')] [Concept('loan','půjčka')|E] #weak ([Concept('gold_i','@gold_icon!')|E]$VALUE|0V$)#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  gdp_usury_loan_repudiated_notification: "Půjčka prohlášena za lichvu" # todo: NEW TRANSLATION
  sponsor_war_interaction: "Sponzorovat válku" # todo: NEW TRANSLATION
  sponsor_war_interaction_desc: "Podpořit válečné úsilí [recipient.Custom('CZ_ShortUIName_G')] výměnou za [hook_i|E][Concept('hook','páku')|E] a trochu [Concept('prestige_i','@prestige_icon!')|E][Concept('prestige','prestiže')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  merchant_fund_mercenaries_modifier: "Sponzor žoldnéřů" # todo: NEW TRANSLATION
- merchant_fund_mercenaries_modifier_desc: "Tato postava získává sponzorskou podporu žoldnéřů od obchodníka." # todo: NEW TRANSLATION
+ merchant_fund_mercenaries_modifier_desc: "Tato postava získává financování žoldnéřů od sponzora." # todo: CHANGED (predtym: Tato postava získává sponzorskou podporu žoldnéřů od obchodníka.)
  sponsor_war_interaction.fund_maa: "[recipient.GetShortUIName|U] naverbuje náhodný [Concept('regiment','pluk')|E] [Concept('men_at_arms','ozbrojenců')|E] (#EMP velikost #V 1#!#!)\n#weak Typ může být libovolný, k němuž má [recipient.GetShortUIName] [CharHaveHas(recipient)] přístup#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- MERCHANT_SPONSOR_WAR_NOTIFICATION: "Má obchodní společnost vám naléhavě chce pomoci ve vašich spravedlivých konfliktech." # todo: NEW TRANSLATION
+ MERCHANT_SPONSOR_WAR_NOTIFICATION: "Má [actor.Custom('MerchantOrPatricianCompanyWord')] vám naléhavě chce pomoci ve vašich spravedlivých konfliktech." # todo: CHANGED (predtym: Má obchodní společnost vám naléhavě chce pomoci ve vašich spravedlivých konfliktech.)
  MERCHANT_SPONSOR_WAR_MERCENARIES_NOTIFICATION: "$MERCHANT_SPONSOR_WAR_NOTIFICATION$ Bylo by nám ctí sponzorovat shromáždění a nábor žoldnéřů, kteří posílí vaše vojsko." # todo: NEW TRANSLATION
  MERCHANT_SPONSOR_WAR_MAA_NOTIFICATION: "$MERCHANT_SPONSOR_WAR_NOTIFICATION$ Bylo by nám ctí sponzorovat nový pluk vycvičených bojovníků, kteří posílí vaše vojsko." # todo: NEW TRANSLATION
  unlock_military_merchant_patron_requests_tt: "Nemáš [Concept('company_purpose','zaměření společnosti')|E] [GetLaw('company_purpose_creditor').GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
@@ -296,7 +356,7 @@
  action_can_make_loan_money_interaction_combined_group_label: "@gold_icon! Můžeš $loan_money_interaction$ vládcům" # todo: NEW TRANSLATION
  action_can_make_loan_money_interaction_combined_label: "[recipient.GetUINameNoTooltip]" # todo: NEW TRANSLATION
  action_can_make_loan_money_interaction_combined_group_name: "Můžeš $loan_money_interaction$ několika vládcům" # todo: NEW TRANSLATION
- action_can_make_loan_money_interaction_combined_group_description: "Můžeš půjčit [Concept('gold_i','@gold_icon!')|E][Concept('gold','zlata')|E] [Concept('ruler','vládce')|E] výměnou za [strong_hook_i|E][Concept('strong_hook','silnou páku')|E], nebo za [weak_hook_i|E][Concept('weak_hook','slabou páku')|E], pokud půjčka [Concept('loan','půjčka')|E] nesplatí jeho [Concept('debt','dluhu')|E]." # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ action_can_make_loan_money_interaction_combined_group_description: "Můžeš půjčit [Concept('gold_i','@gold_icon!')|E][Concept('gold','zlata')|E] [Concept('ruler','vládce')|E] výměnou za [strong_hook_i|E][Concept('strong_hook','silnou páku')|E], pokud půjčka [Concept('loan','půjčka')|E] splatí jeho [Concept('debt','dluhu')|E], nebo za [weak_hook_i|E][Concept('weak_hook','slabou páku')|E] v opačném případě." # todo: CHANGED (predtym: Můžeš půjčit [Concept('gold_i','@gold_icon!')|E][Concept('gold','zlata')|E] [Concept('ruler','vládce')|E] výměnou za [st)
  action_can_make_loan_money_interaction_combined_unimportant: "@alert_icon! #alert_trial Všichni možní dlužníci mají nízký [Concept('income','příjem')|E], nespolehlivou [Concept('personalities','osobnost')|E], nepřátelství vůči tobě nebo tvému [Concept('house','rodu')|E], jiné nesplacené [Concept('loans','půjčky')|E], čelí riskantním [Concept('wars','válkami')|E] či [Concept('factions','frakce')|E], považují tvou [Concept('faith','víru')|E] za [Concept('faith_hostile','nepřátelský')|E], nebo tvou nabídku momentálně nepřijmou#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  action_can_compel_seize_realm_debtor_to_war: "@alliance_icon! Můžeš $gdp_merchant_seize_realm_call_debtor_interaction$" # todo: NEW TRANSLATION
  action_can_compel_seize_realm_debtor_to_war_label: "$action_can_compel_seize_realm_debtor_to_war$ — [recipient.GetShortUINameNoTooltip]" # todo: NEW TRANSLATION
@@ -318,6 +378,16 @@
  action_can_make_sponsor_war_interaction_combined_group_name: "$action_can_make_sponsor_war_interaction$" # todo: NEW TRANSLATION
  action_can_make_sponsor_war_interaction_combined_group_description: "Sponzoruj válečné úsilí [Concept('ruler','vládce')|E] výměnou za [Concept('hook','páku')|E] a trochu [Concept('renown','věhlas')|E]." # todo: NEW TRANSLATION # todo: CONCEPT CASE
  action_can_make_sponsor_war_interaction_combined_unimportant: "@warning_icon! #X Žádná z nabídek nebude přijata#!" # todo: NEW TRANSLATION
+ action_can_make_patrician_sponsor_war_interaction: "Podpořit válku svého $game_concept_liege_possessive$" # todo: NEW TRANSLATION
+ action_can_make_patrician_sponsor_war_interaction_label: "@war_icon! Můžeš podpořit válku svého $game_concept_liege_possessive$" # todo: NEW TRANSLATION
+ action_can_make_patrician_sponsor_war_interaction_desc: "$sponsor_war_interaction_desc$" # todo: NEW TRANSLATION
+ action_can_make_patrician_sponsor_war_interaction_unimportant: "$action_can_make_sponsor_war_interaction_unimportant$" # todo: NEW TRANSLATION
+ action_can_make_patrician_sponsor_war_interaction_click: "$action_can_make_sponsor_war_interaction_click$" # todo: NEW TRANSLATION
+ action_can_make_patrician_sponsor_war_interaction_combined_group_label: "$action_can_make_sponsor_war_interaction_combined_group_label$" # todo: NEW TRANSLATION
+ action_can_make_patrician_sponsor_war_interaction_combined_label: "$action_can_make_patrician_sponsor_war_interaction$ – [recipient.GetShortUIName]" # todo: NEW TRANSLATION
+ action_can_make_patrician_sponsor_war_interaction_combined_group_name: "$action_can_make_patrician_sponsor_war_interaction$" # todo: NEW TRANSLATION
+ action_can_make_patrician_sponsor_war_interaction_combined_group_description: "$action_can_make_sponsor_war_interaction_combined_group_description$" # todo: NEW TRANSLATION
+ action_can_make_patrician_sponsor_war_interaction_combined_unimportant: "$action_can_make_sponsor_war_interaction_combined_unimportant$" # todo: NEW TRANSLATION
  house_has_feud_relation_with_trigger.tt: "Tvůj [Concept('house_relation','vztah rodů')|E] je [house_feuding|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  gdp_trade_privileges_modifier: "Získaná obchodní privilegia" # todo: NEW TRANSLATION
  gdp_trade_privileges_modifier_desc: "Této postavě její patron udělil určitá obchodní privilegia." # todo: NEW TRANSLATION
@@ -479,10 +549,10 @@
  action_assign_trader_combined_group_description: "K několika [Concept('trade_routes','obchodními trasami')|E] nejsou přiděleni žádní [Concept('traders','obchodníci')|E]. Měli byste je určit.\n\n$action_assign_trader_help$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  action_assign_trader_combined_unimportant: "@warning_icon! #X Nemáte žádné vhodné [Concept('associates','společníci')|E], které byste mohli určit jako [Concept('traders','obchodníci')|E]#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  grant_merchant_charter_interaction: "Udělit obchodní listinu" # todo: NEW TRANSLATION
- grant_merchant_charter_interaction_desc: "Udělit [recipient.Custom('CZ_ShortUIName_D')] [Concept('charter','listina')|E] pro [actor.GetPrimaryTitle.GetDefinitiveName|l]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ grant_merchant_charter_interaction_desc: "Udělit [recipient.GetShortUINameNoTooltip] [Concept('charter','listina')|E] pro [actor.GetPrimaryTitle.GetDefinitiveName|l]" # todo: CHANGED (predtym: Udělit [recipient.Custom('CZ_ShortUIName_D')] [Concept('charter','listina')|E] pro [actor.GetPrimaryTitle.GetDefinitiveN)
  grant_merchant_charter_interaction_notification: "Počínání vaší společnosti je chloubou a službou pro [actor.GetPrimaryTitle.GetTierAsNameNoTooltip]. Přijměte tuto listinu jako důkaz mé úcty, kterou si zasloužíte." # todo: NEW TRANSLATION
  request_merchant_charter_interaction: "Požádat o obchodní listinu" # todo: NEW TRANSLATION
- request_merchant_charter_interaction_desc: "Požádat [recipient.Custom('CZ_ShortUIName_A')], aby udělil [Concept('charter','listina')|E] pro [actor.GetPrimaryTitle.GetDefinitiveName|l]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ request_merchant_charter_interaction_desc: "Požádat [recipient.GetShortUINameNoTooltip], aby udělil [Concept('charter','listina')|E] pro [actor.GetPrimaryTitle.GetDefinitiveName|l]" # todo: CHANGED (predtym: Požádat [recipient.Custom('CZ_ShortUIName_A')], aby udělil [Concept('charter','listina')|E] pro [actor.GetPrimaryTitle.G)
  request_merchant_charter_interaction_notification: "Má společnost věrně slouží vám i poddaným [actor.GetPrimaryTitle.GetTierAsNameNoTooltip]. Pokorně žádáme o listinu, která by uznala naše služby a úsilí." # todo: NEW TRANSLATION
  request_merchant_charter_interaction_extra_icon: "$hook_extra_icon$" # todo: NEW TRANSLATION
  request_merchant_charter_patron_requirement_tt: "O listinu lze požádat pouze svého [Concept('merchant_patron','patrona')|E] #weak ([actor.GetSuzerain.GetShortUIName])#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
@@ -500,7 +570,7 @@
  merchant_charter_grant_single_charter_same_tt: "Již jste udělili [Concept('charter','listina')|E] [recipient.GetShortUIName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  will_abuse_charter_reason: "Plánuje zneužít [Concept('charter','listina')|E]: $VALUE|=+0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  CHARTER_HOLDER_ABUSED_CHARTER_REASON: "Současný držitel [Concept('charter','listiny')|E] zneužil svou pravomoc: $VALUE|=+0$" # todo: NEW TRANSLATION
- merchant_charter_unlocks_tt: "@alert_icon! Postavy s [Concept('charters','listinami')|E] získají přístup k:\n$EFFECT_LIST_BULLET$#EMP #V $abuse_charter_authority_decision$#!#! [Concept('decision','rozhodnutí')|E]\n$EFFECT_LIST_BULLET$#EMP #V $benevolent_charter_authority_decision$#!#! [Concept('decision','rozhodnutí')|E]\n$EFFECT_LIST_BULLET$#EMP #V $leverage_charter_authority_interaction$#!#! [Concept('interaction','interakce')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ merchant_charter_unlocks_tt: "@alert_icon! Postavy s [Concept('charters','listinami')|E] získají přístup k:\n$EFFECT_LIST_BULLET$[GetDecisionWithKey('abuse_charter_authority_decision').GetName] [Concept('decision','rozhodnutí')|E]\n$EFFECT_LIST_BULLET$[GetDecisionWithKey('benevolent_charter_authority_decision').GetName] [Concept('decision','rozhodnutí')|E]\n$EFFECT_LIST_BULLET$#EMP #V $leverage_charter_authority_interaction$#!#! [Concept('interaction','interakce')|E]" # todo: CHANGED (predtym: @alert_icon! Postavy s [Concept('charters','listinami')|E] získají přístup k:\n$EFFECT_LIST_BULLET$ EMP V $abuse_charter)
  merchant_charter_no_more_abuse: "Tvůj [Concept('merchant_patron','patron')|E] zareagoval na tvé činy" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  merchant_charter_of_patron_or_liege: "Jakýkoli držený [Concept('charter','listina')|E] [Concept('artifact','artefaktu')|E]:" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  merchant_charter_of_patron_or_liege_equipped: "$EFFECT_LIST_BULLET$Je právě vybaven" # todo: NEW TRANSLATION
@@ -543,7 +613,7 @@
  gravely_abused_charter_authority: "Hrubé zneužití pravomocí" # todo: NEW TRANSLATION
  abused_charter_authority_family: "Rodinné zneužití pravomocí" # todo: NEW TRANSLATION
  leverage_charter_authority_interaction: "Využít pravomoc patrona" # todo: NEW TRANSLATION
- leverage_charter_authority_interaction_desc: "Snížit [Concept('trade_competitiveness','obchodní konkurenceschopnost')|E] [recipient.GetUINamePossessive]\n@alert_icon! Tvůj [Concept('merchant_patron','patron')|E] může na toto zneužití pravomocí zareagovat" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ leverage_charter_authority_interaction_desc: "Snížit [Concept('trade_competitiveness','obchodní konkurenceschopnost')|E] [recipient.GetUINamePossessiveNoTooltip]\n@alert_icon! #M Tvůj [Concept('merchant_patron','patron')|E] může na toto zneužití pravomocí zareagovat#!" # todo: CHANGED (predtym: Snížit [Concept('trade_competitiveness','obchodní konkurenceschopnost')|E] [recipient.GetUINamePossessive]\n@alert_icon!)
  leverage_charter_authority_their_charter_tt: "[recipient.GetShortUIName] nesmí mít platnou [Concept('charter','listinu')|E] od stejného [Concept('merchant_patron','patrona')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  merchant_charter_granted_title: "Listina udělena" # todo: NEW TRANSLATION
  abused_charter_authority_opinion: "Zneužití pravomocí z listiny" # todo: NEW TRANSLATION
@@ -573,7 +643,7 @@
  action_leverage_charter_combined_unimportant: "@alert_icon! #alert_trial Na tvých [Concept('markets','trhy')|E] nepůsobí žádní platní příjemci#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  charter_destroyed_title: "Listina zničena" # todo: NEW TRANSLATION
  revoke_merchant_charter_interaction: "Odvolat obchodní listinu" # todo: NEW TRANSLATION
- revoke_merchant_charter_interaction_desc: "Zrušit [Concept('charter','listinu')|E] [recipient.GetShortUINamePossessive] pro [recipient.GetPrimaryTitle.GetDefinitiveName|l]" # todo: NEW TRANSLATION
+ revoke_merchant_charter_interaction_desc: "Zrušit [Concept('charter','listinu')|E] [recipient.GetShortUINamePossessiveNoTooltip] pro [recipient.GetPrimaryTitle.GetDefinitiveName|l]" # todo: CHANGED (predtym: Zrušit [Concept('charter','listinu')|E] [recipient.GetShortUINamePossessive] pro [recipient.GetPrimaryTitle.GetDefinitiv)
  revoke_merchant_charter_interaction_notification: "Už nesloužíte panství tak jako dříve. Musím požadovat, abyste vrátili listinu udělenou vaší společnosti." # todo: NEW TRANSLATION
  charter_revocation_refused: "Odvolání listiny odmítnuto" # todo: NEW TRANSLATION
  charter_destroyed_upon_imprisonment_tt: "[Concept('charter','Listina')|E] bude zničena při [Concept('imprisonment','uvěznění')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
@@ -662,7 +732,7 @@
  company_commission_inspiration_interaction_tt: "[recipient.GetShortUIName|U] získá náhodnou [Concept('inspiration','inspiraci')|E] a vy ji budete [Concept('sponsor','mecenáš')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  character_already_inspired_tt: "[THIS.Char.GetShortUIName|U] už má [Concept('inspiration','inspirace')|E] #weak ([THIS.Char.GetCurrentInspiration.GetName])#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  start_hostile_takeover_interaction: "Pokusit se o nepřátelské převzetí" # todo: NEW TRANSLATION
- start_hostile_takeover_interaction_desc: "Pokuste se zabrat majetek [recipient.GetPrimaryTitle.GetName|l], rozbít jeho síť a posílit svou [Concept('trade_competitiveness','obchodní konkurenceschopnost')|E] na jejich bývalých [Concept('trade_markets','obchodních trhů')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ start_hostile_takeover_interaction_desc: "Pokuste se zabrat majetek [recipient.GetPrimaryTitle.GetDefinitiveNameNoTooltip|V], rozbít jeho síť a posílit svou [Concept('trade_competitiveness','obchodní konkurenceschopnost')|E] na jejich bývalých [Concept('trade_markets','obchodních trhů')|E]" # todo: CHANGED (predtym: Pokuste se zabrat majetek [recipient.GetPrimaryTitle.GetName|l], rozbít jeho síť a posílit svou [Concept('trade_competit)
  hostile_takeover_company_size_trigger: "Vaše [Concept('company_size','velikost společnosti')|E] #weak ([actor.MakeScope.ScriptValue('company_size_value')|V0])#! nesmí být menší než [recipient.Custom('CZ_ShortUIName_G')] #weak ([recipient.MakeScope.ScriptValue('company_size_value')|V0])#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  hostile_takeover_hook_trigger: "Musíte mít [Concept('strong_hook_i','@unspent_strong_hook_icon!')|E][Concept('strong_hook','silné páky')|E] na [recipient.Custom('CZ_ShortUIName_A')], nebo [hook_i|E][Concept('hook','páku')|E] alespoň na #V 1#! z [recipient.GetHerHis] [Concept('associates','společníků')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  hostile_takeover_patron_trigger: "Musíte být [Concept('friends','přátelé')|E], [Concept('lover','milenec')|E], [Concept('married','sezdán')|E] s [Concept('merchant_patron','patronem')|E] [recipient.GetHerHis] nebo na něj mít [Concept('hook_i','@cs_weak_hook_icon!')|E][Concept('hook','páky')|E] #weak ([recipient.GetSuzerain.GetShortUIName])#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
@@ -679,7 +749,7 @@
  share_market_insights_interaction_decline_toast: "Sdílení znalostí odmítnuto" # todo: NEW TRANSLATION
  gdp_increase_expertise_lower_than_target_effect_tt: "[CHARACTER.GetShortUINamePossessive|U] [Concept('company','Společnost')|E] získá #V 5#! [Concept('expertise_levels','úrovně zkušenosti')|E] v každé [Concept('trade_category_short','kategorii')|E], v níž má nižší úroveň než [TARGET_CHARACTER.GetShortUINamePossessive] $game_concept_company$:" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  gdp_increase_expertise_lower_than_target_category_tt: "[category.GetName]" # todo: NEW TRANSLATION
- steal_market_insights_interaction: "Ukrást znalosti o zboží" # todo: NEW TRANSLATION
+ steal_market_insights_interaction: "Ukrást znalosti o zboží #weak (Intrika)#!" # todo: CHANGED (predtym: Ukrást znalosti o zboží)
  steal_market_insights_interaction_desc: "Pokuste se ukrást [Concept('trade_expertise','obchodní zkušenost')|E] jiné [Concept('company','společnost')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  gdp_steal_market_insights_scheme_target_valid_category_tt: "[THIS.Char.GetShortUINamePossessive|U] [Concept('company','Společnost')|E] #bold nemá#! [Concept('trade_category','kategorie zboží')|E] s vyšší [Concept('trade_expertise','obchodní zkušeností')|E] než vy" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  merchant_ransom_interaction: "Zaplatit výkupné za vládce" # todo: NEW TRANSLATION
@@ -702,7 +772,69 @@
  action_can_merchant_ransom_combined_unimportant: "@alert_icon! #alert_trial Nemůžeš si dovolit výkupné žádného vládce#!" # todo: NEW TRANSLATION
  action_can_merchant_ransom_unimportant: "@alert_icon! #alert_trial Nemůžeš si dovolit výkupné za [secondary_recipient.Custom('CZ_TitledFirstName_G')], nebo by ho [recipient.Custom('CZ_TitledFirstName_G')] nyní nepřijal#!" # todo: NEW TRANSLATION
  action_can_merchant_ransom_click: "#I Kliknutím otevřeš interakci#!" # todo: NEW TRANSLATION
+ gdp_trade_competition_share: "[GuiScope.SetRoot( actor.MakeScope ).AddScope( 'recipient', recipient.MakeScope ).ScriptValue('gdp_main_trade_competitor_share_loc_value')|V%0]" # todo: NEW TRANSLATION
+ gdp_trade_competition_competitiveness: "Základní [competitiveness_i|E][competitiveness|E] [recipient.Custom('CZ_ShortUIName_G')] činí [recipient.MakeScope.ScriptValue('gdp_trade_competitiveness_value')|V0], zatímco tvoje činí [actor.MakeScope.ScriptValue('gdp_trade_competitiveness_value')|V0]." # todo: NEW TRANSLATION
+ gdp_trade_competition_unimportant: "@alert_icon! #alert_trial [recipient.GetShortUIName] je tvůj [friend|E], [lover|E], [ally|E] nebo člen tvé [trade_league|E]#!" # todo: NEW TRANSLATION
+ gdp_trade_competition_combined_unimportant: "@alert_icon! #alert_trial Všichni jsou tví [friends|E], [lovers|E], [allies|E] nebo členové tvé [trade_league|E]#!" # todo: NEW TRANSLATION
+ action_main_trade_competitors: "@competitiveness_icon! [recipient.GetShortUINameNoTooltip] soupeří s tvými $game_concept_trade_routes$" # todo: NEW TRANSLATION
+ action_main_trade_competitors_label: "@competitiveness_icon! [recipient.GetShortUINameNoTooltip] s tebou soupeří o [good.GetNameWithIconNoTooltip] na trhu [market.GetNameNoTooltip|lV]" # todo: NEW TRANSLATION
+ action_main_trade_competitors_desc: "[recipient.GetShortUIName] podle odhadů ovládá $gdp_trade_competition_share$ obchodu s [primary_good|E] na tvých [trade_routes|E], nejvíce s [good.GetNameWithIcon] na trhu [market.GetName|l].\n\n$gdp_trade_competition_competitiveness$[recipient.Custom('GdpTradeCompetitorDomicile')]\n\n$action_main_trade_competitors_help$" # todo: NEW TRANSLATION
+ gdp_trade_competition_domicile: "\n\n[ROOT.Char.GetSheHe|U] provozuje svou @merchant_company_icon![company|E] z [ROOT.Char.GetDomicile.GetLocation.GetName], v [ROOT.Char.GetDomicile.GetLocation.GetTradeMarket.GetName|l]." # todo: NEW TRANSLATION
+ gdp_trade_competition_no_domicile: "" # todo: NEW TRANSLATION
+ action_main_trade_competitors_help: "#help Oslab je pomocí [hostile_schemes|E], jako je [GetScheme('gdp_disrupt_trade_routes').GetTypeName], nebo [GetScheme('murder').GetTypeName] zavraždi je či jejich nejlepší [traders|E]. Také můžeš přesunout své $game_concept_trade_routes$ na [markets|E], kde neobchodují.#!" # todo: NEW TRANSLATION
+ action_main_trade_competitors_click: "#I Kliknutím otevřeš pohled na postavu#!" # todo: NEW TRANSLATION
+ action_main_trade_competitors_unimportant: "@alert_icon! #alert_trial Tvé [trade_routes|E], s nimiž [recipient.GetShortUIName] soupeří, jsou plné a přepravují pouze své [primary_good|E]#!" # todo: NEW TRANSLATION
+ action_main_trade_competitors_combined_group_label: "@competitiveness_icon! Tvoji hlavní obchodní soupeři" # todo: NEW TRANSLATION
+ action_main_trade_competitors_combined_label: "[recipient.GetShortUINameNoTooltip] ($gdp_trade_competition_share$), [good.GetNameWithIconNoTooltip] na trhu [market.GetNameNoTooltip|lV]" # todo: NEW TRANSLATION
+ action_main_trade_competitors_combined_group_name: "Hlavní obchodní soupeři" # todo: NEW TRANSLATION
+ action_main_trade_competitors_combined_group_description: "Tyto [characters|E] podle odhadů ovládají největší podíl obchodu s [primary_good|E] na tvých [trade_routes|E].\n\n$action_main_trade_competitors_help$" # todo: NEW TRANSLATION
+ action_main_trade_competitors_combined_unimportant: "@alert_icon! #alert_trial Tvé [trade_routes|E], které tito soupeři využívají, jsou plné a přepravují pouze své [primary_good|E]#!" # todo: NEW TRANSLATION
+ action_can_disrupt_trade_routes: "@raze_icon! Můžeš provést $gdp_disrupt_trade_routes$" # todo: NEW TRANSLATION
+ action_can_disrupt_trade_routes_label: "@raze_icon! Můžeš narušit $game_concept_trade_routes$ [recipient.GetShortUINamePossessiveNoTooltip]" # todo: NEW TRANSLATION
+ action_can_disrupt_trade_routes_desc: "[recipient.GetShortUIName] s tebou soupeří o [good.GetNameWithIcon] na trhu [market.GetName|l].\n\n$gdp_trade_competition_competitiveness$\n\n$action_can_disrupt_trade_routes_help$" # todo: NEW TRANSLATION
+ action_can_disrupt_trade_routes_help: "#help Úspěšná [scheme|E] [GetScheme('gdp_disrupt_trade_routes').GetTypeName] sníží kapacitu nebo konkurenceschopnost jedné z jejich tras, přičemž přednostně zasáhne trasu na trhu, který sdílíte.#!" # todo: NEW TRANSLATION
+ action_can_disrupt_trade_routes_click: "#I Kliknutím otevřeš interakci#!" # todo: NEW TRANSLATION
+ action_can_disrupt_trade_routes_unimportant: "$gdp_trade_competition_unimportant$" # todo: NEW TRANSLATION
+ action_can_disrupt_trade_routes_combined_group_label: "$action_can_disrupt_trade_routes$" # todo: NEW TRANSLATION
+ action_can_disrupt_trade_routes_combined_label: "[recipient.GetShortUINameNoTooltip], [good.GetNameWithIconNoTooltip] na trhu [market.GetNameNoTooltip|lV]" # todo: NEW TRANSLATION
+ action_can_disrupt_trade_routes_combined_group_name: "$action_can_disrupt_trade_routes$" # todo: NEW TRANSLATION
+ action_can_disrupt_trade_routes_combined_group_description: "Tito soupeři obchodují se [primary_good|E] na tvých [trade_routes|E] na stejných [markets|E].\n\n$action_can_disrupt_trade_routes_help$" # todo: NEW TRANSLATION
+ action_can_disrupt_trade_routes_combined_unimportant: "$gdp_trade_competition_combined_unimportant$" # todo: NEW TRANSLATION
+ action_can_steal_goods_expertise: "@steal_market_insights! Můžeš $steal_market_insights$" # todo: NEW TRANSLATION
+ action_can_steal_goods_expertise_label: "@steal_market_insights! Můžeš $steal_market_insights$ od [recipient.GetShortUINameNoTooltip]" # todo: NEW TRANSLATION
+ action_can_steal_goods_expertise_desc: "[recipient.Custom('CZ_ShortUIName_G')|U] [company|E] má v [category.GetNameWithIcon] vyšší [expertise|E] než ta tvoje, a právě s tímto zbožím obchoduješ na svých [trade_routes|E].\n\n$action_can_steal_goods_expertise_help$" # todo: NEW TRANSLATION
+ action_can_steal_goods_expertise_help: "#help Úspěšná [GetScheme('steal_market_insights').GetTypeName] [Concept('scheme','intrika')|E] dá tvé společnosti #V 5#! úrovní [expertise_levels|E] v každé [trade_category_short|E], ve které je jejich úroveň vyšší.#!" # todo: NEW TRANSLATION
+ action_can_steal_goods_expertise_click: "#I Kliknutím otevřeš interakci#!" # todo: NEW TRANSLATION
+ action_can_steal_goods_expertise_unimportant: "$gdp_trade_competition_unimportant$" # todo: NEW TRANSLATION
+ action_can_steal_goods_expertise_combined_group_label: "$action_can_steal_goods_expertise$" # todo: NEW TRANSLATION
+ action_can_steal_goods_expertise_combined_label: "[recipient.GetShortUINameNoTooltip], [category.GetNameWithIconNoTooltip]" # todo: NEW TRANSLATION
+ action_can_steal_goods_expertise_combined_group_name: "$action_can_steal_goods_expertise$" # todo: NEW TRANSLATION
+ action_can_steal_goods_expertise_combined_group_description: "Několik [companies|E] má v kategoriích, se kterými obchoduješ, vyšší [expertise|E] než tvoje společnost.\n\n$action_can_steal_goods_expertise_help$" # todo: NEW TRANSLATION
+ action_can_steal_goods_expertise_combined_unimportant: "$gdp_trade_competition_combined_unimportant$" # todo: NEW TRANSLATION
+ action_can_steal_trade_post: "@icon_scheme_steal_trade_post! Můžeš ukrást $game_concept_trade_post$ na trhu [trade_market.GetNameNoTooltip|l]" # todo: NEW TRANSLATION
+ action_can_steal_trade_post_label: "@icon_scheme_steal_trade_post! Můžeš ukrást $game_concept_trade_post$ na trhu [trade_market.GetNameNoTooltip|lV]" # todo: NEW TRANSLATION
+ action_can_steal_trade_post_desc: "Obchoduješ na trhu @trade_market_icon![trade_market.GetName|l], kde nemůžeš postavit [trade_post|E]. [recipient.GetShortUIName] tam jeden vlastní.$action_can_steal_trade_post_help$" # todo: NEW TRANSLATION
+ action_can_steal_trade_post_help: "\n\n#help Úspěšná [GetScheme('steal_trade_post').GetTypeName] [Concept('scheme','intrika')|E] ti dá cílovou obchodní stanici.#!" # todo: NEW TRANSLATION
+ action_can_steal_trade_post_click: "#I Kliknutím otevřeš interakci#!" # todo: NEW TRANSLATION
+ action_can_steal_trade_post_unimportant: "$gdp_trade_competition_unimportant$" # todo: NEW TRANSLATION
+ action_can_steal_trade_post_combined_group_label: "@icon_scheme_steal_trade_post! Můžeš ukrást $game_concept_trade_posts$" # todo: NEW TRANSLATION
+ action_can_steal_trade_post_combined_label: "@trade_market_icon! [trade_market.GetNameNoTooltip]" # todo: NEW TRANSLATION
+ action_can_steal_trade_post_combined_group_name: "$action_can_steal_trade_post_combined_group_label$" # todo: NEW TRANSLATION
+ action_can_steal_trade_post_combined_group_description: "Obchoduješ na [markets|E], kde nemůžeš postavit [trade_post|E], ale můžeš ho ukrást.$action_can_steal_trade_post_help$" # todo: NEW TRANSLATION
+ action_can_steal_trade_post_combined_unimportant: "$gdp_trade_competition_combined_unimportant$" # todo: NEW TRANSLATION
+ action_can_hostile_takeover: "@icon_hostile_takeover_scheme! Můžeš se pokusit o $hostile_takeover$" # todo: NEW TRANSLATION
+ action_can_hostile_takeover_label: "@icon_hostile_takeover_scheme! Můžeš se pokusit o $hostile_takeover$ [recipient.GetShortUINamePossessiveNoTooltip] $game_concept_company$" # todo: NEW TRANSLATION
+ action_can_hostile_takeover_desc: "[recipient.GetPrimaryTitle.GetDefinitiveName|U], v jejímž čele stojí [recipient.Custom('CZ_ShortUIName_I')], obchoduje na tvých [markets|E] a není větší než tvoje [company|E].\n\n$action_can_hostile_takeover_help$" # todo: NEW TRANSLATION
+ action_can_hostile_takeover_help: "#help Úspěšná [GetScheme('hostile_takeover').GetTypeName] [Concept('scheme','intrika')|E] sloučí jejich společnost s tvou a učiní z nich tvého [nemesis|E], případně [rival|E], pokud se nemohou stát tvou nemesis.#!" # todo: NEW TRANSLATION
+ action_can_hostile_takeover_click: "#I Kliknutím otevřeš interakci#!" # todo: NEW TRANSLATION
+ action_can_hostile_takeover_unimportant: "$gdp_trade_competition_unimportant$" # todo: NEW TRANSLATION
+ action_can_hostile_takeover_combined_group_label: "$action_can_hostile_takeover$" # todo: NEW TRANSLATION
+ action_can_hostile_takeover_combined_label: "#V [recipient.GetTitledFirstNameNoTooltip] z [recipient.GetPrimaryTitle.GetDefinitiveNameNoTooltip|l]#!" # todo: NEW TRANSLATION
+ action_can_hostile_takeover_combined_group_name: "$action_can_hostile_takeover$" # todo: NEW TRANSLATION
+ action_can_hostile_takeover_combined_group_description: "Několik konkurenčních [companies|E] na tvých [markets|E] není větších než tvoje společnost.\n\n$action_can_hostile_takeover_help$" # todo: NEW TRANSLATION
+ action_can_hostile_takeover_combined_unimportant: "$gdp_trade_competition_combined_unimportant$" # todo: NEW TRANSLATION
  loan_repaid_toast_title: "Půjčka splacena" # todo: NEW TRANSLATION
+ loan_settled_toast_title: "Půjčka splacena" # todo: NEW TRANSLATION
  loan_instrument_disguised: "Skrytý úrok" # todo: NEW TRANSLATION
  loan_instrument_free: "Bezúročná" # todo: NEW TRANSLATION
  loan_instrument_open: "Otevřený úrok" # todo: NEW TRANSLATION

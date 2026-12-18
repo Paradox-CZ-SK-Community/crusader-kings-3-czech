@@ -297,7 +297,7 @@
  government_uses_meritocratic_bureaucracy: "Využívá [Concept('meritocratic_bureaucracy','meritokratickou byrokracii')|E] jako [Concept('government_authority','vládní autoritu')|E]"
  government_uses_japanese_bureaucracy: "Využívá [Concept('japanese_bureaucracy','japonskou byrokracii')|E] jako [Concept('government_authority','vládní autoritu')|E]"
  government_is_not_republic_or_admin_desc: "[Concept('government','Vláda')|E] není typu [GetGovernment('republic_government').GetName] ani [GetGovernment('administrative_government').GetName]"
- government_has_trade_posts: "Může budovat @trade_post_icon![Concept('trade_posts','obchodní stanice')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ government_has_trade_posts: "Může budovat @trade_post_icon![Concept('trade_posts','faktorie')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  government_has_house_ambitions: "Využívá [Concept('house_ambitions','ambice rodů')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  government_has_merchant_company: "Má přístup ke [Concept('company','společnosti')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  government_has_assembly: "Využívá [Concept('assembly','shromáždění')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
@@ -652,11 +652,11 @@
  liege_war_participation_obligation_forced: "Povinná válečná podpora lenního pána"
  liege_war_participation_obligation_forced_desc: "#emphasis #bold Výsada [Concept('vassal','vazala')|E]:#!#!\n$EFFECT_LIST_BULLET$ [Concept('vassal','Vazal')|E] může na [Concept('liege','lenního pána')|E] použít [Concept('interaction','interakci')|E] $call_ally_interaction$\n\n#flavor Pokud [Concept('liege','lenní pán')|E] odmítne, ztratí [Concept('prestige','prestiž')|E] a [Concept('vassal','vazal')|E] přestane být [Concept('obedient','poslušný')|E], pokud jím dosud byl.#!"
  liege_war_participation_obligation_forced_short: "Povinná"
- suzerain_war_participation_guarantee: "[SelectLocalization( IsLandlessMerchant( GetPlayer ), 'Patron', 'Suzerain' )] Záruka" # todo: CHANGED (predtym: Záruka suzeréna)
- suzerain_war_participation_guarantee_none: "Bez záruky suzeréna"
+ suzerain_war_participation_guarantee: "Záruka [SelectLocalization( IsLandlessMerchant( GetPlayer ), 'patrona', 'suzeréna' )]"
+ suzerain_war_participation_guarantee_none: "Bez záruky [SelectLocalization( IsLandlessMerchant( GetPlayer ), 'patrona', 'suzeréna' )]"
  suzerain_war_participation_guarantee_none_desc: "#flavor [GetSuzerainRelationship(GetPlayer)] nelze povolat do obranných válek [Concept('tributary','tributáře')|E], může se však stále nabídnout, že se připojí.#!" # todo: CHANGED (predtym: flavor [Concept('suzerain','Suzeréna')|E] nelze povolat do obranných válek [Concept('tributary','tributáře')|E], může se)
  suzerain_war_participation_guarantee_none_short: "Žádná"
- suzerain_war_participation_guarantee_available: "Záruka suzeréna"
+ suzerain_war_participation_guarantee_available: "$suzerain_war_participation_guarantee$"
  suzerain_war_participation_guarantee_available_desc: "#emphasis #bold Výsada [Concept('tributary','tributáře')|E]:#!#!\n$EFFECT_LIST_BULLET$ Pokud je [Concept('tributary','tributář')|E] napaden, může na [GetSuzerainRelationship(GetPlayer)] použít [Concept('interaction','interakci')|E] $call_ally_interaction$.\n\n#flavor Pokud [SelectLocalization( IsLandlessMerchant( GetPlayer ), 'patron', 'suzerain' )] odmítne, ztratí [Concept('prestige','prestiž')|E] a [Concept('tributary','tributář')|E] bude propuštěn ze svého podřízeného postavení.#!" # todo: CHANGED (predtym: emphasis bold Výsada [Concept('tributary','tributáře')|E]: ! !\n$EFFECT_LIST_BULLET$ Pokud je [Concept('tributary','trib)
  suzerain_war_participation_guarantee_available_short: "Zaručeno"
  suzerain_war_participation_guarantee_tt: "[recipient.GetShortUIName] #bold nemá#! výsadu [Concept('tributary_contract','tributární smlouvy')|E] „[GetSubjectContractType( 'suzerain_war_participation_guarantee' ).GetObligationName( 'suzerain_war_participation_guarantee_available' )]“"
@@ -887,7 +887,7 @@
  investiture_trade_yes_desc: "#emphasis #bold Výsady [Concept('tributary','tributáře')|E]:#!#!\n$EFFECT_LIST_BULLET$ Každoroční [Concept('prosperity_growth','růst blahobytu')|E] (až [EmptyScope.ScriptValue('celestial_investiture_trade_bonus_max')|v0]) v [Concept('holding','državě')|E] [Concept('capital','hlavního sídla')|E] [Concept('tributary_possessive','tributáře')|E]\n\n#flavor Přístup k rušným trhům [GetTitleByKey('h_china').GetDefinitiveNamePossessive] prospívá blahobytu privilegovaných [Concept('tributaries','tributářů')|E]. Účinek roste s rozdílem v [Concept('prosperity','blahobytu')|E] mezi hlavními sídly a s množstvím [Concept('imperial_grace','císařské přízně')|E], které privilegovaný $game_concept_tributary$ nashromáždil.#!" # todo: CHANGED (predtym: emphasis bold Výsady [Concept('tributary','tributáře')|E]: ! !\n$EFFECT_LIST_BULLET$ Každoroční [Concept('development_gr) # todo: CONCEPT CASE
  investiture_trade_no: "Bez přístupu na císařské trhy"
  msg_tributary_capital_province_prosperity_growth_title: "Úspěšná obchodní mise" # todo: NEW TRANSLATION
- msg_tributary_capital_province_prosperity_growth_desc: "Rušný obchod s císařskými trhy v [GetTitleByKey('h_china').GetDefinitiveName] zvýšil [Concept('prosperity','rozkvět')|E] v [ROOT.Char.GetCapitalLocation.GetName]." # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ msg_tributary_capital_province_prosperity_growth_desc: "Rušný obchod s císařskými trhy v [GetTitleByKey('h_china').GetDefinitiveName] zvýšil [Concept('prosperity','prosperitu')|E] v [ROOT.Char.GetCapitalLocation.GetName]." # todo: NEW TRANSLATION # todo: CONCEPT CASE
  celestial_tributary_investiture_privilege_marriage: "Rodinné výsady"
  investiture_marriage_yes_short: "Přístup k císařské rodině"
  investiture_marriage_yes: "Přijetí do císařské rodiny"
@@ -942,8 +942,8 @@
  company_direction_concept: "[Concept('company_sentiment','Směřování společnosti')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  house_unity_level_concept: "[Concept('house_unity_level','Úroveň jednoty rodu')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  company_direction_level_concept: "[Concept('company_sentiment_level','Postoj společnosti')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- house_unity_icon: "@dynasty_house_unity!" # todo: NEW TRANSLATION
- company_direction_icon: "@company_sentiment_icon!" # todo: NEW TRANSLATION
+ house_unity_icon: "@dynasty_house_unity!"
+ company_direction_icon: "@company_sentiment_icon!"
  clan_house_unity_concept: "[Concept('house_unity','Jednota rodu')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  clan_house_unity_short_name: "Jednota" # todo: NEW TRANSLATION
  clan_house_unity_level_concept: "[Concept('house_unity_level','Úroveň jednoty rodu')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE

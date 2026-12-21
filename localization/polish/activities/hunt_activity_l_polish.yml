@@ -54,11 +54,11 @@
  activity_hunt_host_desc_piety: "$BULLET_WITH_TAB$Účastníci mohou získat [Concept('piety_i','[GetLocalPlayerPietyTextIcon]')|E][Concept('piety','zbožnost')|E]\n$BULLET_WITH_TAB$Účastníkům může ubýt [stress_loss_i][Concept('stress','stres')|E]\n" # todo: CONCEPT CASE
  activity_hunt_host_desc_prestige: "$BULLET_WITH_TAB$Účastníci mohou získat [SelectLocalization( GetPlayer.GetGovernment.HasGovernmentFlag( 'government_is_merchant' ), 'hunt_fame', 'hunt_prestige' )]\n$BULLET_WITH_TAB$Účastníci mohou získat [legitimacy_i] [Concept('legitimacy','legitimitu')|E]\n$BULLET_WITH_TAB$Účastníkům může ubýt [stress_loss_i][Concept('stress','stres')|E]\n" # todo: CHANGED (predtym: $BULLET_WITH_TAB$Účastníci mohou získat [prestige_i|E][Concept('prestige','prestiž')|E]\n$BULLET_WITH_TAB$Účastníci moho)
  activity_hunt_host_desc_trait: "$BULLET_WITH_TAB$Účastníci mohou získat @hunter_trait_icon! [GetTrait('lifestyle_hunter').GetName( GetNullCharacter )] [Concept('trait','rys')|E] / [Concept('trait_level_track_xp','zkušenosti rysu')|E]\n" # todo: CHANGED (predtym: $BULLET_WITH_TAB$Účastníci mohou získat [Concept('trait','rys')|E]: [GetTrait('lifestyle_hunter').GetName( GetNullCharac)
- activity_hunt_host_desc: "[SelectLocalization(ObjectsEqual(GetPlayer.GetGovernment, GetGovernment('nomad_government')),'activity_hunt_nomad_additions_desc', 'blank_line')]$BULLET_WITH_TAB$Můžeš si zlepšit [Concept('opinion','mínění')|E] [Concept('vassal','vazalů')|E] s postojem [GetVassalStance( 'glory_hound' ).GetTextIcon][GetVassalStance( 'glory_hound' ).GetName]\n$BULLET_WITH_TAB$Můžeš získat trofejní [Concept('artifacts','artefakty')|E][SelectLocalization( GetPlayer.GetGovernment.HasGovernmentFlag( 'government_is_merchant' ), 'activity_hunt_expertise_desc', '' )]\n" # todo: CHANGED (predtym: [SelectLocalization(ObjectsEqual(GetPlayer.GetGovernment, GetGovernment('nomad_government')),'activity_hunt_nomad_additi)
- activity_hunt_expertise_desc: "\n$BULLET_WITH_TAB$[GetTradeGoodCategory('trade_category_clothes').GetNameWithIcon] [Concept('trade_expertise','Obchodní zkušenost')|E]\n$BULLET_WITH_TAB$[GetTradeGoodCategory('trade_category_meat').GetNameWithIcon] [Concept('trade_expertise','Obchodní zkušenost')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ activity_hunt_host_desc: "[SelectLocalization(ObjectsEqual(GetPlayer.GetGovernment, GetGovernment('nomad_government')),'activity_hunt_nomad_additions_desc', 'blank_line')]$BULLET_WITH_TAB$Můžeš si zlepšit [Concept('opinion','mínění')|E] [Concept('vassal','vazalů')|E] s postojem [GetVassalStance( 'glory_hound' ).GetTextIcon][GetVassalStance( 'glory_hound' ).GetName]\n$BULLET_WITH_TAB$Můžeš získat trofejní [Concept('artifacts','artefakty')|E][SelectLocalization( GetPlayer.GetGovernment.HasGovernmentFlag( 'government_is_merchant' ), 'activity_hunt_expertise_desc', '' )]\n"
+ activity_hunt_expertise_desc: "\n$BULLET_WITH_TAB$[GetTradeGoodCategory('trade_category_clothes').GetNameWithIcon] [Concept('trade_expertise','Obchodní odbornost')|E]\n$BULLET_WITH_TAB$[GetTradeGoodCategory('trade_category_meat').GetNameWithIcon] [Concept('trade_expertise','Obchodní odbornost')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  activity_legend_seed_tt: "$BULLET_WITH_TAB$Můžeš získat [Concept('legend_seed','zárodek legendy')|E]\n"
  activity_hunt_guest_desc_accolade: "$BULLET_WITH_TAB$Zúčastnění [Concept('acclaimed_knights','uznávaní rytíři')|E] mohou získat [Concept('glory','slávu')|E]\n"
- activity_hunt_host_desc_animal: "\nOdměny podle [Concept('hunt_danger_no_prefix','nebezpečnosti')|E]/vzácnosti kořisti:\n$BULLET_WITH_TAB$[SelectLocalization( GetPlayer.GetGovernment.HasGovernmentFlag( 'government_is_merchant' ), 'hunt_fame', 'hunt_prestige' )]\n$BULLET_WITH_TAB$Trofejní [Concept('artifacts','artefakty')|E]" # todo: CHANGED (predtym: \nOdměny podle [Concept('hunt_danger_no_prefix','nebezpečnosti')|E]/vzácnosti kořisti:\n$BULLET_WITH_TAB$[prestige_i|E][)
+ activity_hunt_host_desc_animal: "\nOdměny podle [Concept('hunt_danger_no_prefix','nebezpečnosti')|E]/vzácnosti kořisti:\n$BULLET_WITH_TAB$[SelectLocalization( GetPlayer.GetGovernment.HasGovernmentFlag( 'government_is_merchant' ), 'hunt_fame', 'hunt_prestige' )]\n$BULLET_WITH_TAB$Trofejní [Concept('artifacts','artefakty')|E]"
  activity_hunt_host_desc_moh: "\n@warning_icon! #negative_value Nezaměstnáváš postavu na pozici: [GetCourtPositionType('master_of_hunt_court_position').GetName()]"
  activity_hunt_host_desc_huntsperson: "\n@warning_icon! #negative_value Nezaměstnáváš postavu na pozici: [GetCourtPositionType('huntperson_camp_officer').GetName()]"
  activity_hunt_host_desc_recent: "\n@warning_icon! #negative_value Ve všech držených [Concept('counties','hrabstvích')|E] se nedávno konala aktivita [GetActivityType('activity_hunt').GetName]"
@@ -77,9 +77,9 @@
  hunt_type_skill_learning: "$BULLET_WITH_TAB$@skill_learning_icon! Učenost"
  hunt_phase: "Lov"
  hunt_type_standard: "Lov"
- hunt_type_standard_desc: "$EFFECT_LIST_BULLET$ Vyber si kořist z různých místních zvířat\n$EFFECT_LIST_BULLET$ Zvyšuje [Concept('trait_level_track_xp','zkušenosti rysu')|E] na dráze $trait_track_hunter$: [GetTrait('lifestyle_hunter').GetName( GetNullCharacter )]\n$EFFECT_LIST_BULLET$ Vyšší [Concept('hunt_danger_no_prefix','nebezpečnost')|E] přináší více [SelectLocalization( GetPlayer.GetGovernment.HasGovernmentFlag( 'government_is_merchant' ), 'hunt_fame', 'hunt_prestige' )]\n$EFFECT_LIST_BULLET$ Pohlaví, kterým je povolen boj, se mohou aktivně účastnit\n$EFFECT_LIST_BULLET$ Pohlaví, kterým boj povolen není, mohou přihlížet\n#weak Hrdé a prohnané šelmy číhají v divočině. Přelstít a přemoci je prověřuje odvahu a tříbí schopnosti.#!" # todo: CHANGED (predtym: $EFFECT_LIST_BULLET$ Vyber si kořist z různých místních zvířat\n$EFFECT_LIST_BULLET$ Zvyšuje [Concept('trait_level_track)
+ hunt_type_standard_desc: "$EFFECT_LIST_BULLET$ Vyber si kořist z různých místních zvířat\n$EFFECT_LIST_BULLET$ Zvyšuje [Concept('trait_level_track_xp','zkušenosti rysu')|E] na dráze $trait_track_hunter$: [GetTrait('lifestyle_hunter').GetName( GetNullCharacter )]\n$EFFECT_LIST_BULLET$ Vyšší [Concept('hunt_danger_no_prefix','nebezpečnost')|E] přináší více [SelectLocalization( GetPlayer.GetGovernment.HasGovernmentFlag( 'government_is_merchant' ), 'hunt_fame', 'hunt_prestige' )]\n$EFFECT_LIST_BULLET$ Pohlaví, kterým je povolen boj, se mohou aktivně účastnit\n$EFFECT_LIST_BULLET$ Pohlaví, kterým boj povolen není, mohou přihlížet\n#weak Hrdé a prohnané šelmy číhají v divočině. Přelstít a přemoci je prověřuje odvahu a tříbí schopnosti.#!"
  hunt_type_legendary: "Legendární"
- hunt_type_legendary_desc: "$EFFECT_LIST_BULLET$ Vydej se po stopě bájného zvířete zpozorovaného v oblasti\n$EFFECT_LIST_BULLET$ Zvyšuje [Concept('trait_level_track_xp','zkušenosti rysu')|E] na dráze $trait_track_hunter$: [GetTrait('lifestyle_hunter').GetName( GetNullCharacter )]\n$EFFECT_LIST_BULLET$ Vyšší [Concept('hunt_danger_no_prefix','nebezpečnost')|E] přináší více [SelectLocalization( GetPlayer.GetGovernment.HasGovernmentFlag( 'government_is_merchant' ), 'hunt_fame', 'hunt_prestige' )]\n$EFFECT_LIST_BULLET$ Pohlaví, kterým je povolen boj, se mohou účastnit\n$EFFECT_LIST_BULLET$ Pohlaví, kterým boj povolen není, mohou přihlížet\n#weak Učenci často odbývají bájné tvory jako pouhé legendy, lesy však stále mohou skrývat mnohá tajemství.#!" # todo: CHANGED (predtym: $EFFECT_LIST_BULLET$ Vydej se po stopě bájného zvířete zpozorovaného v oblasti\n$EFFECT_LIST_BULLET$ Zvyšuje [Concept('t)
+ hunt_type_legendary_desc: "$EFFECT_LIST_BULLET$ Vydej se po stopě bájného zvířete zpozorovaného v oblasti\n$EFFECT_LIST_BULLET$ Zvyšuje [Concept('trait_level_track_xp','zkušenosti rysu')|E] na dráze $trait_track_hunter$: [GetTrait('lifestyle_hunter').GetName( GetNullCharacter )]\n$EFFECT_LIST_BULLET$ Vyšší [Concept('hunt_danger_no_prefix','nebezpečnost')|E] přináší více [SelectLocalization( GetPlayer.GetGovernment.HasGovernmentFlag( 'government_is_merchant' ), 'hunt_fame', 'hunt_prestige' )]\n$EFFECT_LIST_BULLET$ Pohlaví, kterým je povolen boj, se mohou účastnit\n$EFFECT_LIST_BULLET$ Pohlaví, kterým boj povolen není, mohou přihlížet\n#weak Učenci často odbývají bájné tvory jako pouhé legendy, lesy však stále mohou skrývat mnohá tajemství.#!"
  hunt_type_falconry: "Sokolnictví"
  hunt_type_falconry_desc: "$EFFECT_LIST_BULLET$ Vyber si kořist z různých druhů pernaté zvěře\n$EFFECT_LIST_BULLET$ Zvyšuje [Concept('trait_level_track_xp','zkušenosti rysu')|E] na dráze $trait_track_falconer$: [GetTrait('lifestyle_hunter').GetName( GetNullCharacter )]\n$EFFECT_LIST_BULLET$ Obě pohlaví se mohou aktivně účastnit\n#weak Ačkoli jsou lov s dravci a sokolnictví nákladné, mezi urozenými kratochvílemi se jen máloco vyrovná radosti z takového ovládnutí přírody.#!" # todo: CHANGED (predtym: $EFFECT_LIST_BULLET$ Vyber si kořist z různých druhů pernaté zvěře\n$EFFECT_LIST_BULLET$ Zvyšuje [Concept('trait_level_t)
  hunt_option_attendants: "Doprovod"
@@ -447,7 +447,7 @@
  hunt_animal_child_chick: "kuře" # todo: NEW TRANSLATION
  hunt_animal_child_chick_plural: "kuřata" # todo: NEW TRANSLATION
  hunt_animal_child_fallback: "mládě"
- hunt_animal_child_fallback_plural: "mláďata" # todo: NEW TRANSLATION
+ hunt_animal_child_fallback_plural: "děti" # todo: NEW TRANSLATION
  hunt_animal_child_infant: "nemluvně" # todo: NEW TRANSLATION
  hunt_animal_child_infant_plural: "nemluvňata" # todo: NEW TRANSLATION
  hunt_animal_young_brocket: "špičák"
@@ -489,8 +489,8 @@
  hunt_animal_sound_honk: "kejhání"
  hunt_animal_sound_honk_present: "kejhá"
  hunt_animal_sound_honk_participle: "kejhající"
- hunt_animal_sound_trumpet: "zatroubení" # todo: NEW TRANSLATION
- hunt_animal_sound_trumpet_present: "troubí" # todo: NEW TRANSLATION
+ hunt_animal_sound_trumpet: "trubka" # todo: NEW TRANSLATION
+ hunt_animal_sound_trumpet_present: "trubky" # todo: NEW TRANSLATION
  hunt_animal_sound_trumpet_participle: "troubící" # todo: NEW TRANSLATION
  hunt_animal_sound_squawk: "krákání" # todo: NEW TRANSLATION
  hunt_animal_sound_squawk_present: "kráká" # todo: NEW TRANSLATION
@@ -613,15 +613,15 @@
  terrain_windy: "větrný" # todo: NEW TRANSLATION
  terrain_chilly: "chladný" # todo: NEW TRANSLATION
  terrain_frosty: "mrazivý" # todo: NEW TRANSLATION
- terrain_lush: "bujný" # todo: NEW TRANSLATION
- terrain_bright: "světlý" # todo: NEW TRANSLATION
- terrain_busy: "rušný" # todo: NEW TRANSLATION
+ terrain_lush: "bujně zarůstající" # todo: NEW TRANSLATION
+ terrain_bright: "světlá" # todo: NEW TRANSLATION
+ terrain_busy: "[Select_CString( ROOT.GetCharacter.IsFemale, 'zaneprázdněná', 'zaneprázdněný' )]" # todo: NEW TRANSLATION
  terrain_bleached: "vybělený" # todo: NEW TRANSLATION
- terrain_verdant: "zelenající se" # todo: NEW TRANSLATION
- terrain_barren: "neúrodný" # todo: NEW TRANSLATION
+ terrain_verdant: "zelenající se"
+ terrain_barren: "neplodná" # todo: NEW TRANSLATION
  terrain_damp: "vlhký" # todo: NEW TRANSLATION
  terrain_dry: "suchý" # todo: NEW TRANSLATION
- terrain_humid: "vlhký" # todo: NEW TRANSLATION
+ terrain_humid: "vlhký"
  terrain_quiet: "tichý" # todo: NEW TRANSLATION
  foliage_dense_tree: "hustý les"
  foliage_tree_line: "okraj lesa"
@@ -644,7 +644,7 @@
  foliage_bush_adj: "porostlý keři" # todo: NEW TRANSLATION
  foliage_scrub_adj: "posetý křovinami" # todo: NEW TRANSLATION
  foliage_undergrowth_adj: "zarostlý" # todo: NEW TRANSLATION
- foliage_jungle_adj: "bujný" # todo: NEW TRANSLATION
+ foliage_jungle_adj: "bujně zarůstající" # todo: NEW TRANSLATION
  foliage_reeds_adj: "zarostlý rákosím" # todo: NEW TRANSLATION
  foliage_grass_adj: "travnatý" # todo: NEW TRANSLATION
  ground_leaves: "listí"
@@ -662,11 +662,11 @@
  ground_mud_adj: "blátivý" # todo: NEW TRANSLATION
  ground_puddle_adj: "rozbahněný" # todo: NEW TRANSLATION
  ground_gravel_adj: "štěrkovitý" # todo: NEW TRANSLATION
- ground_sand_adj: "písčitý" # todo: NEW TRANSLATION
+ ground_sand_adj: "písková" # todo: NEW TRANSLATION
  ground_rocks_adj: "kamenitý" # todo: NEW TRANSLATION
  ground_grass_adj: "travnatý" # todo: NEW TRANSLATION
  ground_scrub_adj: "křovinatý" # todo: NEW TRANSLATION
- ground_dirt_adj: "$ground_mud_adj$" # todo: NEW TRANSLATION
+ ground_dirt_adj: "$ground_mud_adj$"
  weather_blizzard: "vánice"
  weather_sandstorm: "písečná bouře"
  weather_storm: "bouře"
@@ -773,13 +773,13 @@
  animal_type_parrot: "papoušek" # todo: NEW TRANSLATION
  animal_type_parrot_plural: "papoušci" # todo: NEW TRANSLATION
  animal_type_parrot_possessive: "papouščí" # todo: NEW TRANSLATION
- animal_type_peacock: "páv" # todo: NEW TRANSLATION
+ animal_type_peacock: "páv"
  animal_type_peacock_plural: "pávi" # todo: NEW TRANSLATION
  animal_type_peacock_possessive: "paví" # todo: NEW TRANSLATION
  animal_type_cockatoo: "kakadu" # todo: NEW TRANSLATION
  animal_type_cockatoo_plural: "kakaduové" # todo: NEW TRANSLATION
  animal_type_cockatoo_possessive: "kakaduí" # todo: NEW TRANSLATION
- animal_type_caracal: "karakal" # todo: NEW TRANSLATION
+ animal_type_caracal: "karakal"
  animal_type_caracal_plural: "karakalové" # todo: NEW TRANSLATION
  animal_type_caracal_possessive: "karakalí" # todo: NEW TRANSLATION
  hunt_animal_track_hoof: "kopyto"

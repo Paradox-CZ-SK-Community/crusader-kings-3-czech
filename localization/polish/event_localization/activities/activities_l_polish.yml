@@ -47,13 +47,13 @@
  activity_feast_desc: "Upevni pouta věrnosti tím, že pozveš vazaly a sousedy do svých síní, aby jedli, pili a veselili se!\n\nHostiny pořádané ve správnou chvíli pomohou udržet tvé panství stabilní, uklidní poddané a otevřou cestu k novým přátelstvím."
  activity_feast_owner: "Hostitel"
  activity_feast_destination_selection: "Vybrané [Concept('county','hrabství')|E] získá [GetModifier( 'feast_recent_fest_modifier' ).GetNameWithTooltip|L] na #V 5 let#!." # todo: CHANGED (predtym: Vybrané hrabství získá na 5 let modifikátor [GetModifier( 'feast_recent_fest_modifier' ).GetNameWithTooltip|L].) # todo: CONCEPT CASE
- activity_feast_selection_tooltip: "Uspořádej velkolepou hostinu a upevni své vztahy\n\nOčekávané odměny:\n$BULLET_WITH_TAB$[Concept('prestige_i','@prestige_icon!')|E] [Concept('prestige','Prestiž')|E]\n$BULLET_WITH_TAB$[opinion_i] [Concept('opinion','mínění')|E]\n$BULLET_WITH_TAB$[stress_loss_i] [Concept('stress_loss','úbytek stresu')|E]\n$BULLET_WITH_TAB$@reveler_trait_icon! [GetTrait('lifestyle_reveler').GetName( GetNullCharacter )] [Concept('trait','Rys')|E][SelectLocalization( GetPlayer.GetGovernment.HasGovernmentFlag( 'government_is_merchant' ), 'activity_feast_expertise_desc', '' )]" # todo: CHANGED (predtym: Uspořádej velkolepou hostinu a upevni své vztahy\n\nOčekávané odměny:\n$BULLET_WITH_TAB$[opinion_i] [Concept('opinion',') # todo: CONCEPT CASE
+ activity_feast_selection_tooltip: "Uspořádej velkolepou hostinu a upevni své vztahy\n\nOčekávané odměny:\n$BULLET_WITH_TAB$[Concept('prestige_i','@prestige_icon!')|E] [Concept('prestige','Prestiž')|E]\n$BULLET_WITH_TAB$[opinion_i] [Concept('opinion','mínění')|E]\n$BULLET_WITH_TAB$[stress_loss_i] [Concept('stress_loss','úbytek stresu')|E]\n$BULLET_WITH_TAB$@reveler_trait_icon! [GetTrait('lifestyle_reveler').GetName( GetNullCharacter )] [Concept('trait','Rys')|E][SelectLocalization( GetPlayer.GetGovernment.HasGovernmentFlag( 'government_is_merchant' ), 'activity_feast_expertise_desc', '' )]" # todo: CONCEPT CASE
  activity_feast_amenity_effect: "$BULLET_WITH_TAB$Odměny se zvyšují podle úrovně stravy v rámci [Concept('court_amenities','dvorského komfortu')|E]"
  activity_feast_host_desc: "[SelectLocalization( ROOT.Char.GetGovernment.HasGovernmentFlag( 'government_is_merchant' ), 'activity_feast_guest_opinion_desc', 'activity_feast_courtly_opinion_desc' )]\n$BULLET_WITH_TAB$Můžeš získat [prestige_i][Concept('prestige','prestiže')|E][SelectLocalization( ROOT.Char.ShouldShowLegitimacy, 'activity_feast_legitimacy_desc', '' )]\n$BULLET_WITH_TAB$Účastníci si mohou zlepšit mínění ostatních [Concept('activity_guests_short_possessive','hostů')|E] [opinion_i] [Concept('opinion','mínění')|E]\n$BULLET_WITH_TAB$Účastníci si mohou snížit [stress_loss_i][Concept('stress','stres')|E]\n$BULLET_WITH_TAB$@reveler_trait_icon! [GetTrait('lifestyle_reveler').GetName( GetNullCharacter )] [Concept('trait','Rys')|E] / [Concept('trait_level_track_xp','zkušenosti rysu')|E][SelectLocalization( GetPlayer.GetGovernment.HasGovernmentFlag( 'government_is_merchant' ), 'activity_feast_expertise_desc', '' )]\n[SelectLocalization( HasDlcFeature( 'royal_court' ), 'activity_feast_amenity_effect', 'blank_line' )]" # todo: CHANGED (predtym: $BULLET_WITH_TAB$Můžeš získat [Concept('opinion','mínění')|E] [Concept('vassal','vazalů')|E] s postojem [GetVassalStance) # todo: CONCEPT CASE
  activity_feast_courtly_opinion_desc: "$BULLET_WITH_TAB$Může zlepšit [GetVassalStance( 'courtly' ).GetTextIcon][GetVassalStance( 'courtly' ).GetName] [Concept('vassals_possessive','vazalů')|E] [opinion_i|E] [Concept('opinion','mínění')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  activity_feast_guest_opinion_desc: "$BULLET_WITH_TAB$Může zlepšit [Concept('activity_guest_short','host')|E] [opinion_i] [Concept('opinion','mínění')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  activity_feast_legitimacy_desc: "\n$BULLET_WITH_TAB$Může získat [legitimacy_i] [Concept('legitimacy','legitimity')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- activity_feast_expertise_desc: "\n$BULLET_WITH_TAB$[GetTradeGoodCategory('trade_category_alcohol').GetNameWithIcon] [Concept('trade_expertise','Obchodní zkušenost')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ activity_feast_expertise_desc: "\n$BULLET_WITH_TAB$[GetTradeGoodCategory('trade_category_alcohol').GetNameWithIcon] [Concept('trade_expertise','Obchodní odbornost')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  activity_feast_conclusion_desc: "[GetActivityType( 'activity_feast' ).GetName] skončila"
  activity_feast_magnificence_greagarious_desc: "Tvůj věhlas jako [GetTrait('lifestyle_reveler').GetName( GetNullCharacter )] je legendární"
  feast_recent_fest_modifier: "Velkolepá hostina"
@@ -88,10 +88,10 @@
  feast_cost_discount_ghana_palace: "Místo má $building_type_ghana_palace_01$"
  feast_cost_discount_kyz_kala: "Místo má $building_type_kyz_kala_01$"
  feast_cost_discount_public_opinion: "Oblíbený režim" # todo: NEW TRANSLATION
- feast_cost_discount_palace_of_aachen: "Místo má $palace_of_aachen_01$" # todo: CHANGED (predtym: Místo má $building_palace_of_aachen_01$)
- feast_cost_discount_alhambra: "Místo má $alhambra_02$" # todo: CHANGED (predtym: Místo má $building_alhambra_02$)
- feast_cost_discount_citadel_of_aleppo: "Místo má $citadel_of_aleppo_02$" # todo: CHANGED (predtym: Místo má $building_citadel_of_aleppo_02$)
- feast_cost_discount_theodosian_walls: "Místo má $theodosian_walls_01$" # todo: CHANGED (predtym: Místo má $building_theodosian_walls_01$)
+ feast_cost_discount_palace_of_aachen: "Místo má $palace_of_aachen_01$"
+ feast_cost_discount_alhambra: "Místo má $alhambra_02$"
+ feast_cost_discount_citadel_of_aleppo: "Místo má $citadel_of_aleppo_02$"
+ feast_cost_discount_theodosian_walls: "Místo má $theodosian_walls_01$"
  feast_cost_discount_hall_of_heroes: "Místo má $building_type_hall_of_heroes_01$"
  feast_cost_discount_harvest_festivals: "Místo má $harvest_festivals$" # todo: NEW TRANSLATION
  feast_cost_discount_royal_great_hall: "Místo má $building_type_royal_great_hall_1$" # todo: NEW TRANSLATION
@@ -104,7 +104,7 @@
  activity_feast_province_desc_ghana_palace_01: "#P +++ $building_type_ghana_palace_01$#!\n"
  activity_feast_province_desc_kyz_kala_01: "#P +++ $building_type_kyz_kala_01$#!\n"
  activity_feast_province_desc_leisure_palace: "#P +++ $building_type_leisure_palace_01$#!\n"
- activity_feast_province_desc_royal_great_hall: "#P ++ $building_type_royal_great_hall_1$#!\n" # todo: NEW TRANSLATION
+ activity_feast_province_desc_royal_great_hall: "#P ++ $building_type_royal_great_hall_1$#!\n"
  activity_feast_province_desc_alhambra: "#P +++ $building_type_alhambra_01$#!\n"
  activity_feast_province_desc_farm_estates: "#P ++ $building_type_farm_estates_01$#!\n"
  activity_feast_province_desc_paddy_fields: "#P ++ $building_type_paddy_fields_01$#!\n"
@@ -128,7 +128,7 @@
  food_bad_reward_tt_title: "$final_reward_tt$"
  food_bad_reward_tt: "Složitost pokrmů hosty zklamala"
  court_musician_increased_opinion_tt_title: "$court_musician_increased_opinion_tt$"
- court_musician_increased_opinion_tt: "[CHARACTER.GetShortUINameNoTooltip] baví účastníky hrou na hudební nástroje." # todo: CHANGED (predtym: [first.GetShortUINameNoTooltip] baví účastníky hrou na hudební nástroje.)
+ court_musician_increased_opinion_tt: "[CHARACTER.GetShortUINameNoTooltip] baví účastníky hrou na hudební nástroje."
  not_poor_health_tt: "[Concept('health','Zdraví')|E] je #V Špatné#! nebo horší"
  activity_feast_guest_help_text: "Všichni pozvaní [Concept('activity_guests','hosté aktivity')|E] budou mít příležitost zapojit se do dění s ostatními účastníky a zlepšit si jejich [Concept('opinion','mínění')|E].\n\nHostiny jsou také ideální příležitostí jednoduše si odpočinout a zbavit se části [Concept('stress','stresu')|E]."
  murder_feast_failed_tt_title: "Neúspěšná vražda"
@@ -256,7 +256,7 @@
  tournament_melee_contest_cost_low_discount_desc: "$tournament_joust_contest_cost_low_discount_desc$"
  tournament_duel_contest_cost_discount_desc: "Místo má $building_type_blacksmiths_01$"
  tournament_duel_contest_cost_low_discount_desc: "Místo má $building_type_smiths_01$"
- tournament_wrestling_contest_cost_discount_desc: "Místo má $building_type_royal_knights_hall_1$" # todo: CHANGED (predtym: Místo má $building_type_regimental_grounds_01$)
+ tournament_wrestling_contest_cost_discount_desc: "Místo má $building_type_royal_knights_hall_1$"
  tournament_wrestling_contest_cost_low_discount_desc: "Místo má $building_type_regimental_grounds_01$"
  tournament_archery_contest_cost_discount_desc: "Místo má $building_type_archery_ranges_01$"
  tournament_archery_contest_cost_low_discount_desc: "Místo má $building_type_military_camps_01$"
@@ -265,7 +265,7 @@
  tournament_horse_racing_contest_cost_discount_desc: "$tournament_joust_contest_cost_discount_desc$"
  tournament_horse_racing_contest_cost_low_discount_desc: "$tournament_joust_contest_cost_low_discount_desc$"
  tournament_board_games_contest_cost_discount_desc: "Místo má $building_type_generic_university$"
- tournament_board_games_contest_cost_low_discount_desc: "Místo má $building_type_royal_palace_library_1$" # todo: CHANGED (predtym: Místo má $building_type_warrior_lodges_01$)
+ tournament_board_games_contest_cost_low_discount_desc: "Místo má $building_type_royal_palace_library_1$"
  tournament_recital_contest_cost_discount_desc: "$tournament_board_games_contest_cost_discount_desc$"
  tournament_recital_contest_cost_low_discount_desc: "$tournament_board_games_contest_cost_low_discount_desc$"
  increased_activity_cost: "Cena [Concept('activities','aktivit')|E]: [gold_i]#negative_value +25%#!"

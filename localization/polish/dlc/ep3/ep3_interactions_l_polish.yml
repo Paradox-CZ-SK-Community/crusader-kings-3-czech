@@ -10,7 +10,7 @@
  LEVERAGE_CRIMINAL_SECRET_RECIPIENT: "Vyhrožovat odhalením [Concept('secret','tajemství')|E] příjemce"
  LEVERAGE_CRIMINAL_SECRET_SECONDARY_RECIPIENT: "Vyhrožovat odhalením [Concept('secret','tajemství')|E] guvernéra"
  influence_candidacy_interaction: "Ovlivnit kandidaturu"
- influence_candidacy_interaction_desc: "Utratit [influence_i][Concept('influence','vliv')|E] za zvýšení nebo snížení [candidate_score_i][Concept('candidate_score','skóre kandidáta')|E] [Concept('character_possessive','postavy')|E] pro [recipient.GetTopLiege.Custom('GetGovernorConcept')] nebo [actor.GetTopLiege.GetTitleAsNameNoTooltip|V]" # todo: CHANGED (predtym: Utratit [Concept('influence','vliv')|E] za zvýšení nebo snížení [Concept('candidate_score','skóre kandidáta')|E] [Concep)
+ influence_candidacy_interaction_desc: "Utratit [influence_i][Concept('influence','vliv')|E] za zvýšení nebo snížení [candidate_score_i][Concept('candidate_score','skóre kandidáta')|E] [Concept('character_possessive','postavy')|E] pro [recipient.GetTopLiege.Custom('GetGovernorConcept')] nebo [actor.GetTopLiege.GetTitleAsNameNoTooltip|V]"
  CLICK_TO_INFLUENCE: "Kliknutím $influence_candidacy_interaction$"
  recipient_secondary_influence_candidacy_interaction: "Kandidát"
  medium_influence_loss_option_desc: "Střední snížení (#N $MEDIUM_INFLUENCE_LOSS_OPTION|0$#!)"
@@ -31,7 +31,7 @@
  request_appointment_support_desc: "Zaplaťte [recipient.Custom('CZ_ShortUINameNoTooltip_D')], aby [Select_CString(recipient.IsFemale,'utratila','utratil')] svůj [influence_i][Concept('influence','vliv')|E] na zvýšení [candidate_score_i][Concept('candidate_score','skóre kandidáta')|E] [Concept('character_possessive','postavy')|E] pro [recipient.GetTopLiege.Custom('GetGovernorConcept')] nebo [actor.GetTopLiege.GetTitleAsNameNoTooltip|V]" # todo: CHANGED (predtym: Zaplaťte [recipient.Custom('CZ_ShortUINameNoTooltip_D')], aby [Select_CString(recipient.IsFemale,'utratila','utratil')] )
  request_appointment_support_notification: "[secondary_recipient.GetTitledFirstNameNoTooltip] má [target.Custom('CZ_LandedNameNoTier_A')] na dosah a zlato otevírá dveře, které samotné zásluhy otevřít nedokážou. Podpořte svým vlivem [Select_CString(secondary_recipient.IsFemale,'její','jeho')] věc a získáte ve mně vděčného přítele."
  request_appointment_support_extra_icon: "$hook_extra_icon$"
- request_appointment_support_tt: "[recipient.GetShortUIName|U] utrácí [influence_i][Concept('influence','vliv')|E] na podporu [secondary_recipient.GetShortUIName|U] pro [target.Custom('CZ_LandedName_A')]" # todo: CHANGED (predtym: [recipient.GetShortUIName|U] utrácí [Concept('influence','vliv')|E] na podporu [secondary_recipient.GetShortUIName|U] pr)
+ request_appointment_support_tt: "[recipient.GetShortUIName|U] utrácí [influence_i][Concept('influence','vliv')|E] na podporu [secondary_recipient.GetShortUIName|U] pro [target.Custom('CZ_LandedName_A')]"
  request_appointment_support_toast_tt: "[recipient.GetShortUIName|U] [Select_CString(recipient.IsFemale,'přijala','přijal')] tvou žádost o podporu"
  recipient_secondary_request_appointment_support: "Kandidát"
  appointment_cannot_support_themself: "Nemůžeš požádat [recipient.Custom('CZ_ShortUINameNoTooltip_A')], aby [Select_CString(recipient.IsFemale,'podpořila sama','podpořil sám')] sebe"
@@ -184,8 +184,8 @@
  PURCHASE_LAND_LANDLESS_ADVENTURER_TT: "[Concept('adventurer','Dobrodruh')|E]"
  PURCHASE_LAND_COMPLETE_CONTROL_TT: "Prodávající musí mít nad [Concept('duchy','vévodstvím')|E] úplnou kontrolu"
  purchase_land_tier_tt: "Lze koupit pouze [Concept('counties','hrabství')|E] a [Concept('duchies','vévodství')|E]"
- purchase_land_capital_tt: "Nemůžete koupit [Concept('rulerpossessive','vládcovo')|E] [Concept('county','hrabství')|E] s [Concept('capital','hlavním sídlem')|E] #weak ([title_temp.GetBaseNameNoTier])#!" # todo: CHANGED (predtym: Nemůžete koupit [Concept('rulerpossessive','vládcovo')|E] [Concept('county','hrabství')|E] s [Concept('capital','hlavním)
- purchase_land_primary_tt: "Nemůžete koupit [Concept('rulerpossessive','vládcův')|E] [Concept('primary_title','hlavní titul')|E] #weak ([title_temp.GetBaseNameNoTier])#!" # todo: CHANGED (predtym: Nemůžete koupit [Concept('rulerpossessive','vládcův')|E] [Concept('primary_title','hlavní titul')|E])
+ purchase_land_capital_tt: "Nemůžete koupit [Concept('rulerpossessive','vládcovo')|E] [Concept('county','hrabství')|E] s [Concept('capital','hlavním sídlem')|E] #weak ([title_temp.GetBaseNameNoTier])#!"
+ purchase_land_primary_tt: "Nemůžete koupit [Concept('rulerpossessive','vládcův')|E] [Concept('primary_title','hlavní titul')|E] #weak ([title_temp.GetBaseNameNoTier])#!"
  purchase_land_duchy_tt: "Abyste koupili [Concept('duchy','vévodství')|E], musíte mít alespoň [GetModifier( 'prestige_level_3' ).GetNameWithTooltip|L]"
  PURCHASE_LAND_DE_JURE_DUCHY_REASON: "[target.GetNameNoTier] je v rámci [Concept('de_jure','de iure')|E] [Concept('duchy','vévodství')|E] mého [Concept('capital','hlavního sídla')|E]: $VALUE|+=0$"
  PURCHASE_LAND_DE_JURE_KINGDOM_REASON: "[target.GetNameNoTier] je v rámci [Concept('de_jure','de iure')|E] [Concept('kingdom','království')|E] mého [Concept('capital','hlavního sídla')|E]: $VALUE|+=0$"
@@ -197,7 +197,7 @@
  PURCHASE_LAND_NUM_TITLES_REASON: "Počet a [Concept('title_tier','úroveň')|E] koupených [Concept('titles','titulů')|E]: $VALUE|+=0$"
  PURCHASE_LAND_DISTANCE_REASON: "Vzdálenost [target.GetPreferredCapital.Custom('CZ_LandedNameNoTier_G')] od mého [Concept('capital','hlavního sídla')|E]: $VALUE|+=0$"
  PURCHASE_LAND_DOUBLE_GOLD_REASON: "[Select_CString(GetPlayer.IsFemale,'Nabídla','Nabídl')] jsi dvojnásobek [Concept('gold_i','@gold_icon!')|E][Concept('gold','zlata')|E]: $VALUE|+=0$" # todo: CHANGED (predtym: [Select_CString(GetPlayer.IsFemale,'Nabídla','Nabídl')] jsi dvojnásobek zlata: $VALUE|+=0$) # todo: CONCEPT CASE
- PURCHASE_LAND_OFFER_HOOK_REASON: "[Select_CString(GetPlayer.IsFemale,'Nabídla','Nabídl')] jsi [Concept('hook_i','@cs_weak_hook_icon!')|E][Concept('hook','páku')|E] na sebe: $VALUE|+=0$" # todo: CHANGED (predtym: [Select_CString(GetPlayer.IsFemale,'Nabídla','Nabídl')] jsi [Concept('hook','páku')|E] na sebe: $VALUE|+=0$) # todo: CONCEPT CASE
+ PURCHASE_LAND_OFFER_HOOK_REASON: "[Select_CString(GetPlayer.IsFemale,'Nabídla','Nabídl')] jsi [Concept('hook_i','@cs_weak_hook_icon!')|E][Concept('hook','páku')|E] na sebe: $VALUE|+=0$" # todo: CONCEPT CASE
  PURCHASE_LAND_OBLIGATIONS_REASON: "[Select_CString(GetPlayer.IsFemale,'Nabídla','Nabídl')] jsi zvýšené [Concept('vassal_obligations','povinnosti subjektů')|E]: $VALUE|+=0$"
  PURCHASE_LAND_RELATIONSHIP_REASON: "Máš kladný [Concept('relation','vztah')|E] k [target.Custom('CZ_LandedNameNoTier_D')]: $VALUE|+=0$"
  purchase_land_interaction_shortened_effect_duchy_desc: "Získá [target.Custom('CZ_LandedName_A')], jeho de jure [Concept('counties','hrabství')|E] a jeho [Concept('vassals','vazaly')|E]"
@@ -210,7 +210,7 @@
  PURCHASE_LAND_MARRIED_TO_HOUSE_REASON: "Jsi [Select_CString(GetPlayer.IsFemale,'provdaná','ženatý')] s příslušníkem [Concept('house','rodu')|E] [recipient.GetHouse.GetName]: $VALUE|+=0$"
  PURCHASE_LAND_SPEAKS_LANGUAGE_REASON: "Mluvíš [Concept('language','jazykem')|E] [recipient.Custom('CZ_FirstName_G')] ([recipient.GetCulture.GetName]): $VALUE|+=0$"
  PURCHASE_LAND_DOES_NOT_SPEAK_LANGUAGE_REASON: "Nemluvíš [Concept('language','jazykem')|E] [recipient.Custom('CZ_FirstName_G')] ([recipient.GetCulture.GetName]): $VALUE|+=0$"
- PURCHASE_LAND_IS_IN_DEBT_REASON: "[recipient.GetShortUIName|U] je v [Concept('debt','dluhu')|E]: $VALUE|+=0$" # todo: CHANGED (predtym: [recipient.GetName] je v [Concept('debt','dluhu')|E]: $VALUE|+=0$)
+ PURCHASE_LAND_IS_IN_DEBT_REASON: "[recipient.GetShortUIName|U] je v [Concept('debt','dluhu')|E]: $VALUE|+=0$"
  purchase_sacred_land_interaction: "Koupit posvátnou půdu"
  purchase_sacred_land_interaction_desc: "Vyměň svou [Concept('piety','zbožnost')|E] a [Concept('gold','zlato')|E] za [Concept('county','hrabství')|E] s [Concept('temple_holding','chrámovou državou')|E] a staň se [Concept('landed','zeměpanským')|E] [Concept('ruler','vládcem')|E]"
  purchase_sacred_land_tier_tt: "Koupit lze pouze [Concept('counties','hrabství')|E]"
@@ -336,7 +336,7 @@
  contact_list_request_interaction_desc: "Využijte svůj vliv z dokončení [Concept('task_contract','zakázky')|E] na [recipient.Custom('CZ_ShortUIName_A')], abyste získali zdroje."
  contact_list_request_interaction_notification: "Znáte cenu mého slova i mé čepele; obojí jsem ve vašich službách [Select_CString(actor.IsFemale,'prokázala','prokázal')]. Teď jsem se [Select_CString(actor.IsFemale,'ocitla','ocitl')] v nouzi a žádám přítele o pomoc – nezapomenu vám to."
  request_provisions: "Za @provisions_icon! [Concept('provisions','proviant')|E]"
- request_gold: "Za [gold_i|E][Concept('gold','zlato')|E]" # todo: CHANGED (predtym: Za @gold_icon! [Concept('gold','zlato')|E])
+ request_gold: "Za [gold_i|E][Concept('gold','zlato')|E]"
  request_maa: "Za @stationed_regiment_icon! [Concept('regiment','pluk')|E] [Concept('men_at_arms','ozbrojenců')|E]"
  request_knights: "Pronajmout @cs_knight_icon! [Concept('knight','rytíře')|E]"
  request_marriage: "Zařídit @cs_arrange_marriage_icon! [Concept('marriage','sňatek')|E]"
@@ -622,7 +622,7 @@
  boost_efficiency_success_desc: "Správa posílena"
  boost_efficiency_failure_desc: "Marné úsilí"
  ep3_boost_efficiency_modifier: "Posílená správa"
- ep3_boost_efficiency_modifier_desc: "Snahy této postavy o vládnutí jsou podporovány blahodárnými činiteli." # todo: CHANGED (predtym: Snahy této postavy o vládnutí jsou podporovány blahodárnými činiteli.\n[Concept('governor_efficiency_i','@governor_effic)
+ ep3_boost_efficiency_modifier_desc: "Snahy této postavy o vládnutí jsou podporovány blahodárnými činiteli."
  damage_efficiency_interaction: "Podkopat správu"
  damage_efficiency_interaction_desc: "Pokus se narušit [Concept('governor_efficiency','efektivitu guvernéra')|E] [recipient.Custom('CZ_ShortUINameNoTooltip_G')]"
  damage_efficiency_interaction_too_low_tt: "[recipient.GetTitledFirstName] musí mít alespoň [EmptyScope.ScriptValue('damage_efficiency_minimum_value')|V0] [Concept('governor_efficiency','efektivitu guvernéra')|E] #weak (Aktuálně: [recipient.MakeScope.ScriptValue('governor_efficiency_presented')|V0])#!"
@@ -636,7 +636,7 @@
  damage_efficiency_success_desc: "Správa podkopána"
  damage_efficiency_failure_desc: "$boost_efficiency_failure_desc$"
  ep3_damage_efficiency_modifier: "Podkopaná správa"
- ep3_damage_efficiency_modifier_desc: "Snahy této postavy o vládnutí jsou narušovány škodlivými činiteli." # todo: CHANGED (predtym: Snahy této postavy o vládnutí jsou narušovány škodlivými činiteli.\n[Concept('governor_efficiency_i','@governor_efficien)
+ ep3_damage_efficiency_modifier_desc: "Snahy této postavy o vládnutí jsou narušovány škodlivými činiteli."
  efficiency_interaction_cooldown_tt: "Ovlivnit [Concept('governor_efficiency','efektivitu guvernéra')|E] [recipient.Custom('CZ_TitledFirstName_G')] se můžeš pokusit jen jednou za [EmptyScope.ScriptValue('efficiency_interaction_cooldown_years_value')|V0] let"
  gov_efficiency_interactions_desc: "Z [Concept('interactions','interakce')|E]"
  ADMIN_PASS_TO_HEIR_REVOKE: "Předat [Concept('title','titul')|E] dalšímu kandidátovi"
@@ -709,7 +709,7 @@
  request_governorship_interaction_holder_tt: "Lze žádat pouze o [Concept('titles','tituly')|E] v držení [recipient.Custom('CZ_ShortUINameNoTooltip_G')] nebo [Concept('direct_vassal','přímého vazala')|E]"
  request_governorship_interaction_county_tt: "[recipient.GetShortUIName|U] musí držet [Concept('de_jure','de iure')|E] [Concept('county','hrabství')|E] daného [Concept('governorship','guvernérství')|E]"
  request_governorship_interaction_liege_duchy_tt: "O [Concept('titles','tituly')|E], které jsou [Concept('de_jure','de iure')|E] nadřazené [Concept('capital','hlavnímu sídlu')|E] tvého [Concept('liege_possessive','lenního pána')|E] ([recipient.GetCapitalLocation.GetBaronyNameExplicitly]), nelze žádat"
- recipient_secondary_request_governorship_interaction: "[Concept('liege','Lenní pán')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ recipient_secondary_request_governorship_interaction: "[Concept('liege','Lenní pán')|E]"
  AI_LIEGE_OPINION_REASON: "[Concept('opinion','Mínění')|E] [Concept('liege_possessive','lenního pána')|E] o [actor.Custom('CZ_ShortUIName_L')]: $VALUE|=+0$"
  AI_LIEGE_OPINION_HEIR_REASON: "[Concept('opinion','Mínění')|E] [Concept('liege_possessive','lenního pána')|E] o [Concept('heir','dědici')|E] ([target.GetHeir.GetFirstName]): $VALUE|=+0$"
  AI_LIEGE_OPINION_HEIR_HOUSE_HEAD_REASON: "[Concept('opinion','Mínění')|E] [Concept('liege_possessive','lenního pána')|E] o [Concept('house_head','hlavě rodu')|E] [Concept('heir_possessive','dědice')|E] ([target.GetHeir.GetHouse.GetHeadOfHouse.GetFirstName]): $VALUE|=+0$"

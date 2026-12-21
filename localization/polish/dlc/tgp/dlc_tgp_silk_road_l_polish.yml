@@ -78,10 +78,10 @@
  THE_SILK_ROAD_AWAITS: "Hedvábná stezka čeká!"
  visit_silk_road_market_decision_confirm: "Jaké poklady objevím?"
  visit_silk_road_market_not_involved_tt: "Nesmíš být [Select_CString(GetPlayer.IsFemale,'zapojena','zapojen')] do [Concept('situation','situace')|E] [GetSituation('silk_road_situation').GetName]"
- visit_silk_road_market_decision_changan: "$changan_market_01$ #weak ([GetSituation('silk_road_situation').GetSubRegionByKey('region_silk_road_proper_china').MakeScope.Var('innovation').CultureInnovationType.GetName])#!" # todo: CHANGED (predtym: $building_changan_market_01$ weak ([GetSituation('silk_road_situation').GetSubRegionByKey('region_silk_road_proper_china)
- visit_silk_road_market_decision_lhasa: "$lhasa_market_01$ #weak ([GetSituation('silk_road_situation').GetSubRegionByKey('region_silk_road_proper_tibet').MakeScope.Var('innovation').CultureInnovationType.GetName])#!" # todo: CHANGED (predtym: $building_lhasa_market_01$ weak ([GetSituation('silk_road_situation').GetSubRegionByKey('region_silk_road_proper_tibet'))
- visit_silk_road_market_decision_lahur: "$lahur_bazaar_01$ #weak ([GetSituation('silk_road_situation').GetSubRegionByKey('region_silk_road_proper_india').MakeScope.Var('innovation').CultureInnovationType.GetName])#!" # todo: CHANGED (predtym: $building_lahur_bazaar_01$ weak ([GetSituation('silk_road_situation').GetSubRegionByKey('region_silk_road_proper_india'))
- visit_silk_road_market_decision_dunhuang: "$dunhuang_market_01$ #weak ([GetSituation('silk_road_situation').GetSubRegionByKey('region_silk_road_proper_central_asia').MakeScope.Var('innovation').CultureInnovationType.GetName])#!" # todo: CHANGED (predtym: $building_dunhuang_market_01$ weak ([GetSituation('silk_road_situation').GetSubRegionByKey('region_silk_road_proper_cent)
+ visit_silk_road_market_decision_changan: "$changan_market_01$ #weak ([GetSituation('silk_road_situation').GetSubRegionByKey('region_silk_road_proper_china').MakeScope.Var('innovation').CultureInnovationType.GetName])#!"
+ visit_silk_road_market_decision_lhasa: "$lhasa_market_01$ #weak ([GetSituation('silk_road_situation').GetSubRegionByKey('region_silk_road_proper_tibet').MakeScope.Var('innovation').CultureInnovationType.GetName])#!"
+ visit_silk_road_market_decision_lahur: "$lahur_bazaar_01$ #weak ([GetSituation('silk_road_situation').GetSubRegionByKey('region_silk_road_proper_india').MakeScope.Var('innovation').CultureInnovationType.GetName])#!"
+ visit_silk_road_market_decision_dunhuang: "$dunhuang_market_01$ #weak ([GetSituation('silk_road_situation').GetSubRegionByKey('region_silk_road_proper_central_asia').MakeScope.Var('innovation').CultureInnovationType.GetName])#!"
  visit_silk_road_market_decision_gurganj: "$gurganj_bazaar_01$ #weak ([GetSituation('silk_road_situation').GetSubRegionByKey('region_silk_road_proper_transcaspia').MakeScope.Var('innovation').CultureInnovationType.GetName])#!" # todo: NEW TRANSLATION
  visit_silk_road_market_decision_tabriz: "$tabriz_bazaar_01$ #weak ([GetSituation('silk_road_situation').GetSubRegionByKey('region_silk_road_proper_occident').MakeScope.Var('innovation').CultureInnovationType.GetName])#!" # todo: NEW TRANSLATION
  no_building_at_silk_road_market_desc: "Na této [Concept('location','poloze')|E] se #bold nenachází#! žádný [Concept('special_district','zvláštní okrsek')|E] tržiště Hedvábné stezky" # todo: CHANGED (predtym: Na této [Concept('location','poloze')|E] se bold nenachází ! žádná [Concept('special_building','zvláštní budova')|E] trž)
@@ -115,7 +115,7 @@
  c_lhasa_tooltip: "Navštiv khromy [CZPrepV(GetTitleByKey('c_lhasa').GetNameNoTierNoTooltip)] [GetTitleByKey('c_lhasa').Custom('CZ_LandedNameNoTier_L')] v oblasti [GetGeographicalRegion('tgp_silk_road_tibet_region').GetName] a seznam se s [Concept('silk_road_innovation','inovací Hedvábné stezky')|E] [GetSituation('silk_road_situation').GetSubRegionByKey('region_silk_road_proper_tibet').MakeScope.Var('innovation').CultureInnovationType.GetName|V]"
  c_gurganj_tooltip: "Navštiv bazary v [GetTitleByKey('c_gurganj').GetNameNoTier] v oblasti [GetGeographicalRegion('tgp_silk_road_transcaspia_region').GetName] a seznam se s inovací [GetSituation('silk_road_situation').GetSubRegionByKey('region_silk_road_proper_transcaspia').MakeScope.Var('innovation').CultureInnovationType.GetName|V] [silk_road_innovation|E]" # todo: NEW TRANSLATION
  MOVING_TOWARDS_TO: "Příchod do další oblasti směrem na západ (v letech): #BOLD [GetSituation('silk_road_situation').MakeScope.Var( 'innovation_travel_countdown' ).GetValue|0V]#!"
- VISIT_SUB_REGION_BAZAAR: "Navštívit [BuildingType.GetNameNoTooltip]" # todo: CHANGED (predtym: Navštívit [Building.GetNameNoTooltip])
+ VISIT_SUB_REGION_BAZAAR: "Navštívit [BuildingType.GetNameNoTooltip]"
  VISIT_BAZAAR_IN_SUB_REGION: "Navštívit bazar [SituationSubRegion.GetBazaarBuilding.GetName]"
  NEXT_PHASE_PROGRESSING: "Další fáze – zbývající dny: $DAYS|V$"
  TRAVEL_TO_INNOVATION: "Vydat se objevit inovaci [CultureInnovation.GetNameNoTooltip]"
@@ -169,10 +169,10 @@
  msg_silk_road_innovation_spread_tt: "[Concept('silk_road_innovation','Inovace Hedvábné stezky')|EU] [innovation_temp.GetName|V] bude dostupná pro [culture_temp.Custom('CZ_Adjective_ou')|l] [Concept('culture','kulturu')|E]"
  msg_silk_road_innovation_visit_desc: "[new_trinket.GetShortUIName|U] díky návštěvě proslulého tržiště [market_temp.GetNameNoTier] získává nové poznatky z Východu"
  msg_silk_road_phase_change_title: "Hedvábná stezka: [situation_sub_region.GetCurrentPhase.GetName] v oblasti [situation_sub_region.GetNameNoTooltip]"
- msg_silk_road_phase_change_tt: "Oblast [situation_sub_region.GetNameNoTooltip|V] [sub_region|E] nyní prochází [Concept('situation_phase_phase','fází situace')|E] [situation_sub_region.GetCurrentPhase.GetName|V]" # todo: CHANGED (predtym: Oblast [situation_sub_region.GetNameNoTooltip|V] nyní prochází [Concept('situation_phase','fází situace')|E] [situation_)
+ msg_silk_road_phase_change_tt: "Oblast [situation_sub_region.GetNameNoTooltip|V] [sub_region|E] nyní prochází [Concept('situation_phase_phase','fází situace')|E] [situation_sub_region.GetCurrentPhase.GetName|V]"
  msg_silk_road_phase_change_header: "Předchozí [situation_participant_group|E] [modifiers|E] byly nahrazeny:" # todo: NEW TRANSLATION
  msg_silk_road_exceptional_bounty_trade_tt_first_past: "$msg_silk_road_phase_change_header$\n$BULLET_WITH_TAB$[trade_route_modifier_i|E][trade_route_capacity_short|E]: [trade_route_capacity_i]#P +10%#!\n$BULLET_WITH_TAB$[trade_route_modifier_i|E][route_length|E]: [trade_route_length_i]#P +8#!\n$BULLET_WITH_TAB$Pokles [trade_expertise|E]: #P -30%#!\n$msg_silk_road_warning_tt$" # todo: NEW TRANSLATION
- msg_silk_road_hardship_trade_tt_first_past: "$msg_silk_road_phase_change_header$\n$BULLET_WITH_TAB$[trade_route_modifier_i|E][trade_route_capacity_short|E]: [trade_route_capacity_i]#N -10%#!\n$msg_silk_road_warning_tt$" # todo: NEW TRANSLATION
+ msg_silk_road_hardship_trade_tt_first_past: "$msg_silk_road_phase_change_header$\n$BULLET_WITH_TAB$[trade_route_modifier_i|E][trade_route_capacity_short|E]: [trade_route_capacity_i]#N -10%#!\n$msg_silk_road_warning_tt$"
  msg_silk_road_neutral_trade_tt_first_past: "$msg_silk_road_phase_change_header$\n$BULLET_WITH_TAB$[trade_route_modifier_i|E][route_length|E]: [trade_route_length_i]#P +4#!\n$BULLET_WITH_TAB$Pokles [trade_expertise|E]: #P -15%#!\n$msg_silk_road_warning_tt$" # todo: NEW TRANSLATION
  msg_silk_road_warning_tt: "@alert_icon! #M Tvé [routes|E] mohou vyžadovat úpravu" # todo: NEW TRANSLATION
  silk_road_crossbow_trigger_tt: "Vyžaduje [Concept('innovation','inovaci')|E] #V $innovation_repeating_crossbow$#! nebo #V $innovation_advanced_bowmaking$#!"
@@ -180,7 +180,7 @@
  silk_road_hardship_province_modifier: "Hedvábná stezka: Strádání"
  silk_road_steady_trading_province_modifier: "Hedvábná stezka: Stabilní obchod"
  silk_road_exceptional_bounty_province_modifier: "Hedvábná stezka: Mimořádná hojnost"
- silk_road_hardship_road_modifier: "Hedvábná stezka: Těžkosti" # todo: NEW TRANSLATION
- silk_road_steady_trading_road_modifier: "Hedvábná stezka: Stálé obchodování" # todo: NEW TRANSLATION
- silk_road_exceptional_bounty_road_modifier: "Hedvábná stezka: Mimořádná hojnost" # todo: NEW TRANSLATION
+ silk_road_hardship_road_modifier: "Hedvábná stezka: Strádání" # todo: NEW TRANSLATION
+ silk_road_steady_trading_road_modifier: "Hedvábná stezka: Stabilní obchod" # todo: NEW TRANSLATION
+ silk_road_exceptional_bounty_road_modifier: "Hedvábná stezka: Mimořádná hojnost"
  SILK_ROAD_CATALYST_PER_PHASE: "Katalyzátory směřující k fázi [SituationPhaseType.GetName]"

@@ -1,13 +1,13 @@
 ﻿l_polish:
  TRADE: "Obchod"
  DISTRIBUTION_TRADE_ROUTE_NAME: "[AddLocalizationIf( GreaterThan_int32( TradeRoute.GetNameNumber, '(int32)1' ), 'TRADE_ROUTE_NAME_ORDINAL' )]Trasa [START_TRADE_MARKET.GetShortNameNoTooltip]–[END_TRADE_MARKET.GetShortNameNoTooltip]"
- PROFIT_TRADE_ROUTE_NAME: "[AddLocalizationIf( GreaterThan_int32( TradeRoute.GetNameNumber, '(int32)1' ), 'TRADE_ROUTE_NAME_ORDINAL' )][TradeRoute.GetOwner.GetPrimaryTitle.Custom('CZ_AdjectiveNoTooltip_aa')|U] trasa pro [TradeGoodType.Custom('CZ_GetTradeGood_A')|l]"
- COMMISSION_TRADE_ROUTE_NAME: "[AddLocalizationIf( GreaterThan_int32( TradeRoute.GetNameNumber, '(int32)1' ), 'TRADE_ROUTE_NAME_ORDINAL' )][TradeRoute.GetCommissioner.GetPrimaryTitle.Custom('CZ_AdjectiveNoTooltip_aa')|U] trasa pro [TradeGoodType.Custom('CZ_GetTradeGood_A')|l]"
+ PROFIT_TRADE_ROUTE_NAME: "[AddLocalizationIf( GreaterThan_int32( TradeRoute.GetNameNumber, '(int32)1' ), 'TRADE_ROUTE_NAME_ORDINAL' )][TradeRoute.GetOwner.GetPrimaryTitle.Custom('CZ_AdjectiveNoTooltip_aa')|U] trasa [TradeGoodType.Custom('CZ_GetTradeGood_With')|l]"
+ COMMISSION_TRADE_ROUTE_NAME: "[AddLocalizationIf( GreaterThan_int32( TradeRoute.GetNameNumber, '(int32)1' ), 'TRADE_ROUTE_NAME_ORDINAL' )][TradeRoute.GetCommissioner.GetPrimaryTitle.Custom('CZ_AdjectiveNoTooltip_aa')|U] trasa [TradeGoodType.Custom('CZ_GetTradeGood_With')|l]"
  DRAFT_DISTRIBUTION_TRADE_ROUTE_NAME: "Trasa [START_TRADE_MARKET.GetShortNameNoTooltip]–[END_TRADE_MARKET.GetShortNameNoTooltip]" # todo: NEW TRANSLATION
- DRAFT_PROFIT_TRADE_ROUTE_NAME: "[Character.GetPrimaryTitle.Custom('CZ_AdjectiveNoTooltip_aa')|U] trasa pro [TradeGoodType.Custom('CZ_GetTradeGood_A')|l]"
- DRAFT_TRADE_ROUTE_NAME: "Trasa [TradeMarket.GetShortNameNoTooltip] – [TradeGoodType.GetNameNoTooltip]"
+ DRAFT_PROFIT_TRADE_ROUTE_NAME: "[Character.GetPrimaryTitle.Custom('CZ_AdjectiveNoTooltip_aa')|U] trasa [TradeGoodType.Custom('CZ_GetTradeGood_With')|l]"
+ DRAFT_TRADE_ROUTE_NAME: "Trasa [TradeGoodType.Custom('CZ_GetTradeGood_With')|l] ([TradeMarket.GetShortNameNoTooltip])"
  DRAFT_TRADE_ROUTE_NAME_BASIC: "[Character.Custom('CZ_FirstNamePossessiveNoTooltip_F')|U] nová trasa"
- DRAFT_TRADE_ROUTE_NAME_ONLY_GOODS: "Trasa pro [TradeGoodType.Custom('CZ_GetTradeGood_A')|l]"
+ DRAFT_TRADE_ROUTE_NAME_ONLY_GOODS: "Trasa [TradeGoodType.Custom('CZ_GetTradeGood_With')|l]"
  TRADE_ROUTE_NAME_INVALID: "Obchodní trasa"
  TRADE_ROUTE_NAME_ORDINAL: "[TradeRoute.GetNameNumber|O] "
  TRADE_MARKET_NAME: "[TITLE.GetAdjectiveNoTooltip|U] trh"
@@ -68,11 +68,11 @@
  trade_category_comforts: "Pochutiny" # todo: NEW TRANSLATION
  trade_category_comforts_desc: "Běžné potraviny, které rozšiřují základní jídelníček, například sýr, ovoce, olivový olej, med a čaj. Zvyšují životní úroveň a těší se stálé poptávce ve všech usedlých obcích." # todo: NEW TRANSLATION
  trade_category_clothes: "Oděvy"
- trade_category_clothes_desc: "Hotové oděvy a materiály na oblečení, včetně textilií, kožešin a kůže. Od hrubého pracovního oděvu po jemné šaty jsou oděvy základní potřebou každého člověka v panství." # todo: NEW TRANSLATION
+ trade_category_clothes_desc: "Hotové oděvy a materiály na oblečení, včetně tkanin, kožešin a kůže. Od hrubého pracovního oděvu po jemné šaty jsou oděvy základní potřebou každého člověka v panství."
  trade_category_luxury_consumption: "Luxusní spotřební zboží" # todo: NEW TRANSLATION
  trade_category_luxury_consumption_desc: "Nákladné a žádané zboží z dalekých zemí, včetně cukru a koření. Vylepšuje pokrmy, využívá se v lékařství a mohou si je dovolit jen privilegovaní." # todo: NEW TRANSLATION
  trade_category_luxury_items: "Luxusní předměty" # todo: NEW TRANSLATION
- trade_category_luxury_items_desc: "Vytříbené předměty vyjadřující společenské postavení a kulturu, jako je keramika, sklo, šperky, lakované výrobky a hedvábí. Jsou znakem bohatého a kultivovaného dvora." # todo: NEW TRANSLATION
+ trade_category_luxury_items_desc: "Vytříbené zboží vyjadřující společenské postavení a kulturu, jako je keramika, sklo, šperky, lakované předměty a hedvábí. Jsou znakem bohatého a kultivovaného dvora."
  trade_category_construction_materials: "Stavební materiály"
  trade_category_mandala_arms: "Jednoduché zbraně" # todo: NEW TRANSLATION
  trade_category_mandala_arms_desc: "Jednoduché materiály pro vyzbrojení vojska, především měď a dřevo. Vyrábějí se z nich kopí, štíty a základní válečná výstroj pro panství, která nemají přístup k odolnějším kovovým zbraním." # todo: NEW TRANSLATION
@@ -86,7 +86,7 @@
  trade_category_fabrics: "Textilní vlákna"
  trade_category_fabrics_desc: "Surová textilní vlákna, mezi něž patří vlna, bavlna a len. Jde o meziprodukty mezi zemědělskou surovinou a hotovou látkou, které zásobují tkalcovské stavy tkalců po celém panství." # todo: NEW TRANSLATION
  trade_category_guild_goods: "Cechovní zboží" # todo: NEW TRANSLATION
- trade_category_guild_goods_desc: "Zpracované a pečlivě vyrobené zboží z dílen městských cechů, například pivo, textilie, sklo a šperky. Jde o hotové výrobky zručných řemeslníků." # todo: NEW TRANSLATION
+ trade_category_guild_goods_desc: "Zpracované a pečlivě vyrobené zboží z dílen městských cechů, například pivo, tkaniny, sklo a šperky. Jde o hotové výrobky zručných řemeslníků."
  trade_category_cheap_common: "Běžné zboží" # todo: NEW TRANSLATION
  trade_category_cheap_common_desc: "Levné a široce dostupné zboží, které lze najít téměř na každém trhu, od obilí a ryb až po dřevo a kámen. Díky nízké hodnotě a hojnosti tvoří každodenní základ místního obchodu." # todo: NEW TRANSLATION
  trade_category_fine_goods: "Kvalitní zboží"
@@ -127,7 +127,7 @@
  trade_good_grain_desc: "Obilí se mele na mouku na chléb či kaši a je nejdůležitější plodinou středověkého světa. Od pšenice na západě po žito na severu živí sedláky i šlechtu." # todo: NEW TRANSLATION
  trade_good_fruit: "Ovoce" # todo: NEW TRANSLATION
  trade_good_fruit_desc: "Čerstvé i sušené ovoce přináší do středověkého jídelníčku sladkost a pestrost. Ovoce ze sadů, například jablka, hrušky a fíky, se dováží z teplejších oblastí, aby uspokojilo poptávku na severu." # todo: NEW TRANSLATION
- trade_good_meat: "Konzervované maso"
+ trade_good_meat: "Maso"
  trade_good_meat_desc: "Maso naložené do soli, uzené či sušené, aby se nezkazilo, je nezbytným zdrojem bílkovin. Živí armády na taženích i rodiny během hubených zimních měsíců." # todo: NEW TRANSLATION
  trade_good_fish: "Ryby" # todo: NEW TRANSLATION
  trade_good_fish_desc: "Sušené, solené či uzené ryby lze přepravovat na velké vzdálenosti, aniž by se zkazily, a jsou tak důležitým zdrojem bílkovin daleko od pobřeží či řek. Zejména sleď a treska podnítily dálkový námořní obchod." # todo: NEW TRANSLATION
@@ -167,8 +167,8 @@
  trade_good_gems_desc: "Drahé kameny, mezi něž patří rubíny, safíry a smaragdy, patří k nejcennějšímu zboží na každé obchodní cestě. Po vybroušení a vyleštění zdobí koruny, relikviáře i šperky mocných." # todo: NEW TRANSLATION
  trade_good_silk: "Hedvábí"
  trade_good_silk_desc: "Hedvábí je nejjemnější ze všech textilních vláken. Získává se z kokonů bource morušového a tká se z něj látka mimořádné jemnosti a lesku. Pochází z Číny a patří k nejcennějšímu obchodnímu zboží na světě." # todo: NEW TRANSLATION
- trade_good_textiles: "Textilie" # todo: NEW TRANSLATION
- trade_good_textiles_desc: "Tkaná látka z vlny, bavlny, lnu či směsi vláken. Jemné textilie patří k nejčastěji obchodovanému zboží středověkého světa; proslulé dílny se nacházejí ve Flandrech, Itálii a na Blízkém východě." # todo: NEW TRANSLATION
+ trade_good_textiles: "Tkaniny"
+ trade_good_textiles_desc: "Tkaná látka z vlny, bavlny, lnu či směsi vláken. Jemné tkaniny patří k nejčastěji obchodovanému zboží středověkého světa; proslulé dílny se nacházejí ve Flandrech, Itálii a na Blízkém východě."
  trade_good_furs: "Kožešiny" # todo: NEW TRANSLATION
  trade_good_furs_desc: "Kožešiny lišek, hranostajů, sobolů, bobrů a dalších zvířat lovených v severních lesích. Kožešinové oděvy jsou známkou bohatství a postavení a poptávka šlechtických dvorů pohání výnosný obchod." # todo: NEW TRANSLATION
  trade_good_books_paper: "Knihy a papír" # todo: NEW TRANSLATION
@@ -188,10 +188,10 @@
  trade_good_sugar: "Cukr" # todo: NEW TRANSLATION
  trade_good_sugar_desc: "Cukr, vyráběný z cukrové třtiny pěstované v teplých jižních krajích, je vzácným a nákladným luxusem. Bohatí jej používají jako sladidlo, lék i prestižní přísadu do jídel." # todo: NEW TRANSLATION
  trade_good_incense: "Kadidlo" # todo: NEW TRANSLATION
- trade_good_incense_desc: "Vonné pryskyřice, jako je kadidlovník a myrha, se spalují při náboženských obřadech všech vyznání. K jejich výrobě je zapotřebí teplé podnebí a zvláštní druhy stromů; vyvážejí se z Arábie, Etiopie a Indie." # todo: NEW TRANSLATION
+ trade_good_incense_desc: "Vonné pryskyřice, jako je kadidlo a myrha, se spalují při náboženských obřadech všech vyznání. K jejich výrobě je zapotřebí teplé podnebí a zvláštní druhy stromů; vyvážejí se z Arábie, Etiopie a Indie."
  trade_good_ceramics: "Keramika" # todo: NEW TRANSLATION
  trade_good_ceramics_desc: "Kvalitní keramika a porcelán vyráběné s velkým řemeslným umem a uměleckým citem. Kvalitní keramické výrobky z Číny a islámského světa jsou vyhledávaným luxusním zbožím i ozdobnými předměty." # todo: NEW TRANSLATION
- trade_good_lacquerware: "Lakované výrobky" # todo: NEW TRANSLATION
+ trade_good_lacquerware: "Lakované předměty"
  trade_good_lacquerware_desc: "Předměty pokryté několika vrstvami lakové pryskyřice, ceněné ve východní Asii pro svou odolnost a lesklý povrch. Lakované skříňky, podnosy a nábytek patří k luxusnímu vývoznímu zboží, které putuje daleko po Hedvábných stezkách." # todo: NEW TRANSLATION
  trade_good_medicaments: "Léčiva" # todo: NEW TRANSLATION
  trade_good_medicaments_desc: "Široká škála sušených bylin, minerálních směsí a zpracovaných léčiv, které používají lékaři a lékárníci. Přístup k léčivům je zásadní pro ošetřování ran, zvládání nemocí a udržování zdravé populace." # todo: NEW TRANSLATION
@@ -238,9 +238,9 @@
  trade_good_ivory_name: "slonovina"
  trade_good_jade_name: "nefrit" # todo: NEW TRANSLATION
  trade_good_jewelry_name: "šperky" # todo: NEW TRANSLATION
- trade_good_lacquerware_name: "lakované výrobky" # todo: NEW TRANSLATION
+ trade_good_lacquerware_name: "lakované předměty"
  trade_good_leather_name: "kůže"
- trade_good_meat_name: "konzervované maso"
+ trade_good_meat_name: "maso"
  trade_good_medicaments_name: "léčiva" # todo: NEW TRANSLATION
  trade_good_millet_name: "proso" # todo: NEW TRANSLATION
  trade_good_oil_name: "olivový olej" # todo: NEW TRANSLATION
@@ -252,7 +252,7 @@
  trade_good_stone_name: "kámen"
  trade_good_sugar_name: "cukr" # todo: NEW TRANSLATION
  trade_good_tea_name: "čaj"
- trade_good_textiles_name: "textilie" # todo: NEW TRANSLATION
+ trade_good_textiles_name: "tkaniny"
  trade_good_wine_name: "víno"
  trade_good_wood_name: "dřevo" # todo: NEW TRANSLATION
  trade_good_wool_name: "vlna"

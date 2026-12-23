@@ -1,0 +1,2054 @@
+﻿# CK3 1.21 / beta-v42 Improve module. Existing vanilla branch selection reused.
+# No new triggers; all parent/suffix keys statically checked.
+# GDALI = genitive, dative, accusative, locative, instrumental; N only for explicit helpers.
+# TGF Look has only A and L (actual case requirements), plus separate Gender.
+# TGF Made Predicate takes an explicit Czech copula, Sold/Flaw Clause are predicate clauses.
+# Use CustomFixedRandom for random-fixed currency getters as in original.
+# Province adjective: g=m/f/n/p/pn, case=N/G/D/A/L/I; do not assume two random getter calls agree.
+
+CZ_GetRegionalMarketTerm_G = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetRegionalMarketTerm
+	suffix = _CZ_G
+}
+
+CZ_GetRegionalMarketTerm_D = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetRegionalMarketTerm
+	suffix = _CZ_D
+}
+
+CZ_GetRegionalMarketTerm_A = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetRegionalMarketTerm
+	suffix = _CZ_A
+}
+
+CZ_GetRegionalMarketTerm_L = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetRegionalMarketTerm
+	suffix = _CZ_L
+}
+
+CZ_GetRegionalMarketTerm_I = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetRegionalMarketTerm
+	suffix = _CZ_I
+}
+
+CZ_GetRegionalMarketTermPlural_G = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetRegionalMarketTerm
+	suffix = _plural_CZ_G
+}
+
+CZ_GetRegionalMarketTermPlural_D = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetRegionalMarketTerm
+	suffix = _plural_CZ_D
+}
+
+CZ_GetRegionalMarketTermPlural_A = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetRegionalMarketTerm
+	suffix = _plural_CZ_A
+}
+
+CZ_GetRegionalMarketTermPlural_L = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetRegionalMarketTerm
+	suffix = _plural_CZ_L
+}
+
+CZ_GetRegionalMarketTermPlural_I = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetRegionalMarketTerm
+	suffix = _plural_CZ_I
+}
+
+CZ_GetRegionalMarketTermGloss_G = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetRegionalMarketTerm
+	suffix = _gloss_CZ_G
+}
+
+CZ_GetRegionalMarketTermGloss_D = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetRegionalMarketTerm
+	suffix = _gloss_CZ_D
+}
+
+CZ_GetRegionalMarketTermGloss_A = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetRegionalMarketTerm
+	suffix = _gloss_CZ_A
+}
+
+CZ_GetRegionalMarketTermGloss_L = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetRegionalMarketTerm
+	suffix = _gloss_CZ_L
+}
+
+CZ_GetRegionalMarketTermGloss_I = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetRegionalMarketTerm
+	suffix = _gloss_CZ_I
+}
+
+CZ_GetRegionalMarketTermGlossPlural_G = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetRegionalMarketTerm
+	suffix = _gloss_plural_CZ_G
+}
+
+CZ_GetRegionalMarketTermGlossPlural_D = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetRegionalMarketTerm
+	suffix = _gloss_plural_CZ_D
+}
+
+CZ_GetRegionalMarketTermGlossPlural_A = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetRegionalMarketTerm
+	suffix = _gloss_plural_CZ_A
+}
+
+CZ_GetRegionalMarketTermGlossPlural_L = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetRegionalMarketTerm
+	suffix = _gloss_plural_CZ_L
+}
+
+CZ_GetRegionalMarketTermGlossPlural_I = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetRegionalMarketTerm
+	suffix = _gloss_plural_CZ_I
+}
+
+CZ_GetRegionalUrbanEliteTerm_G = {
+	type = character
+	log_loc_errors = no
+	parent = GetRegionalUrbanEliteTerm
+	suffix = _CZ_G
+}
+
+CZ_GetRegionalUrbanEliteTerm_D = {
+	type = character
+	log_loc_errors = no
+	parent = GetRegionalUrbanEliteTerm
+	suffix = _CZ_D
+}
+
+CZ_GetRegionalUrbanEliteTerm_A = {
+	type = character
+	log_loc_errors = no
+	parent = GetRegionalUrbanEliteTerm
+	suffix = _CZ_A
+}
+
+CZ_GetRegionalUrbanEliteTerm_L = {
+	type = character
+	log_loc_errors = no
+	parent = GetRegionalUrbanEliteTerm
+	suffix = _CZ_L
+}
+
+CZ_GetRegionalUrbanEliteTerm_I = {
+	type = character
+	log_loc_errors = no
+	parent = GetRegionalUrbanEliteTerm
+	suffix = _CZ_I
+}
+
+CZ_GetRegionalUrbanEliteTermPlural_G = {
+	type = character
+	log_loc_errors = no
+	parent = GetRegionalUrbanEliteTerm
+	suffix = _plural_CZ_G
+}
+
+CZ_GetRegionalUrbanEliteTermPlural_D = {
+	type = character
+	log_loc_errors = no
+	parent = GetRegionalUrbanEliteTerm
+	suffix = _plural_CZ_D
+}
+
+CZ_GetRegionalUrbanEliteTermPlural_A = {
+	type = character
+	log_loc_errors = no
+	parent = GetRegionalUrbanEliteTerm
+	suffix = _plural_CZ_A
+}
+
+CZ_GetRegionalUrbanEliteTermPlural_L = {
+	type = character
+	log_loc_errors = no
+	parent = GetRegionalUrbanEliteTerm
+	suffix = _plural_CZ_L
+}
+
+CZ_GetRegionalUrbanEliteTermPlural_I = {
+	type = character
+	log_loc_errors = no
+	parent = GetRegionalUrbanEliteTerm
+	suffix = _plural_CZ_I
+}
+
+CZ_BurgherPluralNoun_G = {
+	type = landed_title
+	log_loc_errors = no
+	parent = BurgherPluralNoun
+	suffix = _CZ_G
+}
+
+CZ_BurgherPluralNoun_D = {
+	type = landed_title
+	log_loc_errors = no
+	parent = BurgherPluralNoun
+	suffix = _CZ_D
+}
+
+CZ_BurgherPluralNoun_A = {
+	type = landed_title
+	log_loc_errors = no
+	parent = BurgherPluralNoun
+	suffix = _CZ_A
+}
+
+CZ_BurgherPluralNoun_L = {
+	type = landed_title
+	log_loc_errors = no
+	parent = BurgherPluralNoun
+	suffix = _CZ_L
+}
+
+CZ_BurgherPluralNoun_I = {
+	type = landed_title
+	log_loc_errors = no
+	parent = BurgherPluralNoun
+	suffix = _CZ_I
+}
+
+CZ_MerchantOrPeddler_G = {
+	type = character
+	log_loc_errors = no
+	parent = MerchantOrPeddler
+	suffix = _CZ_G
+}
+
+CZ_MerchantOrPeddler_D = {
+	type = character
+	log_loc_errors = no
+	parent = MerchantOrPeddler
+	suffix = _CZ_D
+}
+
+CZ_MerchantOrPeddler_A = {
+	type = character
+	log_loc_errors = no
+	parent = MerchantOrPeddler
+	suffix = _CZ_A
+}
+
+CZ_MerchantOrPeddler_L = {
+	type = character
+	log_loc_errors = no
+	parent = MerchantOrPeddler
+	suffix = _CZ_L
+}
+
+CZ_MerchantOrPeddler_I = {
+	type = character
+	log_loc_errors = no
+	parent = MerchantOrPeddler
+	suffix = _CZ_I
+}
+
+CZ_MerchantOrPatrician_G = {
+	type = character
+	log_loc_errors = no
+	parent = MerchantOrPatrician
+	suffix = _CZ_G
+}
+
+CZ_MerchantOrPatrician_D = {
+	type = character
+	log_loc_errors = no
+	parent = MerchantOrPatrician
+	suffix = _CZ_D
+}
+
+CZ_MerchantOrPatrician_A = {
+	type = character
+	log_loc_errors = no
+	parent = MerchantOrPatrician
+	suffix = _CZ_A
+}
+
+CZ_MerchantOrPatrician_L = {
+	type = character
+	log_loc_errors = no
+	parent = MerchantOrPatrician
+	suffix = _CZ_L
+}
+
+CZ_MerchantOrPatrician_I = {
+	type = character
+	log_loc_errors = no
+	parent = MerchantOrPatrician
+	suffix = _CZ_I
+}
+
+CZ_MerchantOrPatricianCompanyWord_G = {
+	type = character
+	log_loc_errors = no
+	parent = MerchantOrPatricianCompanyWord
+	suffix = _CZ_G
+}
+
+CZ_MerchantOrPatricianCompanyWord_D = {
+	type = character
+	log_loc_errors = no
+	parent = MerchantOrPatricianCompanyWord
+	suffix = _CZ_D
+}
+
+CZ_MerchantOrPatricianCompanyWord_A = {
+	type = character
+	log_loc_errors = no
+	parent = MerchantOrPatricianCompanyWord
+	suffix = _CZ_A
+}
+
+CZ_MerchantOrPatricianCompanyWord_L = {
+	type = character
+	log_loc_errors = no
+	parent = MerchantOrPatricianCompanyWord
+	suffix = _CZ_L
+}
+
+CZ_MerchantOrPatricianCompanyWord_I = {
+	type = character
+	log_loc_errors = no
+	parent = MerchantOrPatricianCompanyWord
+	suffix = _CZ_I
+}
+
+CZ_GetCoCHeadOfFaithRiteConcept_G = {
+	type = character
+	log_loc_errors = no
+	parent = GetCoCHeadOfFaithRiteConcept
+	suffix = _CZ_G
+}
+
+CZ_GetCoCHeadOfFaithRiteConcept_D = {
+	type = character
+	log_loc_errors = no
+	parent = GetCoCHeadOfFaithRiteConcept
+	suffix = _CZ_D
+}
+
+CZ_GetCoCHeadOfFaithRiteConcept_A = {
+	type = character
+	log_loc_errors = no
+	parent = GetCoCHeadOfFaithRiteConcept
+	suffix = _CZ_A
+}
+
+CZ_GetCoCHeadOfFaithRiteConcept_L = {
+	type = character
+	log_loc_errors = no
+	parent = GetCoCHeadOfFaithRiteConcept
+	suffix = _CZ_L
+}
+
+CZ_GetCoCHeadOfFaithRiteConcept_I = {
+	type = character
+	log_loc_errors = no
+	parent = GetCoCHeadOfFaithRiteConcept
+	suffix = _CZ_I
+}
+
+CZ_GetCurrencyDenomination_G = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenomination
+	suffix = _CZ_G
+}
+
+CZ_GetCurrencyDenomination_D = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenomination
+	suffix = _CZ_D
+}
+
+CZ_GetCurrencyDenomination_A = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenomination
+	suffix = _CZ_A
+}
+
+CZ_GetCurrencyDenomination_L = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenomination
+	suffix = _CZ_L
+}
+
+CZ_GetCurrencyDenomination_I = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenomination
+	suffix = _CZ_I
+}
+
+CZ_GetCurrencyDenominationPlural_G = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenomination
+	suffix = _plural_CZ_G
+}
+
+CZ_GetCurrencyDenominationPlural_D = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenomination
+	suffix = _plural_CZ_D
+}
+
+CZ_GetCurrencyDenominationPlural_A = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenomination
+	suffix = _plural_CZ_A
+}
+
+CZ_GetCurrencyDenominationPlural_L = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenomination
+	suffix = _plural_CZ_L
+}
+
+CZ_GetCurrencyDenominationPlural_I = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenomination
+	suffix = _plural_CZ_I
+}
+
+CZ_GetCurrencyDenominationGloss_G = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenomination
+	suffix = _gloss_CZ_G
+}
+
+CZ_GetCurrencyDenominationGloss_D = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenomination
+	suffix = _gloss_CZ_D
+}
+
+CZ_GetCurrencyDenominationGloss_A = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenomination
+	suffix = _gloss_CZ_A
+}
+
+CZ_GetCurrencyDenominationGloss_L = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenomination
+	suffix = _gloss_CZ_L
+}
+
+CZ_GetCurrencyDenominationGloss_I = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenomination
+	suffix = _gloss_CZ_I
+}
+
+CZ_GetCurrencyDenominationGlossPlural_G = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenomination
+	suffix = _gloss_plural_CZ_G
+}
+
+CZ_GetCurrencyDenominationGlossPlural_D = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenomination
+	suffix = _gloss_plural_CZ_D
+}
+
+CZ_GetCurrencyDenominationGlossPlural_A = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenomination
+	suffix = _gloss_plural_CZ_A
+}
+
+CZ_GetCurrencyDenominationGlossPlural_L = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenomination
+	suffix = _gloss_plural_CZ_L
+}
+
+CZ_GetCurrencyDenominationGlossPlural_I = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenomination
+	suffix = _gloss_plural_CZ_I
+}
+
+CZ_GetCurrencyDenominationD_G = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenominationD
+	suffix = _CZ_G
+}
+
+CZ_GetCurrencyDenominationD_D = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenominationD
+	suffix = _CZ_D
+}
+
+CZ_GetCurrencyDenominationD_A = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenominationD
+	suffix = _CZ_A
+}
+
+CZ_GetCurrencyDenominationD_L = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenominationD
+	suffix = _CZ_L
+}
+
+CZ_GetCurrencyDenominationD_I = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenominationD
+	suffix = _CZ_I
+}
+
+CZ_GetCurrencyDenominationDPlural_G = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenominationD
+	suffix = _plural_CZ_G
+}
+
+CZ_GetCurrencyDenominationDPlural_D = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenominationD
+	suffix = _plural_CZ_D
+}
+
+CZ_GetCurrencyDenominationDPlural_A = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenominationD
+	suffix = _plural_CZ_A
+}
+
+CZ_GetCurrencyDenominationDPlural_L = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenominationD
+	suffix = _plural_CZ_L
+}
+
+CZ_GetCurrencyDenominationDPlural_I = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenominationD
+	suffix = _plural_CZ_I
+}
+
+CZ_GetCurrencyDenominationDGloss_G = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenominationD
+	suffix = _gloss_CZ_G
+}
+
+CZ_GetCurrencyDenominationDGloss_D = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenominationD
+	suffix = _gloss_CZ_D
+}
+
+CZ_GetCurrencyDenominationDGloss_A = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenominationD
+	suffix = _gloss_CZ_A
+}
+
+CZ_GetCurrencyDenominationDGloss_L = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenominationD
+	suffix = _gloss_CZ_L
+}
+
+CZ_GetCurrencyDenominationDGloss_I = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenominationD
+	suffix = _gloss_CZ_I
+}
+
+CZ_GetCurrencyDenominationDGlossPlural_G = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenominationD
+	suffix = _gloss_plural_CZ_G
+}
+
+CZ_GetCurrencyDenominationDGlossPlural_D = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenominationD
+	suffix = _gloss_plural_CZ_D
+}
+
+CZ_GetCurrencyDenominationDGlossPlural_A = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenominationD
+	suffix = _gloss_plural_CZ_A
+}
+
+CZ_GetCurrencyDenominationDGlossPlural_L = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenominationD
+	suffix = _gloss_plural_CZ_L
+}
+
+CZ_GetCurrencyDenominationDGlossPlural_I = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetCurrencyDenominationD
+	suffix = _gloss_plural_CZ_I
+}
+
+CZ_GetLocalCurrencyDenomination_G = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenomination
+	suffix = _CZ_G
+}
+
+CZ_GetLocalCurrencyDenomination_D = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenomination
+	suffix = _CZ_D
+}
+
+CZ_GetLocalCurrencyDenomination_A = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenomination
+	suffix = _CZ_A
+}
+
+CZ_GetLocalCurrencyDenomination_L = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenomination
+	suffix = _CZ_L
+}
+
+CZ_GetLocalCurrencyDenomination_I = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenomination
+	suffix = _CZ_I
+}
+
+CZ_GetLocalCurrencyDenominationPlural_G = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenomination
+	suffix = _plural_CZ_G
+}
+
+CZ_GetLocalCurrencyDenominationPlural_D = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenomination
+	suffix = _plural_CZ_D
+}
+
+CZ_GetLocalCurrencyDenominationPlural_A = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenomination
+	suffix = _plural_CZ_A
+}
+
+CZ_GetLocalCurrencyDenominationPlural_L = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenomination
+	suffix = _plural_CZ_L
+}
+
+CZ_GetLocalCurrencyDenominationPlural_I = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenomination
+	suffix = _plural_CZ_I
+}
+
+CZ_GetLocalCurrencyDenominationGloss_G = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenomination
+	suffix = _gloss_CZ_G
+}
+
+CZ_GetLocalCurrencyDenominationGloss_D = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenomination
+	suffix = _gloss_CZ_D
+}
+
+CZ_GetLocalCurrencyDenominationGloss_A = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenomination
+	suffix = _gloss_CZ_A
+}
+
+CZ_GetLocalCurrencyDenominationGloss_L = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenomination
+	suffix = _gloss_CZ_L
+}
+
+CZ_GetLocalCurrencyDenominationGloss_I = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenomination
+	suffix = _gloss_CZ_I
+}
+
+CZ_GetLocalCurrencyDenominationGlossPlural_G = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenomination
+	suffix = _gloss_plural_CZ_G
+}
+
+CZ_GetLocalCurrencyDenominationGlossPlural_D = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenomination
+	suffix = _gloss_plural_CZ_D
+}
+
+CZ_GetLocalCurrencyDenominationGlossPlural_A = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenomination
+	suffix = _gloss_plural_CZ_A
+}
+
+CZ_GetLocalCurrencyDenominationGlossPlural_L = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenomination
+	suffix = _gloss_plural_CZ_L
+}
+
+CZ_GetLocalCurrencyDenominationGlossPlural_I = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenomination
+	suffix = _gloss_plural_CZ_I
+}
+
+CZ_GetLocalCurrencyDenominationD_G = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenominationD
+	suffix = _CZ_G
+}
+
+CZ_GetLocalCurrencyDenominationD_D = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenominationD
+	suffix = _CZ_D
+}
+
+CZ_GetLocalCurrencyDenominationD_A = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenominationD
+	suffix = _CZ_A
+}
+
+CZ_GetLocalCurrencyDenominationD_L = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenominationD
+	suffix = _CZ_L
+}
+
+CZ_GetLocalCurrencyDenominationD_I = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenominationD
+	suffix = _CZ_I
+}
+
+CZ_GetLocalCurrencyDenominationDPlural_G = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenominationD
+	suffix = _plural_CZ_G
+}
+
+CZ_GetLocalCurrencyDenominationDPlural_D = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenominationD
+	suffix = _plural_CZ_D
+}
+
+CZ_GetLocalCurrencyDenominationDPlural_A = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenominationD
+	suffix = _plural_CZ_A
+}
+
+CZ_GetLocalCurrencyDenominationDPlural_L = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenominationD
+	suffix = _plural_CZ_L
+}
+
+CZ_GetLocalCurrencyDenominationDPlural_I = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenominationD
+	suffix = _plural_CZ_I
+}
+
+CZ_GetLocalCurrencyDenominationDGloss_G = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenominationD
+	suffix = _gloss_CZ_G
+}
+
+CZ_GetLocalCurrencyDenominationDGloss_D = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenominationD
+	suffix = _gloss_CZ_D
+}
+
+CZ_GetLocalCurrencyDenominationDGloss_A = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenominationD
+	suffix = _gloss_CZ_A
+}
+
+CZ_GetLocalCurrencyDenominationDGloss_L = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenominationD
+	suffix = _gloss_CZ_L
+}
+
+CZ_GetLocalCurrencyDenominationDGloss_I = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenominationD
+	suffix = _gloss_CZ_I
+}
+
+CZ_GetLocalCurrencyDenominationDGlossPlural_G = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenominationD
+	suffix = _gloss_plural_CZ_G
+}
+
+CZ_GetLocalCurrencyDenominationDGlossPlural_D = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenominationD
+	suffix = _gloss_plural_CZ_D
+}
+
+CZ_GetLocalCurrencyDenominationDGlossPlural_A = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenominationD
+	suffix = _gloss_plural_CZ_A
+}
+
+CZ_GetLocalCurrencyDenominationDGlossPlural_L = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenominationD
+	suffix = _gloss_plural_CZ_L
+}
+
+CZ_GetLocalCurrencyDenominationDGlossPlural_I = {
+	type = character
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetLocalCurrencyDenominationD
+	suffix = _gloss_plural_CZ_I
+}
+
+CZ_GetProvinceAdjective_m_N = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetProvinceAdjective
+	suffix = _CZ_Adj_m_N
+}
+
+CZ_GetProvinceAdjective_m_G = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetProvinceAdjective
+	suffix = _CZ_Adj_m_G
+}
+
+CZ_GetProvinceAdjective_m_D = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetProvinceAdjective
+	suffix = _CZ_Adj_m_D
+}
+
+CZ_GetProvinceAdjective_m_A = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetProvinceAdjective
+	suffix = _CZ_Adj_m_A
+}
+
+CZ_GetProvinceAdjective_m_L = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetProvinceAdjective
+	suffix = _CZ_Adj_m_L
+}
+
+CZ_GetProvinceAdjective_m_I = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetProvinceAdjective
+	suffix = _CZ_Adj_m_I
+}
+
+CZ_GetProvinceAdjective_f_N = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetProvinceAdjective
+	suffix = _CZ_Adj_f_N
+}
+
+CZ_GetProvinceAdjective_f_G = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetProvinceAdjective
+	suffix = _CZ_Adj_f_G
+}
+
+CZ_GetProvinceAdjective_f_D = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetProvinceAdjective
+	suffix = _CZ_Adj_f_D
+}
+
+CZ_GetProvinceAdjective_f_A = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetProvinceAdjective
+	suffix = _CZ_Adj_f_A
+}
+
+CZ_GetProvinceAdjective_f_L = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetProvinceAdjective
+	suffix = _CZ_Adj_f_L
+}
+
+CZ_GetProvinceAdjective_f_I = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetProvinceAdjective
+	suffix = _CZ_Adj_f_I
+}
+
+CZ_GetProvinceAdjective_n_N = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetProvinceAdjective
+	suffix = _CZ_Adj_n_N
+}
+
+CZ_GetProvinceAdjective_n_G = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetProvinceAdjective
+	suffix = _CZ_Adj_n_G
+}
+
+CZ_GetProvinceAdjective_n_D = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetProvinceAdjective
+	suffix = _CZ_Improve_Adj_n_D
+}
+
+CZ_GetProvinceAdjective_n_A = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetProvinceAdjective
+	suffix = _CZ_Adj_n_A
+}
+
+CZ_GetProvinceAdjective_n_L = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetProvinceAdjective
+	suffix = _CZ_Adj_n_L
+}
+
+CZ_GetProvinceAdjective_n_I = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetProvinceAdjective
+	suffix = _CZ_Adj_n_I
+}
+
+CZ_GetProvinceAdjective_p_N = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetProvinceAdjective
+	suffix = _CZ_Adj_p_N
+}
+
+CZ_GetProvinceAdjective_p_G = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetProvinceAdjective
+	suffix = _CZ_Adj_p_G
+}
+
+CZ_GetProvinceAdjective_p_D = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetProvinceAdjective
+	suffix = _CZ_Adj_p_D
+}
+
+CZ_GetProvinceAdjective_p_A = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetProvinceAdjective
+	suffix = _CZ_Adj_p_A
+}
+
+CZ_GetProvinceAdjective_p_L = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetProvinceAdjective
+	suffix = _CZ_Adj_p_L
+}
+
+CZ_GetProvinceAdjective_p_I = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetProvinceAdjective
+	suffix = _CZ_Adj_p_I
+}
+
+CZ_GetProvinceAdjective_pn_N = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetProvinceAdjective
+	suffix = _CZ_Adj_pn_N
+}
+
+CZ_GetProvinceAdjective_pn_G = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetProvinceAdjective
+	suffix = _CZ_Adj_pn_G
+}
+
+CZ_GetProvinceAdjective_pn_D = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetProvinceAdjective
+	suffix = _CZ_Adj_pn_D
+}
+
+CZ_GetProvinceAdjective_pn_A = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetProvinceAdjective
+	suffix = _CZ_Adj_pn_A
+}
+
+CZ_GetProvinceAdjective_pn_L = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetProvinceAdjective
+	suffix = _CZ_Adj_pn_L
+}
+
+CZ_GetProvinceAdjective_pn_I = {
+	type = province
+	log_loc_errors = no
+	random_valid = yes
+	parent = GetProvinceAdjective
+	suffix = _CZ_Adj_pn_I
+}
+
+CZ_GetTgfGoodSmallest_G = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodLook
+	suffix = _smallest_CZ_G
+}
+
+CZ_GetTgfGoodSmallest_D = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodLook
+	suffix = _smallest_CZ_D
+}
+
+CZ_GetTgfGoodSmallest_A = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodLook
+	suffix = _smallest_CZ_A
+}
+
+CZ_GetTgfGoodSmallest_L = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodLook
+	suffix = _smallest_CZ_Improve_L
+}
+
+CZ_GetTgfGoodSmallest_I = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodLook
+	suffix = _smallest_CZ_I
+}
+
+CZ_GetTgfGoodLook_A = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodLook
+	suffix = _CZ_A
+}
+
+CZ_GetTgfGoodLook_L = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodLook
+	suffix = _CZ_L
+}
+
+CZ_GetTgfGoodSmallest_Gender = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodLook
+	suffix = _smallest_CZ_Gender
+}
+
+CZ_GetTgfGoodLook_Gender = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodLook
+	suffix = _CZ_Gender
+}
+
+CZ_GetTgfGoodKeepsake_G = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodKeepsake
+	suffix = _CZ_G
+}
+
+CZ_GetTgfGoodKeepsake_D = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodKeepsake
+	suffix = _CZ_D
+}
+
+CZ_GetTgfGoodKeepsake_A = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodKeepsake
+	suffix = _CZ_A
+}
+
+CZ_GetTgfGoodKeepsake_L = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodKeepsake
+	suffix = _CZ_L
+}
+
+CZ_GetTgfGoodKeepsake_I = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodKeepsake
+	suffix = _CZ_I
+}
+
+CZ_GetTgfGoodKeepsake_Gender = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodKeepsake
+	suffix = _CZ_Gender
+}
+
+CZ_GetTgfGoodGatherers_G = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodGatherers
+	suffix = _CZ_G
+}
+
+CZ_GetTgfGoodGatherers_D = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodGatherers
+	suffix = _CZ_D
+}
+
+CZ_GetTgfGoodGatherers_A = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodGatherers
+	suffix = _CZ_A
+}
+
+CZ_GetTgfGoodGatherers_L = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodGatherers
+	suffix = _CZ_L
+}
+
+CZ_GetTgfGoodGatherers_I = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodGatherers
+	suffix = _CZ_I
+}
+
+CZ_GetTgfGoodCrafter_G = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodCrafter
+	suffix = _CZ_G
+}
+
+CZ_GetTgfGoodCrafter_D = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodCrafter
+	suffix = _CZ_D
+}
+
+CZ_GetTgfGoodCrafter_A = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodCrafter
+	suffix = _CZ_A
+}
+
+CZ_GetTgfGoodCrafter_L = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodCrafter
+	suffix = _CZ_L
+}
+
+CZ_GetTgfGoodCrafter_I = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodCrafter
+	suffix = _CZ_I
+}
+
+CZ_GetTgfGoodCrafterF_G = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodCrafter
+	suffix = _f_CZ_G
+}
+
+CZ_GetTgfGoodCrafterF_D = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodCrafter
+	suffix = _f_CZ_D
+}
+
+CZ_GetTgfGoodCrafterF_A = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodCrafter
+	suffix = _f_CZ_A
+}
+
+CZ_GetTgfGoodCrafterF_L = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodCrafter
+	suffix = _f_CZ_L
+}
+
+CZ_GetTgfGoodCrafterF_I = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodCrafter
+	suffix = _f_CZ_I
+}
+
+CZ_GetTgfGoodCrafterF_N = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodCrafter
+	suffix = _f_CZ_N
+}
+
+CZ_GetTgfGoodCrafter_N = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodCrafter
+	suffix = _CZ_N
+}
+
+CZ_GetTgfGoodMade_Predicate = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodLook
+	suffix = _made_CZ_Predicate
+}
+
+CZ_GetTgfGoodPronoun_G = {
+	type = all
+	log_loc_errors = no
+	parent = GetTradeGood
+	suffix = _pronoun_CZ_G
+}
+
+CZ_GetTgfGoodPronoun_D = {
+	type = all
+	log_loc_errors = no
+	parent = GetTradeGood
+	suffix = _pronoun_CZ_D
+}
+
+CZ_GetTgfGoodPronoun_A = {
+	type = all
+	log_loc_errors = no
+	parent = GetTradeGood
+	suffix = _pronoun_CZ_A
+}
+
+CZ_GetTgfGoodPronoun_L = {
+	type = all
+	log_loc_errors = no
+	parent = GetTradeGood
+	suffix = _pronoun_CZ_L
+}
+
+CZ_GetTgfGoodPronoun_I = {
+	type = all
+	log_loc_errors = no
+	parent = GetTradeGood
+	suffix = _pronoun_CZ_I
+}
+
+CZ_GetTgfGoodCopula = {
+	type = all
+	log_loc_errors = no
+	parent = GetTradeGood
+	suffix = _copula_CZ_Copula
+}
+
+CZ_GetTgfGoodPronounPrep_G = {
+	type = all
+	log_loc_errors = no
+	parent = GetTradeGood
+	suffix = _pronoun_prep_CZ_G
+}
+
+CZ_GetTgfGoodPronounPrep_D = {
+	type = all
+	log_loc_errors = no
+	parent = GetTradeGood
+	suffix = _pronoun_prep_CZ_D
+}
+
+CZ_GetTgfGoodPronounPrep_A = {
+	type = all
+	log_loc_errors = no
+	parent = GetTradeGood
+	suffix = _pronoun_prep_CZ_A
+}
+
+CZ_GetTgfGoodPronounPrep_L = {
+	type = all
+	log_loc_errors = no
+	parent = GetTradeGood
+	suffix = _pronoun_prep_CZ_L
+}
+
+CZ_GetTgfGoodPronounPrep_I = {
+	type = all
+	log_loc_errors = no
+	parent = GetTradeGood
+	suffix = _pronoun_prep_CZ_I
+}
+
+CZ_GetTgfGoodSold_Clause = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodLook
+	suffix = _sold_CZ_Clause
+}
+
+CZ_GetTgfGoodFlaw_Clause = {
+	type = all
+	log_loc_errors = no
+	parent = GetTgfGoodLook
+	suffix = _flaw_CZ_Clause
+}
+
+CZ_DefinitiveNameNoTooltip_G = {
+	type = landed_title
+	text = {
+		localization_key = CZ_DefinitiveNameNoTooltip_G
+		fallback = yes
+	}
+}
+
+CZ_DefinitiveName_G = {
+	type = landed_title
+	text = {
+		localization_key = CZ_DefinitiveName_G
+		fallback = yes
+	}
+}
+
+CZGI_DefinitiveName_Raw_G = {
+	type = landed_title
+	text = {
+		localization_key = CZGI_DefinitiveName_Raw_G
+		fallback = yes
+	}
+}
+
+CZ_DefinitiveNameNoTooltip_D = {
+	type = landed_title
+	text = {
+		localization_key = CZ_DefinitiveNameNoTooltip_D
+		fallback = yes
+	}
+}
+
+CZ_DefinitiveName_D = {
+	type = landed_title
+	text = {
+		localization_key = CZ_DefinitiveName_D
+		fallback = yes
+	}
+}
+
+CZGI_DefinitiveName_Raw_D = {
+	type = landed_title
+	text = {
+		localization_key = CZGI_DefinitiveName_Raw_D
+		fallback = yes
+	}
+}
+
+CZ_DefinitiveNameNoTooltip_A = {
+	type = landed_title
+	text = {
+		localization_key = CZ_DefinitiveNameNoTooltip_A
+		fallback = yes
+	}
+}
+
+CZ_DefinitiveName_A = {
+	type = landed_title
+	text = {
+		localization_key = CZ_DefinitiveName_A
+		fallback = yes
+	}
+}
+
+CZGI_DefinitiveName_Raw_A = {
+	type = landed_title
+	text = {
+		localization_key = CZGI_DefinitiveName_Raw_A
+		fallback = yes
+	}
+}
+
+CZ_DefinitiveNameNoTooltip_L = {
+	type = landed_title
+	text = {
+		localization_key = CZ_DefinitiveNameNoTooltip_L
+		fallback = yes
+	}
+}
+
+CZ_DefinitiveName_L = {
+	type = landed_title
+	text = {
+		localization_key = CZ_DefinitiveName_L
+		fallback = yes
+	}
+}
+
+CZGI_DefinitiveName_Raw_L = {
+	type = landed_title
+	text = {
+		localization_key = CZGI_DefinitiveName_Raw_L
+		fallback = yes
+	}
+}
+
+CZ_DefinitiveNameNoTooltip_I = {
+	type = landed_title
+	text = {
+		localization_key = CZ_DefinitiveNameNoTooltip_I
+		fallback = yes
+	}
+}
+
+CZ_DefinitiveName_I = {
+	type = landed_title
+	text = {
+		localization_key = CZ_DefinitiveName_I
+		fallback = yes
+	}
+}
+
+CZGI_DefinitiveName_Raw_I = {
+	type = landed_title
+	text = {
+		localization_key = CZGI_DefinitiveName_Raw_I
+		fallback = yes
+	}
+}
+
+CZ_LandedBaseNameNoTooltip_G = {
+	type = landed_title
+	text = {
+		localization_key = CZ_LandedBaseNameNoTooltip_G
+		fallback = yes
+	}
+}
+
+CZ_LandedBaseName_G = {
+	type = landed_title
+	text = {
+		localization_key = CZ_LandedBaseName_G
+		fallback = yes
+	}
+}
+
+CZGI_LandedBaseName_Raw_G = {
+	type = landed_title
+	text = {
+		localization_key = CZGI_LandedBaseName_Raw_G
+		fallback = yes
+	}
+}
+
+CZ_LandedBaseNameNoTooltip_D = {
+	type = landed_title
+	text = {
+		localization_key = CZ_LandedBaseNameNoTooltip_D
+		fallback = yes
+	}
+}
+
+CZ_LandedBaseName_D = {
+	type = landed_title
+	text = {
+		localization_key = CZ_LandedBaseName_D
+		fallback = yes
+	}
+}
+
+CZGI_LandedBaseName_Raw_D = {
+	type = landed_title
+	text = {
+		localization_key = CZGI_LandedBaseName_Raw_D
+		fallback = yes
+	}
+}
+
+CZ_LandedBaseNameNoTooltip_A = {
+	type = landed_title
+	text = {
+		localization_key = CZ_LandedBaseNameNoTooltip_A
+		fallback = yes
+	}
+}
+
+CZ_LandedBaseName_A = {
+	type = landed_title
+	text = {
+		localization_key = CZ_LandedBaseName_A
+		fallback = yes
+	}
+}
+
+CZGI_LandedBaseName_Raw_A = {
+	type = landed_title
+	text = {
+		localization_key = CZGI_LandedBaseName_Raw_A
+		fallback = yes
+	}
+}
+
+CZ_LandedBaseNameNoTooltip_L = {
+	type = landed_title
+	text = {
+		localization_key = CZ_LandedBaseNameNoTooltip_L
+		fallback = yes
+	}
+}
+
+CZ_LandedBaseName_L = {
+	type = landed_title
+	text = {
+		localization_key = CZ_LandedBaseName_L
+		fallback = yes
+	}
+}
+
+CZGI_LandedBaseName_Raw_L = {
+	type = landed_title
+	text = {
+		localization_key = CZGI_LandedBaseName_Raw_L
+		fallback = yes
+	}
+}
+
+CZ_LandedBaseNameNoTooltip_I = {
+	type = landed_title
+	text = {
+		localization_key = CZ_LandedBaseNameNoTooltip_I
+		fallback = yes
+	}
+}
+
+CZ_LandedBaseName_I = {
+	type = landed_title
+	text = {
+		localization_key = CZ_LandedBaseName_I
+		fallback = yes
+	}
+}
+
+CZGI_LandedBaseName_Raw_I = {
+	type = landed_title
+	text = {
+		localization_key = CZGI_LandedBaseName_Raw_I
+		fallback = yes
+	}
+}
+
+CZ_LandedBaseNameNoTierNoTooltip_G = {
+	type = landed_title
+	text = {
+		localization_key = CZ_LandedBaseNameNoTierNoTooltip_G
+		fallback = yes
+	}
+}
+
+CZ_LandedBaseNameNoTier_G = {
+	type = landed_title
+	text = {
+		localization_key = CZ_LandedBaseNameNoTier_G
+		fallback = yes
+	}
+}
+
+CZGI_LandedBaseNameNoTier_Raw_G = {
+	type = landed_title
+	text = {
+		localization_key = CZGI_LandedBaseNameNoTier_Raw_G
+		fallback = yes
+	}
+}
+
+CZ_LandedBaseNameNoTierNoTooltip_D = {
+	type = landed_title
+	text = {
+		localization_key = CZ_LandedBaseNameNoTierNoTooltip_D
+		fallback = yes
+	}
+}
+
+CZ_LandedBaseNameNoTier_D = {
+	type = landed_title
+	text = {
+		localization_key = CZ_LandedBaseNameNoTier_D
+		fallback = yes
+	}
+}
+
+CZGI_LandedBaseNameNoTier_Raw_D = {
+	type = landed_title
+	text = {
+		localization_key = CZGI_LandedBaseNameNoTier_Raw_D
+		fallback = yes
+	}
+}
+
+CZ_LandedBaseNameNoTierNoTooltip_A = {
+	type = landed_title
+	text = {
+		localization_key = CZ_LandedBaseNameNoTierNoTooltip_A
+		fallback = yes
+	}
+}
+
+CZ_LandedBaseNameNoTier_A = {
+	type = landed_title
+	text = {
+		localization_key = CZ_LandedBaseNameNoTier_A
+		fallback = yes
+	}
+}
+
+CZGI_LandedBaseNameNoTier_Raw_A = {
+	type = landed_title
+	text = {
+		localization_key = CZGI_LandedBaseNameNoTier_Raw_A
+		fallback = yes
+	}
+}
+
+CZ_LandedBaseNameNoTierNoTooltip_L = {
+	type = landed_title
+	text = {
+		localization_key = CZ_LandedBaseNameNoTierNoTooltip_L
+		fallback = yes
+	}
+}
+
+CZ_LandedBaseNameNoTier_L = {
+	type = landed_title
+	text = {
+		localization_key = CZ_LandedBaseNameNoTier_L
+		fallback = yes
+	}
+}
+
+CZGI_LandedBaseNameNoTier_Raw_L = {
+	type = landed_title
+	text = {
+		localization_key = CZGI_LandedBaseNameNoTier_Raw_L
+		fallback = yes
+	}
+}
+
+CZ_LandedBaseNameNoTierNoTooltip_I = {
+	type = landed_title
+	text = {
+		localization_key = CZ_LandedBaseNameNoTierNoTooltip_I
+		fallback = yes
+	}
+}
+
+CZ_LandedBaseNameNoTier_I = {
+	type = landed_title
+	text = {
+		localization_key = CZ_LandedBaseNameNoTier_I
+		fallback = yes
+	}
+}
+
+CZGI_LandedBaseNameNoTier_Raw_I = {
+	type = landed_title
+	text = {
+		localization_key = CZGI_LandedBaseNameNoTier_Raw_I
+		fallback = yes
+	}
+}
+
+CZ_DefinitiveNamePossessive = {
+	type = landed_title
+	text = {
+		localization_key = CZ_DefinitiveNamePossessive
+		fallback = yes
+	}
+}
+
+CZ_DefinitiveNamePossessiveNoTooltip = {
+	type = landed_title
+	text = {
+		localization_key = CZ_DefinitiveNamePossessiveNoTooltip
+		fallback = yes
+	}
+}
+
+CZ_LandedBaseNameNoTierPossessive = {
+	type = landed_title
+	text = {
+		localization_key = CZ_LandedBaseNameNoTierPossessive
+		fallback = yes
+	}
+}
+
+CZ_LandedBaseNameNoTierPossessiveNoTooltip = {
+	type = landed_title
+	text = {
+		localization_key = CZ_LandedBaseNameNoTierPossessiveNoTooltip
+		fallback = yes
+	}
+}
+
+CZ_TitledFirstNameOnlyNotMeNoTooltip_G = {
+	type = character
+	text = {
+		localization_key = CZ_TitledFirstNameOnlyNotMeNoTooltip_G
+		fallback = yes
+	}
+}
+
+CZ_TitledFirstNameOnlyNotMeNoTooltip_D = {
+	type = character
+	text = {
+		localization_key = CZ_TitledFirstNameOnlyNotMeNoTooltip_D
+		fallback = yes
+	}
+}
+
+CZ_TitledFirstNameOnlyNotMeNoTooltip_A = {
+	type = character
+	text = {
+		localization_key = CZ_TitledFirstNameOnlyNotMeNoTooltip_A
+		fallback = yes
+	}
+}
+
+CZ_TitledFirstNameOnlyNotMeNoTooltip_V = {
+	type = character
+	text = {
+		localization_key = CZ_TitledFirstNameOnlyNotMeNoTooltip_V
+		fallback = yes
+	}
+}
+
+CZ_TitledFirstNameOnlyNotMeNoTooltip_L = {
+	type = character
+	text = {
+		localization_key = CZ_TitledFirstNameOnlyNotMeNoTooltip_L
+		fallback = yes
+	}
+}
+
+CZ_TitledFirstNameOnlyNotMeNoTooltip_I = {
+	type = character
+	text = {
+		localization_key = CZ_TitledFirstNameOnlyNotMeNoTooltip_I
+		fallback = yes
+	}
+}

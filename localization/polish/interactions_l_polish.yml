@@ -464,8 +464,8 @@
  INTERACTION_DEMAND_VOWS: "Požadovat souhlas jako rodič nebo [Concept('dynast','hlava dynastie')|E]"
  liege_demands_vow_taking: "[Select_CString(actor.IsFemale,'Požadovala','Požadoval')|U] jsi souhlas jako rodič nebo [Concept('dynast','hlava dynastie')|E]: $VALUE|+0=$"
  no_session_in_progress: "Neprobíhá žádné hlasování, kterého by ses mohl zúčastnit." # todo: NEW TRANSLATION
- target_is_forced_voter: "[TARGET_CHARACTER.Custom('CZ_ShortUIName_N')|U] už byl donucen hlasovat určitým způsobem." # todo: NEW TRANSLATION
- target_is_law_proposer: "[TARGET_CHARACTER.Custom('CZ_ShortUIName_N')|U] navrhl zákon, o kterém se hlasuje." # todo: NEW TRANSLATION
+ target_is_forced_voter: "[TARGET_CHARACTER.GetShortUIName|U] už byl donucen hlasovat určitým způsobem." # todo: NEW TRANSLATION
+ target_is_law_proposer: "[TARGET_CHARACTER.GetShortUIName|U] navrhl zákon, o kterém se hlasuje." # todo: NEW TRANSLATION
  RELEASE_DISFIGURE: "Zohavit"
  RELEASE_BLIND: "Oslepit"
  RELEASE_CASTRATE: "Vykastrovat"
@@ -1269,7 +1269,7 @@
  vassal_modify_vassal_contract_obligation_change_limit: "[CHARACTER.GetShortUIName|U] nemůže navrhnout více než #V [EmptyScope.ScriptValue('max_contract_changes')|0]#! změn najednou" # todo: CHANGED (predtym: Nemůžeš navrhnout více než V [EmptyScope.ScriptValue('max_contract_changes')|0] ! změn najednou)
  vassal_modify_vassal_contract_unnecessary_hook_usage_vassal_favor: "[CHARACTER.GetShortUIName|U] [Select_CString(puppet_or_actor.IsLocalPlayer,'nemůžeš','nemůže')] použít [Concept('hook','páku')|E] na smlouvu, která je již výhodná pro [Concept('subject','subjekt')|E]. Současné změny jsou ve prospěch [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')]: $VALUE|V0$" # todo: CHANGED (predtym: [puppet_or_actor.GetShortUIName|U] [Select_CString(puppet_or_actor.IsLocalPlayer,'nemůžeš','nemůže')] použít [Concept('h)
  vassal_modify_vassal_contract_unnecessary_hook_usage_equal: "[CHARACTER.GetShortUIName|U] [Select_CString(puppet_or_actor.IsLocalPlayer,'nemůžeš','nemůže')] použít [Concept('hook','páku')|E] na smlouvu, která je vůči [Concept('subject','subjektu')|E] spravedlivá" # todo: CHANGED (predtym: [puppet_or_actor.GetShortUIName|U] [Select_CString(puppet_or_actor.IsLocalPlayer,'nemůžeš','nemůže')] použít [Concept('h)
- vassal_modify_vassal_contract_republic_requires_hook: "[CHARACTER.Custom('CZ_ShortUIName_N')|U] musí použít [Concept('hook','páka')|E] na [TARGET_CHARACTER.Custom('CZ_ShortUIName_A')], aby [Select_CString(ROOT.Char.IsFemale,'změnila','změnil')] [Concept('vassal_contract','vazalská smlouva')|E] [Concept('republic','republiky')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
+ vassal_modify_vassal_contract_republic_requires_hook: "[CHARACTER.GetShortUIName|U] musí použít [Concept('hook','páka')|E] na [TARGET_CHARACTER.Custom('CZ_ShortUIName_A')], aby [Select_CString(ROOT.Char.IsFemale,'změnila','změnil')] [Concept('vassal_contract','vazalská smlouva')|E] [Concept('republic','republiky')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
  LIEGE_MODIFY_VASSAL_CONTRACT_CANNOT_EXCEED_TYRANNY_CAP: "Nemůžeš požadovat více než jednu [Concept('tyrannical','tyranskou')|E] změnu"
  liege_modify_vassal_contract_mandala_cooldown: "[puppet_or_actor.GetShortUIName|U] [puppet_or_actor.LocalPlayerString( 'jsi nedávno změnil', 'nedávno změnil' )][Select_CString( puppet_or_actor.IsFemale, 'a', '' )] povinnosti. Další změna je možná až [GetCurrentDateWithDiff( GetVarTimeRemaining( puppet_or_actor.MakeScope, 'liege_recently_adjusted_mandala_vassal_contract') )]"
  vassal_modify_vassal_contract_mandala_cooldown: "[puppet_or_actor.GetShortUIName|U] [puppet_or_actor.LocalPlayerString( 'jsi nedávno změnil', 'nedávno změnil' )][Select_CString( puppet_or_actor.IsFemale, 'a', '' )] povinnosti. Další změna je možná až [GetCurrentDateWithDiff( GetVarTimeRemaining( puppet_or_actor.MakeScope, 'vassal_recently_adjusted_mandala_vassal_contract') )]"
@@ -1442,7 +1442,7 @@
  AI_DYNASTY_PRESTIGE_REASON_SECONDARY_THEIRS: "[Concept('dynasty_prestige_level','Úroveň věhlasu')|E] [Concept('dynasty','dynastie')|E] [secondary_recipient.GetDynasty.GetName]: $VALUE|=+0$"
  is_not_wandering_child: "Je nepříbuzným dítětem"
  can_recruit_character_to_court_trigger.tt.laamps_invitation_restrictions: "[Concept('adventurers','Dobrodruzi')|E] mohou do svého [Concept('camp','tábora')|E] pozvat pouze svého [Concept('player_heir','hráčského dědice')|E], [Concept('soulmate','spřízněnou duši')|E], [Concept('best_friend','nejlepšího přítele')|E] nebo své [Concept('spouses','choti')|E]"
- can_recruit_character_to_court_trigger.tt.employed_by_host: "[CHARACTER.Custom('CZ_ShortUIName_N')|U] je [Select_CString(ROOT.Char.IsFemale,'zaměstnána','zaměstnán')] jiným [Concept('ruler','vládcem')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
+ can_recruit_character_to_court_trigger.tt.employed_by_host: "[CHARACTER.GetShortUIName|U] je [Select_CString(ROOT.Char.IsFemale,'zaměstnána','zaměstnán')] jiným [Concept('ruler','vládcem')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
  AI_WANDERLUST: "„Nebudeš mi poroučet, #EMP [actor.GetMotherFather].“: $VALUE|=+0$ "
  AI_COURT_LODGING_STANDARDS_QUALITY: "Tvé $court_lodging_standards$: $VALUE|=+0$ "
  AI_LIEGE_COURT_LODGING_STANDARDS_QUALITY: "[Concept('liege_possessive','Lenního pána')|E] $court_lodging_standards$: $VALUE|=+0$" # todo: CHANGED (predtym: $court_lodging_standards$ [Concept('liege','lenního pána')|E]: $VALUE|=+0$) # todo: CONCEPT CASE

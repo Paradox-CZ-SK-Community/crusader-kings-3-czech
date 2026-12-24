@@ -128,15 +128,15 @@
  great_project_type_construct_great_barracks_desc: "Naši vojenskou moc můžeme dát na odiv vybudováním mohutné pevnosti schopné pojmout nesčetné množství vojáků. Vojenští velitelé budou moci verbovat více vojska a udržovat početné posádky, což výrazně posílí obranyschopnost celé oblasti."
  great_project_type_construct_great_barracks_military_governor_duchy_capital: "Je [Concept('de_jure','de iure')|E] [Concept('capital','hlavním sídlem')|E] [Concept('duchy','vévodství')|E] pod vojenskou správou ([GetPlayer.Custom('GetGovernorConcept')])"
  great_project_type_construct_great_barracks_does_not_already_have_barracks: "Dosud zde nestojí [Concept('building','budova')|E] [GetBuildingType('celestial_great_barracks_01').GetName]"
- great_project_type_construct_great_barracks_do_not_override_player_building: "Není v držení jiného hráče, který již má [Concept('duchy_district','vévodskou čtvrť')|E]" # todo: CHANGED (predtym: Není v držení jiného hráče, který již má [Concept('duchy_building','vévodskou budovu')|E])
- great_project_type_construct_great_barracks_has_governance_district: "Má $governance_district$ s volným slotem pro [Concept('building','budovu')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- great_project_type_construct_great_barracks_reserves_slot: "Žádný [Concept('great_project','velký projekt')|E] [GetGreatProjectType('construct_great_barracks').GetName] zde není plánován ani se na něm nepracuje" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- great_project_type_construct_great_barracks_failed_title: "Velká kasárna nebyla postavena" # todo: NEW TRANSLATION
- great_project_type_construct_great_barracks_failed_desc: "[province.GetName] už nemá $governance_district$ s volným slotem pro [Concept('building','budovu')|E], takže [GetBuildingType('celestial_great_barracks_01').GetName] nemohla být přidána." # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ great_project_type_construct_great_barracks_do_not_override_player_building: "Není v držení jiného hráče, který již má [Concept('duchy_district','vévodskou čtvrť')|E]"
+ great_project_type_construct_great_barracks_has_governance_district: "Má $governance_district$ s volným slotem pro [Concept('building','budovu')|E]"
+ great_project_type_construct_great_barracks_reserves_slot: "Žádný [Concept('great_project','velký projekt')|E] [GetGreatProjectType('construct_great_barracks').GetName] zde není plánován ani se na něm nepracuje"
+ great_project_type_construct_great_barracks_failed_title: "Velká kasárna nebyla postavena"
+ great_project_type_construct_great_barracks_failed_desc: "[province.GetName] už nemá $governance_district$ s volným slotem pro [Concept('building','budovu')|E], takže nebylo možné přidat budovu [GetBuildingType('celestial_great_barracks_01').GetName]."
  great_project_type_construct_great_barracks_possessive: "Vybudovat Velká kasárna"
  great_project_type_construct_great_barracks_province_gains_great_barracks_fallback: "Vybraná [Concept('holding','država')|E]"
  great_project_type_construct_great_barracks_province_gains_great_barracks: "[SelectLocalization(province.IsValid,province.GetName,'great_project_type_construct_great_barracks_province_gains_great_barracks_fallback')] získá [Concept('building','budovu')|E] [GetBuildingType('celestial_great_barracks_01').GetName]"
- project_great_barracks_replace_tt: "@alert_icon! #alert_trial Tím nahradíš stávající [Concept('duchy_district','vévodskou čtvrť')|E] za $governance_district$#!" # todo: CHANGED (predtym: @alert_icon! alert_trial Tím nahradíš stávající [Concept('duchy_building','vévodskou budovu')|E] !)
+ project_great_barracks_replace_tt: "@alert_icon! #alert_trial Stávající [Concept('duchy_district','vévodskou čtvrť')|E] nahradí $governance_district$#!"
  great_project_type_construct_great_barracks_contribution_base_materials: "Stavební materiál"
  great_project_type_construct_great_barracks_contribution_fort_material: "Materiál na opevnění"
  great_project_type_construct_great_barracks_contribution_work_force: "Pracovní síla"
@@ -373,17 +373,17 @@
  grand_campaign_won_tt: "Pokud přispěvatelé nebo [owner.GetShortUIName] [Concept('completely_control','zcela ovládnou')|E] alespoň #V 50%#! sporných [Concept('titles','titulů')|E]:\n$BULLET_WITH_TAB$Všichni přispěvatelé:\n$TAB$$BULLET_WITH_TAB$Získají [Concept('movement_power','sílu hnutí')|E]: [movement_power_i]#P +100#!\n$BULLET_WITH_TAB$[owner.GetShortUIName|U] získá [legitimacy_i][EmptyScope.ScriptValue('major_legitimacy_gain')|+0]\n$BULLET_WITH_TAB$$great_project_type_grand_campaign_project_contribution_win_tt$\n$BULLET_WITH_TAB$[owner.GetShortUIName|U] spustí „$catalyst_grand_campaign$“"
  grand_campaign_lost_tt: "Jinak:\n$BULLET_WITH_TAB$Všichni přispěvatelé:\n$TAB$$BULLET_WITH_TAB$Ztratí [Concept('movement_power','sílu hnutí')|E]: [movement_power_i]#N -100#!\n$BULLET_WITH_TAB$[owner.GetShortUIName|U] spustí „$catalyst_grand_campaign_lost$“"
  grand_campaign_start_tt: "[Concept('holder',Select_CString(GetTitleByKey('e_minister_grand_marshal').GetHolder.IsFemale,'Držitelka','Držitel'))|E] [Concept('title','titulu')|E] [GetTitleByKey('e_minister_grand_marshal').GetName] zahájí [Concept('war','válku')|E] [GetCasusBelliType('grand_campaign_kingdom_invasion_cb').GetName]"
- great_project_type_minister_project_prosperity: "Rozvíjet obce" # todo: NEW TRANSLATION
- great_project_type_minister_project_prosperity_desc: "Železný řetěz je silný jen jako jeho nejslabší článek. Pokud jediný článek selže, řetěz se stane bezcenným. Kraje našeho velkého panství na tom nejsou jinak. Každý kout [GetPlayer.GetPrimaryTitle.GetNameNoTier] musí vzkvétat, aby naše prosperita přetrvala. Budeme stavět kanály a silnice, zlepšovat přístup k vodě a budovat dobře naplánovaná města — zkrátka všechno." # todo: NEW TRANSLATION
- great_project_type_minister_project_prosperity_possessive: "Rozvoje obcí" # todo: NEW TRANSLATION
- minister_project_prosperity_effect_desc: "Zvyšuje [Concept('prosperity_i','@prosperity_icon!')|E][Concept('prosperity','prosperitu')|E], přidává nebo vylepšuje [Concept('buildings','budovy')|E] a zlepšuje [Concept('counties','hrabství')|E] v cílovém [Concept('duchy','vévodství')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- minister_project_prosperity_building_desc: "Každá [Concept('holding','država')|E] přidává nebo vylepšuje [Concept('building','budova')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- minister_project_prosperity_modifier_desc: "Každé [Concept('county','hrabství')|E] získá [GetModifier('tgp_minister_project_prosperity_modifier').GetNameWithTooltip]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- great_project_type_minister_project_prosperity_contribution_personnel: "Vyslat stavební četu" # todo: NEW TRANSLATION
- great_project_type_minister_project_prosperity_contribution_engineers: "Zajistit inženýry" # todo: NEW TRANSLATION
- great_project_type_minister_project_prosperity_contribution_infrastructure: "Rozšířit infrastrukturu" # todo: NEW TRANSLATION
+ great_project_type_minister_project_prosperity: "Rozvoj obcí"
+ great_project_type_minister_project_prosperity_desc: "Železný řetěz je silný jen jako jeho nejslabší článek. Pokud jediný článek selže, řetěz se stane bezcenným. Kraje našeho velkého panství na tom nejsou jinak. Každý kout [GetPlayer.GetPrimaryTitle.Custom('CZ_LandedNameNoTier_G')] musí vzkvétat, aby naše prosperita přetrvala. Budeme stavět kanály a silnice, zlepšovat přístup k vodě a budovat dobře naplánovaná města — zkrátka všechno."
+ great_project_type_minister_project_prosperity_possessive: "Rozvoje obcí"
+ minister_project_prosperity_effect_desc: "Zvyšuje [Concept('prosperity_i','@prosperity_icon!')|E][Concept('prosperity','prosperitu')|E], přidává nebo vylepšuje [Concept('buildings','budovy')|E] a zlepšuje [Concept('counties','hrabství')|E] v cílovém [Concept('duchy','vévodství')|E]"
+ minister_project_prosperity_building_desc: "Každá [Concept('holding','država')|E] přidává nebo vylepšuje [Concept('building','budovu')|E]"
+ minister_project_prosperity_modifier_desc: "Každé [Concept('county','hrabství')|E] získá [GetModifier('tgp_minister_project_prosperity_modifier').GetNameWithTooltip]"
+ great_project_type_minister_project_prosperity_contribution_personnel: "Vyslat stavební četu"
+ great_project_type_minister_project_prosperity_contribution_engineers: "Zajistit inženýry"
+ great_project_type_minister_project_prosperity_contribution_infrastructure: "Rozšířit infrastrukturu"
  great_project_is_near_capital_desc: "Tvé [Concept('capital','hlavní sídlo')|E] se nachází ve stejném nebo sousedním [Concept('duchy','vévodství')|E] jako místo [Concept('great_project_possessive','velkého projektu')|E]"
- minister_project_prosperity_contribution_dev_desc: "Mírně zvyšuje [Concept('prosperity','prosperitu')|E] v cílové oblasti" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ minister_project_prosperity_contribution_dev_desc: "Mírně zvyšuje [Concept('prosperity','prosperitu')|E] v cílové oblasti"
  great_project_type_minister_project_establish_control: "Zavést kontrolu"
  great_project_type_minister_project_establish_control_desc: "Začlenění každé provincie a každého města a zavedení vysoké míry kontroly jsou nezbytné, má-li naše byrokracie fungovat co nejefektivněji."
  great_project_type_minister_project_establish_control_possessive: "Zavedení kontroly"
@@ -444,178 +444,178 @@
  great_project_fertility_effort_paid_t: "Zaplacena podpora porodnosti"
  great_project_natural_disaster_insurance_received_t: "Přijato plnění z pojištění proti přírodní pohromě"
  great_project_natural_disaster_insurance_paid_t: "Zaplaceno pojištění proti přírodní pohromě"
- great_project_type_gdp_republic_civic_works: "Veřejné stavby" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_civic_works_desc: "Hlavní město není jen místem, kde byla založena naše republika. Je měřítkem, podle něhož bude posuzována naše vláda. Vylepšíme-li silnice, rozšíříme trhy a vybudujeme veřejné vybavení, bude toto město odrážet, jaká by republika měla být." # todo: NEW TRANSLATION
- great_project_type_gdp_republic_civic_works_possessive: "Veřejných staveb" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_civic_works_contribution_labor: "Zorganizovat pracovní sílu" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_civic_works_contribution_labor_desc: "Naverbovat a zorganizovat pracovní sílu potřebnou k provedení stavby." # todo: NEW TRANSLATION
- great_project_type_gdp_republic_civic_works_contribution_materials: "Zajistit materiál" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_civic_works_contribution_materials_desc: "Obstarat kámen, dřevo a zásoby potřebné pro rozsáhlou výstavbu." # todo: NEW TRANSLATION
- great_project_type_gdp_republic_civic_works_contribution_civic_amenities: "Financovat veřejné vybavení" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_civic_works_contribution_civic_amenities_desc: "Postavit veřejné lázně, kašny a místa k setkávání, aby se lidem zvedla nálada." # todo: NEW TRANSLATION
- great_project_type_gdp_republic_civic_works_contribution_market_expansion: "Rozšířit trh" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_civic_works_contribution_market_expansion_desc: "Rozšířit tržní čtvrť a otevřít obchod přímo v srdci města." # todo: NEW TRANSLATION
- great_project_type_gdp_republic_civic_works_contribution_artisan_guilds: "Podpořit cechy řemeslníků" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_civic_works_contribution_artisan_guilds_desc: "Podpořit městské cechy řemeslníků, urychlit výstavbu a zvýšit kvalitu zdejších staveb." # todo: NEW TRANSLATION
- great_project_type_gdp_republic_civic_works_contribution_settlement_expansion: "Podpořit rozvoj města" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_civic_works_contribution_settlement_expansion_desc: "Financovat rozšíření zastavěné části hlavního města a vytvořit prostor pro lidi i obchod, které velké město potřebuje." # todo: NEW TRANSLATION
- great_project_type_gdp_republic_civic_works_contribution_civic_order: "Financovat městskou hlídku" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_civic_works_contribution_civic_order_desc: "Zajistit strážné, soudce a městskou infrastrukturu, aby v ulicích hlavního města zavládl pořádek." # todo: NEW TRANSLATION
- great_project_type_gdp_republic_civic_works_contribution_support_schools: "Financovat školy" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_civic_works_contribution_support_schools_desc: "Postavit školy, aby každé dítě mělo možnost učit se, rozvíjet se a získat vzdělání." # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_project: "Zřídit Velké náměstí" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_project_desc: "Vybudováním čtvrti soustředěné kolem nádherné radnice a zasvěcené veřejným službám, městské správě a působivým památníkům můžeme zefektivnit vládu a zlepšit život našich občanů." # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_project_possessive: "Velkého náměstí" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_project_contribution_labor: "Zorganizovat pracovní sílu" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_project_contribution_materials: "Zajistit materiál" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_project_contribution_recruit_architects: "Naverbovat architekty" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_project_contribution_manage_paperwork: "Vyřídit administrativu" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_project_contribution_plan_logistics: "Naplánovat logistiku" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_project_contribution_fund_institution: "Financovat projektovou instituci" # todo: NEW TRANSLATION
- can_start_great_plaza_project_has_law_desc: "Máš zákon [GetLaw('republic_tier_duchy').GetName] [Concept('law','zákon')|E] nebo vyšší" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- great_project_type_gdp_republic_expand_great_plaza_project: "Rozšířit Velké náměstí" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_expand_great_plaza_project_desc: "Velké náměstí je tepajícím srdcem našeho města, kde se setkává obchod, slavnosti a veřejný život. Rozšířením náměstí vytvoříme prostor pro větší veřejné stavby, lepší vybavení a radnici odpovídající našim ambicím." # todo: NEW TRANSLATION
- great_project_type_gdp_republic_expand_great_plaza_project_possessive: "Velkého náměstí" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_expand_great_plaza_project_contribution_recruit_architects: "Naverbovat architekty" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_expand_great_plaza_project_contribution_manage_paperwork: "Vyřídit administrativu" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_expand_great_plaza_project_contribution_labor: "Zorganizovat pracovní sílu" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_expand_great_plaza_project_contribution_materials: "Zajistit materiál" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_loggia_project: "Velké náměstí: $republic_loggia_01$" # todo: NEW TRANSLATION
+ great_project_type_gdp_republic_civic_works: "Veřejné stavby"
+ great_project_type_gdp_republic_civic_works_desc: "Hlavní město není jen místem, kde byla založena naše republika. Je měřítkem, podle něhož bude posuzována naše vláda. Vylepšíme-li silnice, rozšíříme trhy a vybudujeme veřejně prospěšné stavby, bude toto město odrážet, jaká by republika měla být."
+ great_project_type_gdp_republic_civic_works_possessive: "Veřejných staveb"
+ great_project_type_gdp_republic_civic_works_contribution_labor: "Zorganizovat pracovní sílu"
+ great_project_type_gdp_republic_civic_works_contribution_labor_desc: "Naverbovat a zorganizovat pracovní sílu potřebnou k provedení stavby."
+ great_project_type_gdp_republic_civic_works_contribution_materials: "Zajistit materiál"
+ great_project_type_gdp_republic_civic_works_contribution_materials_desc: "Obstarat kámen, dřevo a zásoby potřebné pro rozsáhlou výstavbu."
+ great_project_type_gdp_republic_civic_works_contribution_civic_amenities: "Financovat veřejné služby"
+ great_project_type_gdp_republic_civic_works_contribution_civic_amenities_desc: "Postavit veřejné lázně, kašny a místa k setkávání, aby se lidem zvedla nálada."
+ great_project_type_gdp_republic_civic_works_contribution_market_expansion: "Rozšířit trh"
+ great_project_type_gdp_republic_civic_works_contribution_market_expansion_desc: "Rozšířit tržní čtvrť a otevřít obchod přímo v srdci města."
+ great_project_type_gdp_republic_civic_works_contribution_artisan_guilds: "Podpořit cechy řemeslníků"
+ great_project_type_gdp_republic_civic_works_contribution_artisan_guilds_desc: "Podpořit městské cechy řemeslníků, urychlit výstavbu a zvýšit kvalitu zdejších staveb."
+ great_project_type_gdp_republic_civic_works_contribution_settlement_expansion: "Podpořit rozvoj města"
+ great_project_type_gdp_republic_civic_works_contribution_settlement_expansion_desc: "Financovat rozšíření zastavěné části hlavního města a vytvořit prostor pro lidi i obchod, které velké město potřebuje."
+ great_project_type_gdp_republic_civic_works_contribution_civic_order: "Financovat městskou hlídku"
+ great_project_type_gdp_republic_civic_works_contribution_civic_order_desc: "Zajistit strážné, soudce a městskou infrastrukturu, aby v ulicích hlavního města zavládl pořádek."
+ great_project_type_gdp_republic_civic_works_contribution_support_schools: "Financovat školy"
+ great_project_type_gdp_republic_civic_works_contribution_support_schools_desc: "Postavit školy, aby každé dítě mělo možnost učit se, rozvíjet se a získat vzdělání."
+ great_project_type_gdp_republic_great_plaza_project: "Zřídit Velké náměstí"
+ great_project_type_gdp_republic_great_plaza_project_desc: "Vybudováním čtvrti soustředěné kolem nádherné radnice a zasvěcené veřejným službám, městské správě a působivým památníkům můžeme zefektivnit vládu a zlepšit život našich občanů."
+ great_project_type_gdp_republic_great_plaza_project_possessive: "Velkého náměstí"
+ great_project_type_gdp_republic_great_plaza_project_contribution_labor: "Zorganizovat pracovní sílu"
+ great_project_type_gdp_republic_great_plaza_project_contribution_materials: "Zajistit materiál"
+ great_project_type_gdp_republic_great_plaza_project_contribution_recruit_architects: "Najmout architekty"
+ great_project_type_gdp_republic_great_plaza_project_contribution_manage_paperwork: "Vyřídit administrativu"
+ great_project_type_gdp_republic_great_plaza_project_contribution_plan_logistics: "Naplánovat logistiku"
+ great_project_type_gdp_republic_great_plaza_project_contribution_fund_institution: "Financovat projektovou instituci"
+ can_start_great_plaza_project_has_law_desc: "Máš [Concept('law','zákon')|E] [GetLaw('republic_tier_duchy').GetName] či vyšší"
+ great_project_type_gdp_republic_expand_great_plaza_project: "Rozšířit Velké náměstí"
+ great_project_type_gdp_republic_expand_great_plaza_project_desc: "Velké náměstí je tepajícím srdcem našeho města, kde se setkává obchod, slavnosti a veřejný život. Rozšířením náměstí vytvoříme prostor pro větší veřejné stavby, lepší vybavení a radnici odpovídající našim ambicím."
+ great_project_type_gdp_republic_expand_great_plaza_project_possessive: "Velkého náměstí"
+ great_project_type_gdp_republic_expand_great_plaza_project_contribution_recruit_architects: "Najmout architekty"
+ great_project_type_gdp_republic_expand_great_plaza_project_contribution_manage_paperwork: "Vyřídit administrativu"
+ great_project_type_gdp_republic_expand_great_plaza_project_contribution_labor: "Zorganizovat pracovní sílu"
+ great_project_type_gdp_republic_expand_great_plaza_project_contribution_materials: "Zajistit materiál"
+ great_project_type_gdp_republic_great_plaza_loggia_project: "Velké náměstí: $republic_loggia_01$"
  great_project_type_gdp_republic_great_plaza_loggia_project_desc: "$building_type_republic_loggia_01_desc$"
- great_project_type_gdp_republic_great_plaza_loggia_project_possessive: "Velké náměstí: $republic_loggia_01$" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_loggia_project_contribution_master_builder: "Naverbovat mistra stavitele" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_loggia_project_contribution_quarry_stone: "Vylámat kámen" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_loggia_project_contribution_levy_guilds: "Uvalit poplatky na cechy" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_loggia_project_contribution_manage_contractors: "Dohlížet na dodavatele" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_loggia_project_contribution_clear_grounds: "Vyklidit pozemek" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_loggia_project_contribution_publish_accounts: "Zveřejnit účetnictví" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_loggia_project_contribution_recompense_citizens: "Odškodnit občany" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_statute_hall_project: "Velké náměstí: $republic_statute_hall_01$" # todo: NEW TRANSLATION
+ great_project_type_gdp_republic_great_plaza_loggia_project_possessive: "Velkého náměstí: $republic_loggia_01$"
+ great_project_type_gdp_republic_great_plaza_loggia_project_contribution_master_builder: "Najmout mistra stavitele"
+ great_project_type_gdp_republic_great_plaza_loggia_project_contribution_quarry_stone: "Vylámat kámen"
+ great_project_type_gdp_republic_great_plaza_loggia_project_contribution_levy_guilds: "Uvalit poplatky na cechy"
+ great_project_type_gdp_republic_great_plaza_loggia_project_contribution_manage_contractors: "Dohlížet na dodavatele"
+ great_project_type_gdp_republic_great_plaza_loggia_project_contribution_clear_grounds: "Vyklidit pozemek"
+ great_project_type_gdp_republic_great_plaza_loggia_project_contribution_publish_accounts: "Zveřejnit účetnictví"
+ great_project_type_gdp_republic_great_plaza_loggia_project_contribution_recompense_citizens: "Odškodnit občany"
+ great_project_type_gdp_republic_great_plaza_statute_hall_project: "Velké náměstí: $republic_statute_hall_01$"
  great_project_type_gdp_republic_great_plaza_statute_hall_project_desc: "$building_type_republic_statute_hall_01_desc$"
- great_project_type_gdp_republic_great_plaza_statute_hall_project_possessive: "Velké náměstí: $republic_statute_hall_01$" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_statute_hall_project_contribution_commission_jurists: "Pověřit právníky" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_statute_hall_project_contribution_fit_the_archive: "Vybavit archiv" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_statute_hall_project_contribution_supply_the_inkwells: "Dodat kalamáře" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_statute_hall_project_contribution_robe_the_magistrates: "Obléci soudce" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_statute_hall_project_contribution_victual_the_clerks: "Zásobit úředníky" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_statute_hall_project_contribution_proclaim_the_statutes: "Vyhlásit stanovy" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_statute_hall_project_contribution_strike_the_seals: "Zhotovit městské pečeti" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_council_chamber_project: "Velké náměstí: $republic_council_chamber_01$" # todo: NEW TRANSLATION
+ great_project_type_gdp_republic_great_plaza_statute_hall_project_possessive: "Velkého náměstí: $republic_statute_hall_01$"
+ great_project_type_gdp_republic_great_plaza_statute_hall_project_contribution_commission_jurists: "Pověřit právníky"
+ great_project_type_gdp_republic_great_plaza_statute_hall_project_contribution_fit_the_archive: "Vybavit archiv"
+ great_project_type_gdp_republic_great_plaza_statute_hall_project_contribution_supply_the_inkwells: "Doplnit zásoby inkoustu"
+ great_project_type_gdp_republic_great_plaza_statute_hall_project_contribution_robe_the_magistrates: "Obléci soudce"
+ great_project_type_gdp_republic_great_plaza_statute_hall_project_contribution_victual_the_clerks: "Zásobit úředníky potravinami"
+ great_project_type_gdp_republic_great_plaza_statute_hall_project_contribution_proclaim_the_statutes: "Vyhlásit stanovy"
+ great_project_type_gdp_republic_great_plaza_statute_hall_project_contribution_strike_the_seals: "Zhotovit městské pečeti"
+ great_project_type_gdp_republic_great_plaza_council_chamber_project: "Velké náměstí: $republic_council_chamber_01$"
  great_project_type_gdp_republic_great_plaza_council_chamber_project_desc: "$building_type_republic_council_chamber_01_desc$"
- great_project_type_gdp_republic_great_plaza_council_chamber_project_possessive: "Velké náměstí: $republic_council_chamber_01$" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_council_chamber_project_contribution_cushion_the_benches: "Polstrovat lavice" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_council_chamber_project_contribution_enroll_the_citizens: "Zapsat občany" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_council_chamber_project_contribution_pave_the_chamber: "Vydláždit komnatu" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_council_chamber_project_contribution_provisions: "Zajistit proviant" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_council_chamber_project_contribution_vest_the_officers: "Vybavit úředníky oděvy" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_council_chamber_project_contribution_gild_the_ballot_urns: "Pozlatit volební urny" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_council_chamber_project_contribution_feast_the_new_council: "Uspořádat společné shromáždění" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_debt_office_project: "Velké náměstí: $republic_debt_office_01$" # todo: NEW TRANSLATION
+ great_project_type_gdp_republic_great_plaza_council_chamber_project_possessive: "Velkého náměstí: $republic_council_chamber_01$"
+ great_project_type_gdp_republic_great_plaza_council_chamber_project_contribution_cushion_the_benches: "Polstrovat lavice"
+ great_project_type_gdp_republic_great_plaza_council_chamber_project_contribution_enroll_the_citizens: "Zapsat občany"
+ great_project_type_gdp_republic_great_plaza_council_chamber_project_contribution_pave_the_chamber: "Vydláždit jednací síň"
+ great_project_type_gdp_republic_great_plaza_council_chamber_project_contribution_provisions: "Zajistit proviant"
+ great_project_type_gdp_republic_great_plaza_council_chamber_project_contribution_vest_the_officers: "Vybavit úředníky oděvy"
+ great_project_type_gdp_republic_great_plaza_council_chamber_project_contribution_gild_the_ballot_urns: "Pozlatit volební urny"
+ great_project_type_gdp_republic_great_plaza_council_chamber_project_contribution_feast_the_new_council: "Uspořádat společné shromáždění"
+ great_project_type_gdp_republic_great_plaza_debt_office_project: "Velké náměstí: $republic_debt_office_01$"
  great_project_type_gdp_republic_great_plaza_debt_office_project_desc: "$building_type_republic_debt_office_01_desc$"
- great_project_type_gdp_republic_great_plaza_debt_office_project_possessive: "Velké náměstí: $republic_debt_office_01$" # todo: NEW TRANSLATION
+ great_project_type_gdp_republic_great_plaza_debt_office_project_possessive: "Velkého náměstí: $republic_debt_office_01$"
  great_project_type_gdp_republic_great_plaza_debt_office_project_contribution_mint_the_shares: "Razít podíly" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_debt_office_project_contribution_strongbox: "Zajistit trezory" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_debt_office_project_contribution_audit_the_rolls: "Provést audit účetních knih" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_debt_office_project_contribution_pledge_the_collateral: "Zastavit záruky" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_debt_office_project_contribution_pay_the_companies: "Zaplatit společnostem" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_debt_office_project_contribution_underwrite_the_grain_dole: "Zaručit se za příděly obilí" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_debt_office_project_contribution_court_foreign_investors: "Získat zahraniční investory" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_civic_hospital_project: "Velké náměstí: $republic_civic_hospital_01$" # todo: NEW TRANSLATION
+ great_project_type_gdp_republic_great_plaza_debt_office_project_contribution_strongbox: "Zajistit trezory"
+ great_project_type_gdp_republic_great_plaza_debt_office_project_contribution_audit_the_rolls: "Provést audit účetních knih"
+ great_project_type_gdp_republic_great_plaza_debt_office_project_contribution_pledge_the_collateral: "Poskytnout zástavu"
+ great_project_type_gdp_republic_great_plaza_debt_office_project_contribution_pay_the_companies: "Zaplatit společnostem"
+ great_project_type_gdp_republic_great_plaza_debt_office_project_contribution_underwrite_the_grain_dole: "Zaručit se za příděly obilí"
+ great_project_type_gdp_republic_great_plaza_debt_office_project_contribution_court_foreign_investors: "Získat zahraniční investory"
+ great_project_type_gdp_republic_great_plaza_civic_hospital_project: "Velké náměstí: $republic_civic_hospital_01$"
  great_project_type_gdp_republic_great_plaza_civic_hospital_project_desc: "$building_type_republic_civic_hospital_01_desc$"
- great_project_type_gdp_republic_great_plaza_civic_hospital_project_possessive: "Velké náměstí: $republic_civic_hospital_01$" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_civic_hospital_project_contribution_stock_the_apothecary: "Zásobit lékárnu" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_civic_hospital_project_contribution_expand_the_wards: "Rozšířit nemocniční oddělení" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_civic_hospital_project_contribution_linen: "Zajistit plátno" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_civic_hospital_project_contribution_feed_the_sick: "Zajistit nemocným stravu" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_civic_hospital_project_contribution_scour_the_wards: "Vydrhnout nemocniční oddělení" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_civic_hospital_project_contribution_endow_a_dispensary: "Zřídit lékárnu" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_civic_hospital_project_contribution_copy_the_physicians_texts: "Opsat lékařské spisy" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_weigh_house_project: "Velké náměstí: $republic_weigh_house_01$" # todo: NEW TRANSLATION
+ great_project_type_gdp_republic_great_plaza_civic_hospital_project_possessive: "Velkého náměstí: $republic_civic_hospital_01$"
+ great_project_type_gdp_republic_great_plaza_civic_hospital_project_contribution_stock_the_apothecary: "Zásobit lékárnu"
+ great_project_type_gdp_republic_great_plaza_civic_hospital_project_contribution_expand_the_wards: "Rozšířit nemocniční oddělení"
+ great_project_type_gdp_republic_great_plaza_civic_hospital_project_contribution_linen: "Zajistit plátno"
+ great_project_type_gdp_republic_great_plaza_civic_hospital_project_contribution_feed_the_sick: "Zajistit nemocným stravu"
+ great_project_type_gdp_republic_great_plaza_civic_hospital_project_contribution_scour_the_wards: "Vydrhnout nemocniční oddělení"
+ great_project_type_gdp_republic_great_plaza_civic_hospital_project_contribution_endow_a_dispensary: "Zřídit lékárnu"
+ great_project_type_gdp_republic_great_plaza_civic_hospital_project_contribution_copy_the_physicians_texts: "Opsat lékařské spisy"
+ great_project_type_gdp_republic_great_plaza_weigh_house_project: "Velké náměstí: $republic_weigh_house_01$"
  great_project_type_gdp_republic_great_plaza_weigh_house_project_desc: "$building_type_republic_weigh_house_01_desc$"
- great_project_type_gdp_republic_great_plaza_weigh_house_project_possessive: "Velké náměstí: $republic_weigh_house_01$" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_weigh_house_project_contribution_cast_the_weights: "Odlít závaží" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_weigh_house_project_contribution_cut_the_standard_stone: "Vytesat etalon" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_weigh_house_project_contribution_stable_the_carters: "Zajistit stáje pro povozníky" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_weigh_house_project_contribution_hire_clerks: "Najmout písaře" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_weigh_house_project_contribution_build_the_weighing_cranes: "Postavit vážicí jeřáby" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_weigh_house_project_contribution_salt_the_customs_stores: "Zásobit celnici solí" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_weigh_house_project_contribution_certify_the_luxury_trade: "Osvědčit obchod s luxusním zbožím" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_clock_tower_project: "Velké náměstí: $republic_clock_tower_01$" # todo: NEW TRANSLATION
+ great_project_type_gdp_republic_great_plaza_weigh_house_project_possessive: "Velkého náměstí: $republic_weigh_house_01$"
+ great_project_type_gdp_republic_great_plaza_weigh_house_project_contribution_cast_the_weights: "Odlít závaží"
+ great_project_type_gdp_republic_great_plaza_weigh_house_project_contribution_cut_the_standard_stone: "Vytesat etalon"
+ great_project_type_gdp_republic_great_plaza_weigh_house_project_contribution_stable_the_carters: "Zajistit stáje pro povozníky"
+ great_project_type_gdp_republic_great_plaza_weigh_house_project_contribution_hire_clerks: "Najmout písaře"
+ great_project_type_gdp_republic_great_plaza_weigh_house_project_contribution_build_the_weighing_cranes: "Postavit vážicí jeřáby"
+ great_project_type_gdp_republic_great_plaza_weigh_house_project_contribution_salt_the_customs_stores: "Zásobit celnici solí"
+ great_project_type_gdp_republic_great_plaza_weigh_house_project_contribution_certify_the_luxury_trade: "Certifikovat obchod s luxusním zbožím"
+ great_project_type_gdp_republic_great_plaza_clock_tower_project: "Velké náměstí: $republic_clock_tower_01$"
  great_project_type_gdp_republic_great_plaza_clock_tower_project_desc: "$building_type_republic_clock_tower_01_desc$"
- great_project_type_gdp_republic_great_plaza_clock_tower_project_possessive: "Velké náměstí: $republic_clock_tower_01$" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_clock_tower_project_contribution_forge_the_movement: "Zhotovit hodinový stroj" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_clock_tower_project_contribution_hang_the_bells: "Zavěsit zvony" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_clock_tower_project_contribution_raise_the_tower: "Vztyčit věž" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_clock_tower_project_contribution_carve_the_dial: "Vytesat ciferník" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_clock_tower_project_contribution_time_the_working_day: "Rozvrhnout pracovní den" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_clock_tower_project_contribution_fit_the_astronomical_dial: "Osadit astronomický ciferník" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_clock_tower_project_contribution_welcome_the_visitors: "Přivítat návštěvníky" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_civic_ward_project: "Velké náměstí: $republic_civic_ward_01$" # todo: NEW TRANSLATION
+ great_project_type_gdp_republic_great_plaza_clock_tower_project_possessive: "Velkého náměstí: $republic_clock_tower_01$"
+ great_project_type_gdp_republic_great_plaza_clock_tower_project_contribution_forge_the_movement: "Zhotovit hodinový stroj"
+ great_project_type_gdp_republic_great_plaza_clock_tower_project_contribution_hang_the_bells: "Zavěsit zvony"
+ great_project_type_gdp_republic_great_plaza_clock_tower_project_contribution_raise_the_tower: "Vztyčit věž"
+ great_project_type_gdp_republic_great_plaza_clock_tower_project_contribution_carve_the_dial: "Vytesat ciferník"
+ great_project_type_gdp_republic_great_plaza_clock_tower_project_contribution_time_the_working_day: "Rozvrhnout pracovní den"
+ great_project_type_gdp_republic_great_plaza_clock_tower_project_contribution_fit_the_astronomical_dial: "Osadit astronomický ciferník"
+ great_project_type_gdp_republic_great_plaza_clock_tower_project_contribution_welcome_the_visitors: "Přivítat návštěvníky"
+ great_project_type_gdp_republic_great_plaza_civic_ward_project: "Velké náměstí: $republic_civic_ward_01$"
  great_project_type_gdp_republic_great_plaza_civic_ward_project_desc: "$building_type_republic_civic_ward_01_desc$"
- great_project_type_gdp_republic_great_plaza_civic_ward_project_possessive: "Velké náměstí: $republic_civic_ward_01$" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_civic_ward_project_contribution_staff_the_permit_office: "Obsadit povolovací úřad" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_civic_ward_project_contribution_stockpile_the_stone: "Shromáždit zásoby kamene" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_civic_ward_project_contribution_contract_the_timber_yards: "Uzavřít smlouvy s dřevařskými sklady" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_civic_ward_project_contribution_tool_the_workshops: "Vybavit dílny nástroji" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_civic_ward_project_contribution_hire_the_haulers: "Najmout přepravce" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_civic_ward_project_contribution_victual_the_worksites: "Zásobit staveniště potravinami" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_civic_ward_project_contribution_clothe_the_laborers: "Ošatit dělníky" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_league_chapter_house_project: "Velké náměstí: $republic_league_chapter_house_01$" # todo: NEW TRANSLATION
+ great_project_type_gdp_republic_great_plaza_civic_ward_project_possessive: "Velkého náměstí: $republic_civic_ward_01$"
+ great_project_type_gdp_republic_great_plaza_civic_ward_project_contribution_staff_the_permit_office: "Obsadit povolovací úřad"
+ great_project_type_gdp_republic_great_plaza_civic_ward_project_contribution_stockpile_the_stone: "Shromáždit zásoby kamene"
+ great_project_type_gdp_republic_great_plaza_civic_ward_project_contribution_contract_the_timber_yards: "Uzavřít smlouvy s dřevařskými sklady"
+ great_project_type_gdp_republic_great_plaza_civic_ward_project_contribution_tool_the_workshops: "Vybavit dílny nástroji"
+ great_project_type_gdp_republic_great_plaza_civic_ward_project_contribution_hire_the_haulers: "Najmout přepravce"
+ great_project_type_gdp_republic_great_plaza_civic_ward_project_contribution_victual_the_worksites: "Zásobit staveniště potravinami"
+ great_project_type_gdp_republic_great_plaza_civic_ward_project_contribution_clothe_the_laborers: "Ošatit dělníky"
+ great_project_type_gdp_republic_great_plaza_league_chapter_house_project: "Velké náměstí: $republic_league_chapter_house_01$"
  great_project_type_gdp_republic_great_plaza_league_chapter_house_project_desc: "$building_type_republic_league_chapter_house_01_desc$"
- great_project_type_gdp_republic_great_plaza_league_chapter_house_project_possessive: "Velké náměstí: $republic_league_chapter_house_01$" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_league_chapter_house_project_contribution_furnish_the_lodgings: "Zařídit ubytování" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_league_chapter_house_project_contribution_stock_the_guest_table: "Zásobit stůl pro hosty" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_league_chapter_house_project_contribution_line_the_strongroom: "Vystlat trezor" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_league_chapter_house_project_contribution_gift_the_delegates: "Obdarovat delegáty" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_league_chapter_house_project_contribution_hang_the_league_banners: "Vyvěsit prapory ligy" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_league_chapter_house_project_contribution_perfume_the_hall: "Provonět sál" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_league_chapter_house_project_contribution_broach_the_league_casks: "Narazit sudy ligy" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_podesta_residence_project: "Velké náměstí: $republic_podesta_residence_01$" # todo: NEW TRANSLATION
+ great_project_type_gdp_republic_great_plaza_league_chapter_house_project_possessive: "Velkého náměstí: $republic_league_chapter_house_01$"
+ great_project_type_gdp_republic_great_plaza_league_chapter_house_project_contribution_furnish_the_lodgings: "Zařídit ubytování"
+ great_project_type_gdp_republic_great_plaza_league_chapter_house_project_contribution_stock_the_guest_table: "Zásobit stůl pro hosty"
+ great_project_type_gdp_republic_great_plaza_league_chapter_house_project_contribution_line_the_strongroom: "Vyztužit pokladnici"
+ great_project_type_gdp_republic_great_plaza_league_chapter_house_project_contribution_gift_the_delegates: "Obdarovat delegáty"
+ great_project_type_gdp_republic_great_plaza_league_chapter_house_project_contribution_hang_the_league_banners: "Vyvěsit prapory ligy"
+ great_project_type_gdp_republic_great_plaza_league_chapter_house_project_contribution_perfume_the_hall: "Provonět sál"
+ great_project_type_gdp_republic_great_plaza_league_chapter_house_project_contribution_broach_the_league_casks: "Narazit sudy ligy"
+ great_project_type_gdp_republic_great_plaza_podesta_residence_project: "Velké náměstí: $republic_podesta_residence_01$"
  great_project_type_gdp_republic_great_plaza_podesta_residence_project_desc: "$building_type_republic_podesta_residence_01_desc$"
- great_project_type_gdp_republic_great_plaza_podesta_residence_project_possessive: "Velké náměstí: $republic_podesta_residence_01$" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_podesta_residence_project_contribution_furnish_the_residence: "Zařídit sídlo" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_podesta_residence_project_contribution_cloth_staff: "Ošatit služebnictvo" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_podesta_residence_project_contribution_stock_the_larder: "Zásobit spíž" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_podesta_residence_project_contribution_pay_the_stipend: "Vyplatit stipendium" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_podesta_residence_project_contribution_appoint_notaries: "Jmenovat notáře" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_podesta_residence_project_contribution_equip_retinue: "Vybavit družinu" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_podesta_residence_project_contribution_host_the_investiture: "Uspořádat investituru" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_fountain_project: "Velké náměstí: $republic_fountain_01$" # todo: NEW TRANSLATION
+ great_project_type_gdp_republic_great_plaza_podesta_residence_project_possessive: "Velkého náměstí: $republic_podesta_residence_01$"
+ great_project_type_gdp_republic_great_plaza_podesta_residence_project_contribution_furnish_the_residence: "Zařídit sídlo"
+ great_project_type_gdp_republic_great_plaza_podesta_residence_project_contribution_cloth_staff: "Ošatit služebnictvo"
+ great_project_type_gdp_republic_great_plaza_podesta_residence_project_contribution_stock_the_larder: "Zásobit spíž"
+ great_project_type_gdp_republic_great_plaza_podesta_residence_project_contribution_pay_the_stipend: "Vyplatit odměnu"
+ great_project_type_gdp_republic_great_plaza_podesta_residence_project_contribution_appoint_notaries: "Jmenovat notáře"
+ great_project_type_gdp_republic_great_plaza_podesta_residence_project_contribution_equip_retinue: "Vybavit družinu"
+ great_project_type_gdp_republic_great_plaza_podesta_residence_project_contribution_host_the_investiture: "Uspořádat investituru"
+ great_project_type_gdp_republic_great_plaza_fountain_project: "Velké náměstí: $republic_fountain_01$"
  great_project_type_gdp_republic_great_plaza_fountain_project_desc: "$building_type_republic_fountain_01_desc$"
- great_project_type_gdp_republic_great_plaza_fountain_project_possessive: "Velké náměstí: $republic_fountain_01$" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_fountain_project_contribution_cut_the_basins: "Vytesat nádrže" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_fountain_project_contribution_lay_the_pipes: "Položit potrubí" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_fountain_project_contribution_sweeten_the_water: "Os sladit vodu" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_fountain_project_contribution_set_the_mosaics: "Vytvořit mozaiky" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_fountain_project_contribution_timber_the_aqueduct: "Zajistit dřevo na akvadukt" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_fountain_project_contribution_bless_the_waters: "Požehnat vodám" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_fountain_project_contribution_purify_the_cisterns: "Vyčistit cisterny" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_saint_sanctuary_project: "Velké náměstí: $patron_saint_sanctuary_1$" # todo: NEW TRANSLATION
+ great_project_type_gdp_republic_great_plaza_fountain_project_possessive: "Velkého náměstí: $republic_fountain_01$"
+ great_project_type_gdp_republic_great_plaza_fountain_project_contribution_cut_the_basins: "Vytesat nádrže"
+ great_project_type_gdp_republic_great_plaza_fountain_project_contribution_lay_the_pipes: "Položit potrubí"
+ great_project_type_gdp_republic_great_plaza_fountain_project_contribution_sweeten_the_water: "Upravit chuť vody"
+ great_project_type_gdp_republic_great_plaza_fountain_project_contribution_set_the_mosaics: "Vytvořit mozaiky"
+ great_project_type_gdp_republic_great_plaza_fountain_project_contribution_timber_the_aqueduct: "Zajistit dřevo na akvadukt"
+ great_project_type_gdp_republic_great_plaza_fountain_project_contribution_bless_the_waters: "Požehnat vodám"
+ great_project_type_gdp_republic_great_plaza_fountain_project_contribution_purify_the_cisterns: "Vyčistit cisterny"
+ great_project_type_gdp_republic_great_plaza_saint_sanctuary_project: "Velké náměstí: $patron_saint_sanctuary_1$"
  great_project_type_gdp_republic_great_plaza_saint_sanctuary_project_desc: "$building_type_patron_saint_sanctuary_1_desc$"
- great_project_type_gdp_republic_great_plaza_saint_sanctuary_project_possessive: "Velké náměstí: $patron_saint_sanctuary_1$" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_saint_sanctuary_project_contribution_hire_masons: "Najmout kameníky" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_saint_sanctuary_project_contribution_recruit_carpenters: "Přijmout tesaře" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_saint_sanctuary_project_contribution_commission_altar: "Zadat výrobu oltáře" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_saint_sanctuary_project_contribution_stained_glass: "Zajistit vitráže" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_saint_sanctuary_project_contribution_reliquary_storage: "Zajistit prostor pro relikviář" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_saint_sanctuary_project_contribution_bequeath_assets: "Odkázat majetek" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_saint_sanctuary_project_contribution_fund_family_chapel: "Financovat rodovou kapli" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_basilica_project: "Velké náměstí: $republic_basilica_01$" # todo: NEW TRANSLATION
+ great_project_type_gdp_republic_great_plaza_saint_sanctuary_project_possessive: "Velkého náměstí: $patron_saint_sanctuary_1$"
+ great_project_type_gdp_republic_great_plaza_saint_sanctuary_project_contribution_hire_masons: "Najmout kameníky"
+ great_project_type_gdp_republic_great_plaza_saint_sanctuary_project_contribution_recruit_carpenters: "Přijmout tesaře"
+ great_project_type_gdp_republic_great_plaza_saint_sanctuary_project_contribution_commission_altar: "Zadat výrobu oltáře"
+ great_project_type_gdp_republic_great_plaza_saint_sanctuary_project_contribution_stained_glass: "Zajistit vitráže"
+ great_project_type_gdp_republic_great_plaza_saint_sanctuary_project_contribution_reliquary_storage: "Zajistit prostor pro relikviář"
+ great_project_type_gdp_republic_great_plaza_saint_sanctuary_project_contribution_bequeath_assets: "Odkázat majetek"
+ great_project_type_gdp_republic_great_plaza_saint_sanctuary_project_contribution_fund_family_chapel: "Financovat rodovou kapli"
+ great_project_type_gdp_republic_great_plaza_basilica_project: "Velké náměstí: $republic_basilica_01$"
  great_project_type_gdp_republic_great_plaza_basilica_project_desc: "$building_type_republic_basilica_01_desc$"
- great_project_type_gdp_republic_great_plaza_basilica_project_possessive: "Velké náměstí: $republic_basilica_01$" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_basilica_project_contribution_master_builder: "Najmout mistra stavitele" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_basilica_project_contribution_outsource_heavy_work: "Zadat těžké práce externistům" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_basilica_project_contribution_commission_furnishing: "Zadat výrobu vybavení" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_basilica_project_contribution_construct_chapels: "Postavit kaple" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_basilica_project_contribution_fund_metal_work: "Financovat kovotepectví" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_basilica_project_contribution_garden: "Založit zahradu" # todo: NEW TRANSLATION
- great_project_type_gdp_republic_great_plaza_basilica_project_contribution_secure_burial_rights: "Zajistit práva na pohřbívání" # todo: NEW TRANSLATION
- great_plaza_reward_scaling_desc_global: "#flavor Odměny za tento [Concept('great_project_contribution','příspěvek')|E] se odvíjejí od úrovně tvé [Concept('trade_expertise','obchodní odbornost')|E] v kategorii [TRADE_GOOD_CATEGORY_TYPE.GetNameWithIcon]#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ great_project_type_gdp_republic_great_plaza_basilica_project_possessive: "Velkého náměstí: $republic_basilica_01$"
+ great_project_type_gdp_republic_great_plaza_basilica_project_contribution_master_builder: "Najmout mistra stavitele"
+ great_project_type_gdp_republic_great_plaza_basilica_project_contribution_outsource_heavy_work: "Zadat těžké práce jiným řemeslníkům"
+ great_project_type_gdp_republic_great_plaza_basilica_project_contribution_commission_furnishing: "Zadat výrobu vybavení"
+ great_project_type_gdp_republic_great_plaza_basilica_project_contribution_construct_chapels: "Postavit kaple"
+ great_project_type_gdp_republic_great_plaza_basilica_project_contribution_fund_metal_work: "Financovat kovotepectví"
+ great_project_type_gdp_republic_great_plaza_basilica_project_contribution_garden: "Založit zahradu"
+ great_project_type_gdp_republic_great_plaza_basilica_project_contribution_secure_burial_rights: "Zajistit práva na pohřbívání"
+ great_plaza_reward_scaling_desc_global: "#flavor Odměny za tento [Concept('great_project_contribution','příspěvek')|E] se odvíjejí od úrovně tvé [Concept('trade_expertise','obchodní odbornosti')|E] v kategorii [TRADE_GOOD_CATEGORY_TYPE.GetNameWithIcon]#!"
  great_plaza_reward_scaling_desc_first: "$great_plaza_reward_scaling_desc_global$"
  great_plaza_reward_scaling_desc_third: "$great_plaza_reward_scaling_desc_global$"
- gdp_republic_plaza_has_free_building_slot_desc: "[GetDistrictType('republic_great_plaza_district').GetName] má alespoň #V 1#! volné místo pro budovu" # todo: NEW TRANSLATION
- gdp_is_planning_great_plaza_project_trigger_desc: "[Concept('great_project','Velký projekt')|E] v oblasti [GetDistrictType('republic_great_plaza_district').GetName] se #bold už#! neplánuje ani neprobíhá" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- great_plaza_contribution_desc: "Příspěvek do oblasti [GetDistrictType('republic_great_plaza_district').GetName]" # todo: NEW TRANSLATION
- gdp_great_plaza_no_great_district_or_cathedral_tt: "Ve vybraném [Concept('barony','baronství')|E] není [Concept('great_district','velká čtvrť')|E], nebo se v něm nachází [Concept('grand_cathedral','velká katedrála')|E] či $building_type_mandala_capital_01$" # todo: NEW TRANSLATION
- gdp_great_plaza_replaces_cathedral_warning_tt: "@warning_icon! #X [Concept('grand_cathedral','velká katedrála')|E] ve vybraném [Concept('barony','baronství')|E] bude zničena a místo ní vznikne [GetDistrictType('republic_great_plaza_district').GetName]#!" # todo: NEW TRANSLATION
- gdp_great_plaza_replaces_mandala_warning_tt: "@warning_icon! #X $building_type_mandala_capital_01$ ve vybraném [Concept('barony','baronství')|E] bude zničena a místo ní vznikne [GetDistrictType('republic_great_plaza_district').GetName]#!" # todo: NEW TRANSLATION
+ gdp_republic_plaza_has_free_building_slot_desc: "[GetDistrictType('republic_great_plaza_district').GetName] má alespoň #V 1#! volné místo pro budovu"
+ gdp_is_planning_great_plaza_project_trigger_desc: "[Concept('great_project','Velký projekt')|EU] [GetDistrictType('republic_great_plaza_district').GetName] se dosud #bold neplánuje#! ani neprobíhá"
+ great_plaza_contribution_desc: "Příspěvek na projekt [GetDistrictType('republic_great_plaza_district').GetName]"
+ gdp_great_plaza_no_great_district_or_cathedral_tt: "Ve vybraném [Concept('barony','baronství')|E] není [Concept('great_district','velká čtvrť')|E], nebo se v něm nachází [Concept('grand_cathedral','velká katedrála')|E] či $building_type_mandala_capital_01$"
+ gdp_great_plaza_replaces_cathedral_warning_tt: "@warning_icon! #X [Concept('grand_cathedral','velká katedrála')|E] ve vybraném [Concept('barony','baronství')|E] bude zničena a místo ní vznikne [GetDistrictType('republic_great_plaza_district').GetName]#!"
+ gdp_great_plaza_replaces_mandala_warning_tt: "@warning_icon! #X Stavba $building_type_mandala_capital_01$ ve vybraném [Concept('barony','baronství')|E] bude zničena a místo ní vznikne [GetDistrictType('republic_great_plaza_district').GetName]#!"

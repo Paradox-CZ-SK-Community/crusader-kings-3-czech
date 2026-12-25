@@ -66,7 +66,7 @@
  ep3_laamps.0100.t: "Všechno má svou cenu"
  ep3_laamps.0100.desc: "Sotva jsem mohl uvěřit, že [recipient.GetTitledFirstName] mou nabídku přijal[Select_CString(recipient.IsFemale, 'a', '')]. Konečně budu mít vlastní [ROOT.Char.Custom('FortifiedBuilding')|l] — se střechou a čtyřmi pevnými zdmi!\n\nNově budu vládnout jako [ROOT.Char.GetTitleAsNameNoTooltip] a připadne mi [ROOT.Char.GetPrimaryTitle.GetNameNoTier],"
  ep3_laamps.0100.desc_nomadic: "Sotva jsem mohl uvěřit, že [recipient.GetTitledFirstName] mou nabídku přijal[Select_CString(recipient.IsFemale, 'a', '')]. Konečně budu mít vlastní země a místo, kde se mohou pást má stáda!\n\nNově budu vládnout jako [ROOT.Char.GetTitleAsNameNoTooltip] a připadne mi [ROOT.Char.GetPrimaryTitle.GetBaseNameNoTier],"
- ep3_laamps.0100.desc_merchant: "Bylo pro mě téměř neuvěřitelné, když mi dorazil souhlas [recipient.GetTitledFirstNamePossessive] s mou nabídkou; konečně dosáhnu stejného postavení jako šlechta a budu mít vlastní půdu.\n\nObchodníkem už nebudu; stanu se novým [ROOT.Char.Custom('CZ_TitledFirstName_I')] z [ROOT.Char.GetPrimaryTitle.GetBaseNameNoTier]," # todo: NEW TRANSLATION, CHECK FORMAT # todo: FORMAT chýba [ROOT.Char.GetTitleAsName]; navyše [ROOT.Char.GetTitledFirstName]
+ ep3_laamps.0100.desc_merchant: "Nemohu uvěřit, že [recipient.GetTitledFirstName] [Select_CString(recipient.IsFemale,'přijala','přijal')] mou nabídku; konečně dosáhnu stejného postavení jako šlechta a budu mít vlastní půdu.\n\nUž nebudu [Select_CString(ROOT.Char.IsFemale,'kupkyní','kupcem')], nýbrž [ROOT.Char.Custom('CZ_TitleAsNameNoTooltip_I')] z [ROOT.Char.GetPrimaryTitle.Custom('CZ_LandedNameNoTierNoTooltip_G')],"
  ep3_laamps.0100.fellow_vassal: " přičemž stejně jako dosud budu vazalem [new_liege.GetName] a svému novému lennímu pánovi budu zavázán i podřízen."
  ep3_laamps.0100.liege: " přičemž se stanu vazalem svého nového lenního pána a budu mu zavázán i podřízen."
  ep3_laamps.0100.independent: " a nad touto někdejší zemí svého protějšku budu vládnout jako nad vlastním lénem!"
@@ -196,7 +196,7 @@
  ep3_laamps.5005.a.success: "[priest.GetFirstNameNoTooltip] souhlasí, že nějakou dobu zůstane"
  ep3_laamps.5005.a.failure: "[priest.GetFirstNameNoTooltip] má plány daleko za hranicemi našeho tábora"
  ep3_laamps.5005.b: "„Posaď se, zůstaň přes noc a vyprávěj nám své příběhy!“"
- ep3_laamps.5005.c: "„Musím tě požádat, abys [Select_CString(ROOT.Char.IsFemale,'odešla','odešel')].“" # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
+ ep3_laamps.5005.c: "„Musím tě požádat, abys [Select_CString(priest.IsFemale,'odešla','odešel')].“"
  ep3_laamps.5005.c.tt: "Místa je zkrátka příliš málo: nikdy bych kvůli cizinci nepřipravil nikoho ze svých o lůžko!"
  ep3_laamps.5005.d: "„Táhni! Takové, jako jsi ty, tu nechceme!“"
  every_non_faith_follower: "Každý [Concept('follower','družiník')|E], který nevyznává [priest.GetFaith.GetName]"
@@ -639,7 +639,7 @@
  ep3_laamp_flavour_ewan.1001.set_hidden_potential_friendship: "Oblíbený kamarád"
  ep3_laamp_flavour_ewan.1001.friendship_fizzles: "Přátelství vyšumí"
  ep3_laamp_flavour_ewan.1001.a: "Ha, tak si běžte zase hrát."
- ep3_laamp_flavour_ewan.1001.b: "Zdá se, že sis [Select_CString(ROOT.Char.IsFemale,'našla','našel')][Select_CString(own_child.IsFemale, 'a', '')] přítele na celý život." # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
+ ep3_laamp_flavour_ewan.1001.b: "Zdá se, že sis [Select_CString(own_child.IsFemale,'našla','našel')] přítele na celý život, [Select_CString(own_child.IsFemale,'dcero','synu')]."
  ep3_laamp_flavour_ewan.1001.c: "[own_child.GetFirstNameNoTooltip], [other_child.GetFirstNameNoTooltip] ti není roven."
  ep3_laamp_flavour_ewan.1011.t: "Učení příkladem"
  ep3_laamp_flavour_ewan.1011.desc: "[child.GetFirstName|U] je právě ve věku, kdy dítě nasává všechno kolem sebe jako houba vodu.\n\nSoučasné poměry mi sice nedovolují zajistit nejlepší možné vzdělání, ale [child.GetFirstNameNoTooltip] proto neprojevuje o nic menší chuť učit se. Namísto učitelů a knih, které by někdo s poněkud... usedlejším majetkem považoval za samozřejmost, se potuluje po táboře, drží se v patách mých důstojníků a dychtivě jim pomáhá s jejich povinnostmi.\n\nStačilo by dítě trochu nasměrovat ke správnému člověku a jeho úsilí by mohlo přinést mnohem větší užitek."
@@ -1249,9 +1249,9 @@
  ep3_laamp_flavour_ewan_4041_wildfire_lungs_vulnerable_modifier_desc: "Plíce této postavy nejsou dost odolné, aby bez následků snesly poškození utrpěné při nedávném požáru."
  ep3_laamp_flavour_ewan.4041.tt.every_regiment: "Každý [Concept('regiment','pluk')|E]"
  ep3_laamp_flavour_ewan.4051.t: "Ztracené zásoby"
- ep3_laamp_flavour_ewan.4051.tt.most_provisions_regained: "Většina proviantu je získána zpět" # todo: CONCEPT CASE
- ep3_laamp_flavour_ewan.4051.tt.some_provisions_regained: "Část proviantu je získána zpět" # todo: CONCEPT CASE
- ep3_laamp_flavour_ewan.4051.tt.provisions_lost: "Veškeré provianty zůstávají ztraceny" # todo: CONCEPT CASE
+ ep3_laamp_flavour_ewan.4051.tt.most_provisions_regained: "Většina proviantu je získána zpět"
+ ep3_laamp_flavour_ewan.4051.tt.some_provisions_regained: "Část proviantu je získána zpět"
+ ep3_laamp_flavour_ewan.4051.tt.provisions_lost: "Veškerý proviant zůstává ztracen"
  ep3_laamp_flavour_ewan.4051.desc: "Když pod jedním putovním praporem táhne tolik vojáků a musíme procházet tolika #EMP pochybnými#! kraji, dá se čekat, že čas od času nějaké zásoby zmizí.\n\nTohle ale není pár zásob.\n\nTohle je obrovské, #EMP skutečně obrovské#! množství zásob. Nějaký sobecký hlupák je buď prodal místním či ničemům z mých řad, ztratil vlastní neschopností, vůbec je nenakoupil, nebo je prostě promrhal. Takové porušení kázně nelze odpustit."
  ep3_laamp_flavour_ewan.4051.a: "Přineste mi bič a viníka už najdeme!"
  ep3_laamp_flavour_ewan.4051.a.tt.success: "Dopadneš zloděje"
@@ -1444,7 +1444,7 @@
  ep3_laamp_flavour_ewan.4091.b.tt.success: "Úspěšné řádění"
  ep3_laamp_flavour_ewan.4091.b.tt.failure: "$ep3_laamp_flavour_ewan.4091.a.tt.failure$"
  ep3_laamp_flavour_ewan.4091.c: "Schovám se před tím chaosem."
- ep3_laamp_flavour_ewan.4091.c.every_non_craven_follower: "Každý [ROOT.Char.Custom('GetCourtierType')|E], který nemá rys [GetTrait('craven').GetName( GetNullCharacter )]" # todo: CHANGED (predtym: Každý [Concept('follower','družiník')|E], který nemá rys [GetTrait('craven').GetName( GetNullCharacter )])
+ ep3_laamp_flavour_ewan.4091.c.every_non_craven_follower: "Každý [ROOT.Char.Custom('GetCourtierType')|E], který nemá rys [GetTrait('craven').GetName( GetNullCharacter )]"
  ep3_laamps.5999.t: "Zprávy z ostrova"
  ep3_laamps.5999.desc: "Můj otec byl přísný muž. S odstupem let už chápu, že mé... prohřešky vůči němu byly přijaty s humorem, jaký si zasloužily. Jeho prosba adresovaná [edward.GetTitledFirstName] byla vyslyšena, a tak jsem se ocitl[Select_CString(ROOT.Char.IsFemale, 'a', '')] zde: [location.GetName]. Špinavou práci tu dělám pro [flanders.GetTitledFirstName].\n\nUplynula však dlouhá léta a Anglie se ocitla ve víru změn. [edward.GetTitledFirstNameNoTooltip] je mrtev, [harold.GetTitledFirstName] se zmocnil trůnu a jeho nepřátelé [william.GetTitledFirstName] a [harald.GetTitledFirstName] kují plány na jeho svržení.\n\nJen doufám, že se veškeré bouře nadcházejících dnů vyhnou mé rodině a našim zemím."
  ep3_laamps.5999.a: "Musím sledovat, jak se situace vyvine."
@@ -1464,7 +1464,7 @@
  ep3_laamps.6000.b: "Už dávno nejsem jedním z rodu [ROOT.Char.GetHouse.GetBaseNameNoTooltip]."
  ep3_laamps.6000.b.tt: "@alert_icon! #alert_trial Jakmile si zvolíš tuto cestu, nebude už návratu...#!"
  ep3_laamps.6001.t: "Domove, sladký domove?"
- ep3_laamps.6001.desc: "Sotva vstoupím na někdejší pozemky své rodiny, vím, že je něco špatně. Z mlhy se vynoří beztvará hromada, nad níž ční tenká tyč. Udělám další krok a...\n\n[Select_CString(SCOPE.sC('brother').IsFemale,'Má','Můj')] [ROOT.Char.Custom2('RelationToMeShort', SCOPE.sC('brother'))] [brother.GetFirstName] má hlavu nabodnutou na kůlu. Zbytek jeho těla leží pod ní v pokroucené hromadě potřísněné krví.\n\n„Kdo jsi?“ Hlas s přízvukem, který nepoznávám, mě vyleká. Otočím se a spatřím [Select_CString(frederick.IsFemale, 'ženu', 'muže')], jak ze své zbraně stírá krev a s pozvednutým obočím si mě prohlíží. „Jestli sis [Select_CString(ROOT.Char.IsFemale,'přišla','přišel')][Select_CString(ROOT.Char.IsFemale, 'a', '')] pro tělo, za jeho odnesení ti platit nebudu.“\n\nZnovu sklopím zrak k bratrovu zohavenému, pokroucenému tělu." # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
+ ep3_laamps.6001.desc: "Sotva vstoupím na někdejší pozemky své rodiny, vím, že je něco špatně. Z mlhy se vynoří beztvará hromada, nad níž ční tenká tyč. Udělám další krok a...\n\n[Select_CString(SCOPE.sC('brother').IsFemale,'Má','Můj')] [ROOT.Char.Custom2('RelationToMeShort', SCOPE.sC('brother'))] [brother.GetFirstName] má hlavu nabodnutou na kůlu. Zbytek jeho těla leží pod ní v pokroucené hromadě potřísněné krví.\n\n„Kdo jsi?“ Hlas s přízvukem, který nepoznávám, mě vyleká. Otočím se a spatřím [Select_CString(frederick.IsFemale, 'ženu', 'muže')], jak ze své zbraně stírá krev a s pozvednutým obočím si mě prohlíží. „Jestli sis [Select_CString(ROOT.Char.IsFemale,'přišla','přišel')] pro tělo, za jeho odnesení ti platit nebudu.“\n\nZnovu sklopím zrak k bratrovu zohavenému, pokroucenému tělu."
  ep3_laamps.6001.a: "„Za to, co jsi tu udělal[Select_CString(frederick.IsFemale, 'a', '')], zemřeš.“"
  ep3_laamps.6001.b: "„Dávám ti jedinou možnost utéct, ty prašivý pse.“"
  ep3_laamps.6001.b.one: "[Select_CString(frederick.IsFemale, 'Žena uteče', 'Muž uteče')]"
@@ -1520,7 +1520,7 @@
  ep3_laamps.7001.a: "„[siward.GetFirstNameNoTooltip], říkáš? Vítej!“"
  ep3_laamps.7001.b: "„Obávám se, že už máme plno.“"
  ep3_laamps.7002.t: "Nová Anglie"
- ep3_laamps.7002.desc: "[siward.GetFirstName], [Select_CString(siward.IsFemale, 'má věrná', 'můj věrný')] [ROOT.Char.Custom2('RelationToMeShort', SCOPE.sC('siward'))], ke mně přistoupí s podivným zábleskem v očích.\n\n„[Select_CString(ROOT.Char.IsFemale,'Přišla','Přišel')][Select_CString(siward.IsFemale, 'a', '')] jsem se rozloučit.“ Než stačím protestovat, [siward.GetFirstNameNoTooltip] pozvedne ruku. „Už jsem se rozhodl[Select_CString(siward.IsFemale, 'a', '')], nezastavíš mě.“ Pokyne mi, abych se posadil[Select_CString(ROOT.Char.IsFemale, 'a', '')].\n\n„Z Konstantinopole přicházejí zvěsti. [emperor.GetTitledFirstName] nabízí bezpečný průchod všem uprchlíkům před hněvem [king_england.GetTitledFirstName] a příležitost začít znovu.“ [siward.GetFirstNameNoTooltip] se plácne do stehen a rozhlédne se kolem.\n\n„Bude mi to tu chybět. Sbohem, [Select_CString(ROOT.Char.IsFemale, 'sestro', 'bratře')].“" # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
+ ep3_laamps.7002.desc: "[siward.GetFirstName], [Select_CString(siward.IsFemale, 'má věrná', 'můj věrný')] [ROOT.Char.Custom2('RelationToMeShort', SCOPE.sC('siward'))], ke mně přistoupí s podivným zábleskem v očích.\n\n„[Select_CString(siward.IsFemale,'Přišla','Přišel')] jsem se rozloučit.“ Než stačím protestovat, [siward.GetFirstNameNoTooltip] pozvedne ruku. „Už jsem se [Select_CString(siward.IsFemale,'rozhodla','rozhodl')], nezastavíš mě.“ Pokyne mi, abych se [Select_CString(ROOT.Char.IsFemale,'posadila','posadil')].\n\n„Z Konstantinopole přicházejí zvěsti. [emperor.GetTitledFirstName] nabízí bezpečný průchod všem uprchlíkům před hněvem [king_england.Custom('CZ_TitledFirstName_G')] a příležitost začít znovu.“ [siward.GetFirstNameNoTooltip] se plácne do stehen a rozhlédne se kolem.\n\n„Bude mi to tu chybět. Sbohem, [Select_CString(ROOT.Char.IsFemale, 'sestro', 'bratře')].“"
  ep3_laamps.7002.a: "„Šťastnou cestu. Kéž najdeš klid.“"
  ep3_laamps.7002.b: "Tak to zní #EMP velmi#! zajímavě..."
  ep3_laamps.7002.c.success: "[siward.GetFirstNameNoTooltip] zůstane"

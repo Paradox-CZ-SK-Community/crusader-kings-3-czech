@@ -21,10 +21,10 @@
  activity_tournament: "Velký turnaj"
  activity_tournament_plural: "Velké turnaje"
  activity_tournament_desc: "Uspořádej velkolepou sérii bojových nebo kulturních [Concept('contests','soutěží')|E], které přilákají soupeře z blízka i daleka. V turnajových kláních pak změří své síly v boji o [Concept('prizes','ceny')|E] a [Concept('prestige','prestiž')|E]."
- activity_tournament_host_desc: "$BULLET_WITH_TAB$[Concept('prestige_i','@prestige_icon!')|E] [Concept('prestige','Prestiž')|EU]\n$BULLET_WITH_TAB$[legitimacy_i] [Concept('legitimacy','Legitimita')|EU]\n$BULLET_WITH_TAB$[stress_loss_i] [Concept('stress_loss','Úbytek stresu')|EU]\n$BULLET_WITH_TAB$[GetTrait('tourney_participant').GetName( GetNullCharacter )] [Concept('trait_level_track_xp','Zkušenosti rysu')|EU]\n$BULLET_WITH_TAB$[Concept('acclaimed_knights','Uznávaní rytíři')|EU] získávají [Concept('glory','slávu')|E]" # todo: CONCEPT CASE
- activity_tournament_selection_tooltip: "Pozvi své poddané a sousedy na velkolepou podívanou plnou soutěží. Zúčastnit se mohou také tvoji $knight_culture_player_plural$.\n\nOčekávané odměny:\n$BULLET_WITH_TAB$[prestige_i] [Concept('prestige','Prestiž')|EU]\n$BULLET_WITH_TAB$[legitimacy_i] [Concept('legitimacy','legitimity')|E]\n$BULLET_WITH_TAB$[stress_loss_i] Úbytek [Concept('stress_loss','stresu')|E]" # todo: CHANGED (predtym: Pozvi své poddané a sousedy na velkolepou podívanou plnou soutěží. Zúčastnit se mohou také tvoji $knight_culture_player_)
+ activity_tournament_host_desc: "$BULLET_WITH_TAB$[Concept('prestige_i','@prestige_icon!')|E] [Concept('prestige','Prestiž')|EU]\n$BULLET_WITH_TAB$[legitimacy_i] [Concept('legitimacy','Legitimita')|EU]\n$BULLET_WITH_TAB$[stress_loss_i] [Concept('stress_loss','Úbytek stresu')|EU]\n$BULLET_WITH_TAB$[GetTrait('tourney_participant').GetName( GetNullCharacter )] [Concept('trait_level_track_xp','Zkušenosti rysu')|EU]\n$BULLET_WITH_TAB$[Concept('acclaimed_knights','Uznávaní rytíři')|EU] získávají [Concept('glory','slávu')|E]"
+ activity_tournament_selection_tooltip: "Pozvi své poddané a sousedy na velkolepou podívanou plnou soutěží. Zúčastnit se mohou také tvoji $knight_culture_player_plural$.\n\nOčekávané odměny:\n$BULLET_WITH_TAB$[prestige_i] [Concept('prestige','Prestiž')|EU]\n$BULLET_WITH_TAB$[legitimacy_i] [Concept('legitimacy','legitimita')|E]\n$BULLET_WITH_TAB$[stress_loss_i] Úbytek [Concept('stress_loss','stresu')|E]"
  tournament_contest: "Soutěž"
- progress_to_victory: "Postup k vítězství" # todo: CONCEPT CASE
+ progress_to_victory: "Postup k vítězství"
  progress_to_victory_desc: "$game_concept_progress_to_victory_desc$"
  activity_tournament_destination_selection: ""
  activity_tournament_guest_help_text: "Všichni [Concept('guests','hosté')|E] budou mít možnost pokusit se kvalifikovat do [Concept('contest','soutěže')|E], pokud splňují podmínky účasti, a následně soutěžit na [CZActivity('activity_tournament','L')].\n\nHosté, kteří podmínky nesplňují, mohou navštěvovat [Concept('locales','stanoviště')|E], získávat jedinečné odměny a sledovat průběh jednotlivých soutěží."
@@ -132,7 +132,7 @@
  locale_window_widget_progress_to_victory_tooltip_player_ptv: "[GetPlayer.MakeScope.Var( 'progress_to_victory' ).GetValue|0]"
  locale_window_widget_progress_to_victory_tooltip_threshold_ptv: "[Activity.MakeScope.Var( 'progress_to_victory_threshold' ).GetValue|0]"
  locale_window_widget_progress_to_victory_tooltip_above_threshold: "Tvá hodnota [Concept('progress_to_victory','postupu k vítězství')|E] je dostatečná pro kvalifikaci do nadcházející soutěže."
- locale_window_widget_progress_to_victory_tooltip_below_threshold: "Pro kvalifikaci do nadcházející soutěže potřebuješ zvýšit hodnotu [Concept('progress_to_victory','postupu k vítězství')|E] alespoň o #bold [Subtract_CFixedPoint( Activity.MakeScope.Var('progress_to_victory_threshold').GetValue, GetPlayer.MakeScope.Var('progress_to_victory').GetValue )|V0]#!.\n\nNavštěvuj [Concept('locales','místa')|El], kde se ti naskytnou příležitosti zlepšit své šance nebo sabotovat soupeře." # todo: CONCEPT CASE
+ locale_window_widget_progress_to_victory_tooltip_below_threshold: "Pro kvalifikaci do nadcházející soutěže potřebuješ zvýšit hodnotu [Concept('progress_to_victory','postupu k vítězství')|E] alespoň o #bold [Subtract_CFixedPoint( Activity.MakeScope.Var('progress_to_victory_threshold').GetValue, GetPlayer.MakeScope.Var('progress_to_victory').GetValue )|V0]#!.\n\nNavštěvuj [Concept('locales','místa')|El], kde se ti naskytnou příležitosti zlepšit své šance nebo sabotovat soupeře."
  locale_window_status_icon_contestant_tooltip: "Účastníš se nadcházející soutěže v disciplíně „[Activity.GetCurrentPhase.GetPhase.GetName]“."
  locale_window_status_icon_spectator_tooltip: "Budeš sledovat nadcházející soutěž v disciplíně „[Activity.GetCurrentPhase.GetPhase.GetName]“."
  locale_window_contest_information_header: "Informace o soutěži"
@@ -687,10 +687,10 @@
  activity_tournament_province_desc_terrain_bad: "#N - Nevhodný terén#!"
  activity_tournament_province_desc_terrain_verybad: "#N -- Horský terén#!"
  activity_tournament_province_desc_terrain_terrible: "#N --- Podmáčený terén#!"
- activity_tournament_province_desc_prosperity_great: "#P +++ Prosperita hrabství#!" # todo: NEW TRANSLATION
- activity_tournament_province_desc_prosperity_good: "#P ++ Prosperita hrabství#!" # todo: NEW TRANSLATION
- activity_tournament_province_desc_prosperity_ok: "#P + Prosperita hrabství#!" # todo: NEW TRANSLATION
- activity_tournament_province_desc_prosperity_bad: "#N - Prosperita hrabství#!" # todo: NEW TRANSLATION
+ activity_tournament_province_desc_prosperity_great: "#P +++ Prosperita hrabství#!"
+ activity_tournament_province_desc_prosperity_good: "#P ++ Prosperita hrabství#!"
+ activity_tournament_province_desc_prosperity_ok: "#P + Prosperita hrabství#!"
+ activity_tournament_province_desc_prosperity_bad: "#N - Prosperita hrabství#!"
  tournament_personal_champion_tt: "[tournament_special_guest_champion.GetFirstNameNoTooltip|U] [Select_CString(tournament_special_guest_champion.IsFemale,'byla jmenována tvou šampionkou','byl jmenován tvým šampionem')]"
  locale_window_widget_progress_to_victory_label_idle: "Prozkoumáváš turnajové prostranství"
  locale_window_widget_progress_to_victory_label_passive_not_competing: "Právě #bold nesoutěžíš#!"

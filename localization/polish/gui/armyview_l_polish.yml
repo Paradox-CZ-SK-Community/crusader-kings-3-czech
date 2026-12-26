@@ -115,7 +115,7 @@
  TT_REORG_SOLDIERS: "#T Vojáci: [RegimentReorgEntry.GetSoldierCount]#!\nMaximum: [RegimentReorgEntry.GetMaxSoldierCount]"
  TT_REORG_EVENT_TROOPS: "#T [Concept('special_troops','Vojsko z událostí')|E]: [RegimentReorgEntry.GetEventTroopName]#!"
  TT_REORG_LEVIES: "#T [Concept('levies','Odvedenci')|E]\n#![Concept('soldiers','Vojáci')|E]: [soldier_i][RegimentReorgEntry.GetSoldierCount]/[RegimentReorgEntry.GetMaxSoldierCount]\nZ tvé [Concept('domain','domény')|E]\n\n$REORG_INSTRUCTION$"
- TT_REORG_VASSAL_LEVIES: "#T [Concept('levies','Odvedenci')|E]\n#![Concept('soldiers','Vojáci')|E]: [soldier_i][RegimentReorgEntry.GetSoldierCount]/[RegimentReorgEntry.GetMaxSoldierCount]\nOd [Concept('vassal','vazala')|E] [RegimentReorgEntry.GetRegiment.GetFromVassal.GetUIName]\n\n$REORG_INSTRUCTION$" # todo: CONCEPT CASE
+ TT_REORG_VASSAL_LEVIES: "#T [Concept('levies','Odvedenci')|EU]\n#![Concept('soldiers','Vojáci')|EU]: [soldier_i][RegimentReorgEntry.GetSoldierCount]/[RegimentReorgEntry.GetMaxSoldierCount]\nOd [Concept('vassal','vazala')|E] [RegimentReorgEntry.GetRegiment.GetFromVassal.Custom('CZ_UIName_G')]\n\n$REORG_INSTRUCTION$"
  REORG_INSTRUCTION: "#I Kliknutím přesuneš do jiné armády#!"
  REORG_EMPTY_LIST: "#weak Přesuň sem pluky a vytvoř novou armádu#!"
  ARMY_REORG_LEFT_MAINTENANCE: "[ArmyReorgWindow.GetLeftMaintenance]/měsíc"
@@ -134,7 +134,7 @@
  START_RAIDING: "#T Zahájit plenění#!\nTato jednotka nyní bude moci provádět akci [Concept('raid','nájezdu')|E] mimo tvé panství"
  END_RAIDING: "#T Přestat být plenící armádou#!\nTato [Concept('army','armáda')|E] přestane být plenící armádou a bude se moci znovu doplňovat"
  START_RAID: "#T Zahájit nájezd#!"
- RAID_ACTION_INFO: "Zabere to přibližně [PROVINCE.GetLootTime( ARMY.Self )|V] dní.\nBude uloupeno [Concept('gold_i','@gold_icon!')|E][PROVINCE.GetLoot|0V]." # todo: CONCEPT CASE
+ RAID_ACTION_INFO: "Zabere to přibližně [PROVINCE.GetLootTime( ARMY.Self )|V] dní.\nBude uloupeno [gold_i|E][PROVINCE.GetLoot|0V]."
  START_RAID_ALREADY_RAIDING: "@warning_icon! #X Tato država je již [Concept('raiding','pleněna')|E]#!"
  START_RAID_NOT_A_RAID_ARMY: "@warning_icon! #X Toto není [Concept('raid','nájezdnická')|E] armáda#!"
  START_RAID_LOOT_CAP: "@warning_icon! #X Nelze nést více kořisti z [Concept('raid','nájezdu')|E]#!"
@@ -164,7 +164,7 @@
  START_BARTERING: "#T Zahájit směňování#!\nTato jednotka nyní bude moci provádět akci [Concept('barter','směny')|E] mimo tvé panství"
  END_BARTERING: "#T Přestat být směnnou armádou#!\nTato [Concept('army','armáda')|E] přestane být směnnou armádou a bude se moci znovu doplňovat"
  START_BARTER: "#T Zahájit směnu#!"
- BARTER_ACTION_INFO: "Směňování zabere přibližně [PROVINCE.GetLootTime( ARMY.Self )|V] dní.\nArmáda obdrží [Concept('loot_i','@loot_icon!')|E][PROVINCE.GetLoot|0V]." # todo: CONCEPT CASE
+ BARTER_ACTION_INFO: "Směňování zabere přibližně [PROVINCE.GetLootTime( ARMY.Self )|V] dní.\nArmáda obdrží [loot_i|E][PROVINCE.GetLoot|0V]."
  START_BARTER_INSUFFICIENT_BARTER_GOODS: "@warning_icon! #X Nedostatek [Concept('barter_goods','směnného zboží')|E] k zahájení [Concept('bartering','směňování')|E]#!"
  START_BARTER_ALREADY_BARTERING: "@warning_icon! #X S touto državou již [Concept('bartering','směňuješ')|E]#!"
  START_BARTER_NOT_A_BARTER_ARMY: "@warning_icon! #X Toto není [Concept('barter','směnná')|E] armáda#!"
@@ -198,7 +198,7 @@
  TROOP_LEVY: "[Concept('levies','Odvedenci')|E]"
  TROOP_LIST_LEVIES: "#T [Concept('levies','Odvedenci')|E]: $TOTAL$/$MAX$#!"
  TROOP_KNIGHTS: "#T $knight_culture_player_plural$: $TOTAL$#!"
- TROOP_LIST_KNIGHT: "[CHARACTER.GetShortUIName|U]: [CHARACTER.GetSkill( 'prowess' )] [Concept('prowess_i','@skill_prowess_icon!')|E]" # todo: CONCEPT CASE
+ TROOP_LIST_KNIGHT: "[CHARACTER.GetShortUIName|U]: [CHARACTER.GetSkill( 'prowess' )] [prowess_i|E]"
  TROOP_LIST_MAA_MULTIPLE_PERSONAL: "[CHARACTER.GetShortUINamePossessive|U] [ARMY_REGIMENT.GetRegiment.GetName]: [ARMY_REGIMENT.GetCount]/[ARMY_REGIMENT.GetMax]"
  TROOP_LIST_MAA_MULTIPLE_TITLE: "[ARMY_REGIMENT.GetRegiment.GetName] titulu [TITLE.GetBaseName]: [ARMY_REGIMENT.GetCount]/[ARMY_REGIMENT.GetMax]"
  TROOP_LIST_MAA_MULTIPLE: "[ARMY_REGIMENT.GetRegiment.GetName]: [ARMY_REGIMENT.GetCount]/[ARMY_REGIMENT.GetMax]"

@@ -42,7 +42,7 @@
  FACTION_DEMAND_INDEPENDENCE_SEND_DEMAND_NOTIFICATION_DESC: "Nadešel čas! [faction.GetName] mluví jedním hlasem: právo [faction_target.GetName] vládnout je minulostí. Nezávislost nám bude přiznána, nebo si ji vezmeme silou!"
  faction_demand.0002.tt: "Všichni členové frakce získají nezávislost!"
  FACTION_DEMAND_BRIBE_CO_EMPEROR: "Snad je ještě přiměje ke spolupráci nabídka úřadu?"
- FACTION_DEMAND_BRIBE_CO_EMPEROR_REASON: "[faction_leader.GetShortUIName|U] musí být [Concept('claimant','pretendentem')|E] [Concept('faction','frakcí')|E] #weak ([faction.GetSpecialCharacter.GetTitledFirstName])#!" # todo: CONCEPT CASE
+ FACTION_DEMAND_BRIBE_CO_EMPEROR_REASON: "[faction_leader.GetShortUIName|U] musí být [Concept('claimant','pretendentem')|E] [Concept('faction','frakce')|E] #weak ([faction.GetSpecialCharacter.GetTitledFirstName])#!"
  faction_demand.0000.faction_leader_accepts: "Pokud vůdce frakce přijme tvou nabídku"
  faction_demand.0000.faction_leader_rejects: "Pokud vůdce frakce odmítne tvou nabídku"
  faction_demand.0000.enter_co_rule_avoiding_worst_effects: "[faction_target.GetShortUIName|U] [Select_CString( faction_target.IsLocalPlayer, 'jmenuješ', 'jmenuje' )] [faction_leader.GetShortUIName] [Concept('co_emperor','spolucísařem')|E], čímž se [Select_CString( faction_target.IsLocalPlayer, 'vyhneš', 'vyhne' )] nejhorším důsledkům [faction.GetName]"
@@ -63,7 +63,7 @@
  peasant_faction_desc: "Selská [Concept('faction','frakce')|E] chce osvobodit lid od cizí či bezvěrecké nadvlády a usiluje o nahrazení lenního pána, který nesdílí [Concept('culture','kulturu')|E] a [Concept('faith','víru')|E] prostého lidu v [Concept('counties','hrabství')|E]."
  peasant_faction_short_effect_desc: "Usiluje o nižší [Concept('county_control','kontrolu hrabství')|E]"
  peasant_faction_every_county: "Každé [Concept('county','hrabství')|E] ve [Concept('faction','frakci')|E]"
- peasant_faction_spawn_county_levies: "Povolá [new_title.GetAdjective] [Concept('army','armáda')|E] úměrnou počtu svých [Concept('levies','odvedenců')|E]" # todo: CONCEPT CASE
+ peasant_faction_spawn_county_levies: "Povolá [new_title.Custom('CZ_Adjective_ou')|l] [Concept('army','armádu')|E] úměrnou počtu svých [Concept('levies','odvedenců')|E]"
  FACTION_DEMAND_PEASANT: "[ROOT.Char.Custom2('InsultAdjective', ROOT.Char)] [ROOT.Char.GetTitledFirstName]"
  FACTION_DEMAND_PEASANT_DESC: "Příliš dlouho jsme snášeli břemeno tvých utlačovatelských zákonů. Dost! Už ti nebudeme platit daně.\n\nAž tvé pokladnice vyschnou a sýpky zejí prázdnotou, budeš litovat, že ses k nám nechoval spravedlivěji."
  FACTION_DEMAND_PEASANT_ACCEPT: "Asi bych mohl přistoupit na daňovou úlevu..."
@@ -72,7 +72,7 @@
  FACTION_PEASANT_TITLE_NAME: "Selské povstání"
  nomadic_faction: "Kočovná frakce"
  nomadic_faction_desc: "Kočovná [Concept('faction','frakce')|E] chce, aby jí vládl [Concept('ruler','vládce')|E] s vládou typu [GetGovernment( 'nomad_government' ).GetName], jehož [Concept('yurt','kočovné hlavní sídlo')|E] má stejnou [Concept('culture','kulturu')|E] a [Concept('faith','víru')|E] jako její členové."
- nomadic_faction_short_effect_desc: "Chce založit nové [Concept('realms','panství')|E] s vládou typu [GetGovernment( 'nomad_government' ).GetName]" # todo: CONCEPT CASE
+ nomadic_faction_short_effect_desc: "Chce založit nové [Concept('realms','panství')|E] s vládou typu [GetGovernment( 'nomad_government' ).GetName]"
  FACTION_DEMAND_NOMADIC: "[ROOT.Char.Custom2('InsultAdjective', SCOPE.sC('peasant_leader'))] [ROOT.Char.GetTitledFirstName]"
  FACTION_DEMAND_NOMADIC_DESC: "Už se nebudeme sklánět pod jhem tvého útlaku! My, hrdí [peasant_leader.GetCulture.GetCollectiveNoun] s vládou typu [GetGovernment( 'nomad_government' ).GetName], jsme se narodili, abychom se svobodně toulali pod tímto nekonečným nebem.\n\n[peasant_leader.GetFaith.WarGodName] vede naše jezdce, a tak se vymaníme z tvé žalostné nadvlády a znovu zaujmeme své místo na širé stepi!"
  FACTION_DEMAND_NOMADIC_ACCEPT_GRANT_INDEPENDENCE: "Dobrá! V mém panství není místo pro vaše špinavá stáda."
@@ -393,7 +393,7 @@
  escalated_peasant_faction: "Vyhrocená selská frakce"
  escalated_peasant_faction_desc: "[Concept('escalated_peasant_faction','Vyhrocená selská frakce')|E] chce osvobození od nespravedlivé vlády a usiluje o nezávislost na svém lenním pánovi."
  escalated_peasant_faction_short_effect_desc: "Usiluje o nezávislost na svém [Concept('liege','lenním pánovi')|E]"
- county_and_leader_join_faction_against_top_liege: "Všechno [Concept('counties','hrabství')|E] se připojí k [Concept('escalated_peasant_faction','vyhrocené selské frakci')|E] proti [defender.GetTopLiege.GetName]" # todo: CONCEPT CASE
+ county_and_leader_join_faction_against_top_liege: "Všechna [Concept('counties','hrabství')|E] se připojí k [Concept('escalated_peasant_faction','vyhrocené selské frakci')|E] proti [defender.GetTopLiege.Custom('CZ_Name_G')]"
  peasant_leader_army_name: "[ROOT.Char.GetFirstName]: [ROOT.Char.Custom('GetTurbanRebellionColor')|U] [ROOT.Char.Custom('RegionalPeasantHeadgearPlural')|U]"
  peasant_leader_title_name: "Povstání: [attacker.Custom('GetTurbanRebellionColor')|U] [attacker.Custom('RegionalPeasantHeadgearPlural')|U]"
  peasant_troops_name: "Domobrana: [ROOT.Char.GetCurrentLocation.GetName]"

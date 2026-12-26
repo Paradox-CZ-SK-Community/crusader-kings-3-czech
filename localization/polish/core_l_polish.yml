@@ -123,7 +123,7 @@
  CHARACTER_HOSTAGE_TOOLTIP: "#T [Concept('hostage','Rukojmí')|E]#!\n[Character.GetUINameNotMe] je nyní [Concept('hostage','rukojmí')|E]; [Concept('warden','strážce')|E]: [TARGET_CHARACTER.GetShortUIName], [Concept('home_court','domovský dvůr')|E]: [TARGET_CHARACTER_2.GetShortUIName]"
  CHARACTER_INCAPABLE_TOOLTIP: "#T Neschopnost#!\n[Character.GetUINameNotMe] má vlastnost [GetTrait('incapable').GetName( Character.Self )] a nemůže jednat samostatně"
  CHARACTER_PUPPET_TOOLTIP: "#T Loutka#!\n[Character.GetUINameNotMe] je tvoje [Concept('puppet','loutka')|E]"
- CHARACTER_TRAVELING_TOOLTIP: "#T Na cestě#!\n[Concept('traveling','Cestování')|E] směrem [CZPrepK(Character.GetTravelPlan.GetData.GetNextDestination.GetProvince.GetNameNoTooltip)] [CZProvName(Character.GetTravelPlan.GetData.GetNextDestination.GetProvince,'D')] [SelectLocalization(Character.GetTravelPlan.GetData.GetActivity.IsValid, 'CHARACTER_TRAVELING_ACTIVITY_TOOLTIP_ADDITION', '')]" # todo: CONCEPT CASE
+ CHARACTER_TRAVELING_TOOLTIP: "#T Na cestě#!\nNa [Concept('traveling','cestě')|E] směrem [CZPrepK(Character.GetTravelPlan.GetData.GetNextDestination.GetProvince.GetNameNoTooltip)] [CZProvName(Character.GetTravelPlan.GetData.GetNextDestination.GetProvince,'D')] [SelectLocalization(Character.GetTravelPlan.GetData.GetActivity.IsValid, 'CHARACTER_TRAVELING_ACTIVITY_TOOLTIP_ADDITION', '')]"
  CHARACTER_AWAY_TOOLTIP: "#T Mimo domov#!\n[SelectLocalization( Or( Character.IsCommandingArmy, Character.IsKnightInArmy ), 'CHARACTER_AWAY_DETAIL_ARMY_TOOLTIP', 'CHARACTER_AWAY_DETAIL_GENERIC_TOOLTIP' )]"
  CHARACTER_AWAY_DETAIL_ARMY_TOOLTIP: "[SelectLocalization( Character.IsCommandingArmy, 'CHARACTER_AWAY_DETAIL_COMMANDING_ARMY', 'CHARACTER_AWAY_DETAIL_KNIGHT_IN_ARMY' )]; poloha: [SelectLocalization( Character.IsCommandingArmy, Character.GetCommandingArmy.GetLocation.GetName, Character.GetKnightArmy.GetLocation.GetName )]"
  CHARACTER_AWAY_DETAIL_GENERIC_TOOLTIP: "Aktuální poloha: [Character.GetCurrentLocation.GetName]"
@@ -140,12 +140,12 @@
  CHARACTER_INTERACTION_NO_TARGET_SELECTED: "@warning_icon! #X Nebyl vybrán žádný cíl#! "
  CHARACTER_OTHER_PLAYER_TOOLTIP: "Tuto postavu ovládá [Character.PlayerName]."
  BASE_COLON: "Základ: $VALUE|V0$"
- BASE_GOLD: "Základ [Concept('gold_i','@gold_icon!')|E]" # todo: CONCEPT CASE
- BASE_PIETY: "Základ [Concept('piety_i','[GetLocalPlayerPietyTextIcon]')|E]" # todo: CONCEPT CASE
- BASE_PRESTIGE: "Základ [Concept('prestige_i','@prestige_icon!')|E]" # todo: CONCEPT CASE
- BASE_INFLUENCE: "Základ [Concept('influence_i','@influence_icon!')|E]" # todo: CONCEPT CASE
- BASE_TREASURY: "Základ [Concept('treasury_i','@treasury_icon!')|E]" # todo: CONCEPT CASE
- BASE_MERIT: "Základ [Concept('merit_i','@merit_icon!')|E]" # todo: CONCEPT CASE
+ BASE_GOLD: "Základ [gold_i|E]"
+ BASE_PIETY: "Základ [piety_i|E]"
+ BASE_PRESTIGE: "Základ [prestige_i|E]"
+ BASE_INFLUENCE: "Základ [influence_i|E]"
+ BASE_TREASURY: "Základ [treasury_i|E]"
+ BASE_MERIT: "Základ [merit_i|E]"
  BASE_TIME: "Základ @time_icon!"
  VALUE_COLON: "$KEY$: $VALUE|V0$"
  VALUE_COLON_POSITIVE_DIFF: "$KEY$: $VALUE|+=0$"
@@ -229,8 +229,8 @@
  CHARACTER_WIFE_PLURAL: "manželky"
  CHARACTER_HUSBAND_PLURAL: "manželé"
  CHARACTER_SPOUSE_PLURAL: "choti"
- CHARACTER_CONCUBINE_MALE: "Konkubín" # todo: CONCEPT CASE
- CHARACTER_CONCUBINE_FEMALE: "Konkubína" # todo: CONCEPT CASE
+ CHARACTER_CONCUBINE_MALE: "$game_concept_concubine_male$"
+ CHARACTER_CONCUBINE_FEMALE: "$game_concept_concubine_female$"
  CHARACTER_MOTHER: "matka"
  CHARACTER_FATHER: "otec"
  VASSAL_TO: "[Concept('vassal','Vazalem')|E] vůči $LIEGE$"
@@ -293,7 +293,7 @@
  SORT_INCOME: "Příjem"
  SORT_HEALTH: "Zdraví"
  SORT_ACCEPTANCE: "Přijetí"
- TT_CURRENT_GOLD: "[Concept('gold_i','@gold_icon!')|E] #high [GetPlayer.GetGold|1]#!" # todo: CONCEPT CASE
+ TT_CURRENT_GOLD: "[gold_i|E] #high [GetPlayer.GetGold|1]#!"
  TT_CURRENT_BALANCE: "#high [GetPlayerBalance|=+1]#!/měsíc"
  CURRENT_BALANCE_TOOLTIP: "#T Tvé [gold_i][Concept('gold','zlato')|E]#!\n[GetPlayer.GetBalanceBreakdown]"
  FULL_BALANCE_INFO: "Měsíční bilance: [gold_i]$BALANCE|=+1$\n\n$INCOME_DESC$\n$EXPENSE_DESC$"
@@ -635,8 +635,8 @@
  SISTER_WIFE: "Sestra-manželka"
  BROTHER_IN_LAW: "Švagr"
  SISTER_IN_LAW: "Švagrová"
- RELATION_CONCUBINE_MAN: "Konkubín" # todo: CONCEPT CASE
- RELATION_CONCUBINE_WOMAN: "Konkubína" # todo: CONCEPT CASE
+ RELATION_CONCUBINE_MAN: "$game_concept_concubine_male$"
+ RELATION_CONCUBINE_WOMAN: "$game_concept_concubine_female$"
  PLAYER_HEIR_RELATION: "[Concept('player_heir','Hráčský dědic')|E]"
  DIARCH_RELATION: "[CHARACTER.GetDiarchTitle]"
  UNCLE: "Strýc"
@@ -961,7 +961,7 @@
  FOLLOWER_PLURAL: "[Concept('followers','Družiníci')|E]"
  ASSOCIATE: "[Concept('associate','Společník')|E]"
  ASSOCIATE_PLURAL: "[Concept('associates','Společníci')|E]"
- ADVENTURER: "[SelectLocalization( ROOT.Char.GetGovernment.IsValid(), 'GOVERNMENT_ADJECTIVE_ICON_ADVENTURER', '' )] [ROOT.Char.Custom('GetAdventurerType')] [Concept('camp','Tábor')|E]" # todo: CONCEPT CASE
+ ADVENTURER: "[SelectLocalization( ROOT.Char.GetGovernment.IsValid(), 'GOVERNMENT_ADJECTIVE_ICON_ADVENTURER', '' )] [ROOT.Char.Custom('GetAdventurerType')] [Concept('camp','tábor')|E]"
  TASK_CONTRACT: "[Concept('task_contract','Zakázka')|E]"
  TASK_CONTRACT_PLURAL: "[Concept('task_contracts','Zakázky')|E]"
  TASK_CONTRACT_POSSESSIVE: "[Concept('task_contract_possessive','Zakázky')|E]"
@@ -1016,7 +1016,7 @@
  secrecy.scheme_owner.learning: "Tvoje [Concept('learning','učenost')|E]"
  secrecy.scheme_owner.prowess: "Tvoje [Concept('prowess','udatnost')|E]"
  realm_chart_perk_same_realm_secrecy: "$realm_charts_perk_name$"
- secrecy.scheme_owner.spymaster.disrupt_schemes: "[Concept('spymaster','Špehmistr')|E]: [Concept('disrupt_schemes','$task_disrupt_schemes$')|E]" # todo: CONCEPT CASE
+ secrecy.scheme_owner.spymaster.disrupt_schemes: "[Concept('spymaster','Špehmistr')|EU]: [Concept('disrupt_schemes','$task_disrupt_schemes$')|E]"
  secrecy.own_court: "[Concept('scheme_target','Cíl intriky')|E] ve tvém [owner.Custom('CZ_GetCourtConcept_L')]"
  tooltipped_camp_purpose_wanderers: "[GetLaw('camp_purpose_wanderers').GetName]"
  tooltipped_camp_purpose_mercenaries: "[GetLaw('camp_purpose_mercenaries').GetName]"

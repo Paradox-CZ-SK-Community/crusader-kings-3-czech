@@ -51,7 +51,7 @@
  CV_REALM_TYPE_LANDED: "[Character.GetGovernment.GetAdjective] [Character.GetPrimaryTitle.GetRankConcept]"
  CV_REALM_TYPE_HOLY_ORDER: "[SelectLocalization( ROOT.Char.GetGovernment.IsValid(), 'GOVERNMENT_ADJECTIVE_ICON', '' )] ([ROOT.Char.GetFaith.GetAdjective])"
  CV_REALM_TYPE_MERCENARY: "[SelectLocalization( ROOT.Char.GetGovernment.IsValid(), 'GOVERNMENT_ADJECTIVE_ICON', '' )]"
- CV_REALM_TYPE_HOF: "[SelectLocalization( ROOT.Char.GetGovernment.IsValid(), 'GOVERNMENT_ADJECTIVE_ICON', '' )] [Concept('vassal','Vazal')|E] ([Concept('head_of_faith','hlava víry')|E])" # todo: CONCEPT CASE
+ CV_REALM_TYPE_HOF: "[SelectLocalization( ROOT.Char.GetGovernment.IsValid(), 'GOVERNMENT_ADJECTIVE_ICON', '' )] [Concept('vassal','Vazal')|EU] ([Concept('head_of_faith','hlava víry')|E])"
  CV_REALM_TYPE_HOF_LANDED: "[SelectLocalization( ROOT.Char.GetGovernment.IsValid(), 'GOVERNMENT_ADJECTIVE_ICON', '' )] ([Concept('head_of_faith','hlava víry')|E])"
  CV_CIVIL_WAR_FACTION: "[Concept('faction','Frakce')|E] v [Concept('civil_war','občanské válce')|E]"
  CV_DIPLOMACY: "Diplomacie"
@@ -107,7 +107,7 @@
  VICTIMS_LABEL: "Oběti"
  DISCIPLE_LABEL: "Učedníci #weak ([GetDataModelSize( CharacterWindow.GetRelationsOfType( GetRelation( 'disciple' ) ) )]/[Character.MakeScope().ScriptValue('disciples_limit_value')])#!"
  ELDER_LABEL: "Starší"
- CV_SECRETS_HEADER: "[CharacterWindow.GetCharacter.GetNamePossessiveOrMy|U] [Concept('secrets','Tajemství')|E]" # todo: CONCEPT CASE
+ CV_SECRETS_HEADER: "[Concept('secrets',Select_CString(CharacterWindow.GetCharacter.IsLocalPlayer,'Má tajemství','Tajemství'))|EU][AddTextIf(Not(CharacterWindow.GetCharacter.IsLocalPlayer),ConcatIfNeitherEmpty(' ',CharacterWindow.GetCharacter.Custom('CZ_Name_G')))]"
  CV_KNOWN_SECRETS_HEADER: "[Concept('secrets','Tajemství')|E], která zná [CharacterWindow.GetCharacter.GetNameOrMe]"
  CV_HOOKS_HEADER: "Tvé [Concept('hooks','páky')|E]"
  CV_HOOKS_ON_CHARACTER_HEADER: "Tvé [Concept('hooks','páky')|E] na [CharacterWindow.GetCharacter.GetNameOrMe]"

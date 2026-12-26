@@ -131,7 +131,7 @@
  sway_ruler_to_my_rite_interaction_prelate_reach_tt: "Ty i [recipient.GetShortUIName] držíte [Concept('clerical_region','církevní oblast')|E] a máš [Concept('piety_level','úroveň oddanosti')|E] [GetPietyLevelName('(int32)3')] nebo vyšší"
  sway_ruler_to_my_rite_interaction_liege_reach_tt: "[recipient.GetShortUIName|U] [Select_CString(recipient.IsLocalPlayer,'jsi','je')|l] tvým [Concept('liege','lenním pánem')|E] či vyšším vládcem a máš [Concept('piety_level','úroveň oddanosti')|E] [GetPietyLevelName('(int32)4')] nebo vyšší"
  PAM_SWAY_TO_RITE_ENDOWMENT_OPTION: "Zaplatit z [treasury_i][Concept('treasury','pokladnice')|E]"
- PAM_SWAY_TO_RITE_DISPUTATION_OPTION: "Vynaložit další [Concept('piety_i','[GetLocalPlayerPietyTextIcon]')|E][Concept('piety','zbožnost')|E]" # todo: CONCEPT CASE
+ PAM_SWAY_TO_RITE_DISPUTATION_OPTION: "Vynaložit další [piety_i|E][Concept('piety','zbožnost')|E]"
  PAM_SWAY_TO_RITE_DISPUTATION_REQUIRES_SCHOLAR: "Vyžaduje [Concept('trait','rys')|E] [GetTrait('lifestyle_scholar').GetName( GetPlayer )] na úrovni $trait_lifestyle_scholar_3$ nebo vyšší"
  PAM_SWAY_TO_RITE_PLEDGE_FAVOR_OPTION: "Nabídnout @hook_on_me_icon![Concept('hook','páku')|E]"
  action_can_sway_ruler_to_rite: "@sway_to_rite_icon!Můžeš přesvědčit vládce k přijetí svého ritu"
@@ -170,7 +170,7 @@
  action_can_sway_prelate_to_rite_desc: "[recipient.GetShortUIName|U] [Select_CString(recipient.IsLocalPlayer,'spravuješ','spravuje')|l] [Concept('clerical_region','církevní oblast')|E] sousedící s tvou, ale [Select_CString(recipient.IsLocalPlayer,'vyznáváš','vyznává')|l] ritus [recipient.GetRite.GetNameNoTooltip]. Můžeš požádat o přijetí ritu [actor.GetRite.GetNameNoTooltip].$action_can_sway_prelate_to_rite_help_desc$\n\n[recipient.GetPlayerInteractionTooltip('sway_ruler_to_my_rite_interaction')]"
  action_can_sway_prelate_to_rite_combined_group_description: "Ostatní [Concept('archbishops','arcibiskupové')|E], jejichž [Concept('clerical_region','církevní oblast')|E] sousedí s tvou, vyznávají jiný [Concept('rite','ritus')|E] a můžeš je požádat o přijetí svého.$action_can_sway_prelate_to_rite_help_desc$"
  action_can_sway_prelate_to_rite_click: "#I Kliknutím použij $sway_ruler_to_my_rite_interaction$#!"
- action_can_sway_prelate_to_rite_help_desc: "\n\n#help Jiný [Concept('archbishop','arcibiskup')|E], který přijme tvůj [Concept('rite','ritus')|E], jej pak může šířit ve vlastních [Concept('clerical_region','církevní oblasti')|E].#!" # todo: CONCEPT CASE
+ action_can_sway_prelate_to_rite_help_desc: "\n\n#help Jiný [Concept('archbishop','arcibiskup')|E], který přijme tvůj [Concept('rite','ritus')|E], jej pak může šířit ve vlastní [Concept('clerical_region','církevní oblasti')|E].#!"
  action_sway_prelate_to_rite_unlikely: "@sway_to_rite_icon!Arcibiskupové, které zatím nemůžeš požádat"
  action_sway_prelate_to_rite_unlikely_combined_group_label: "@sway_to_rite_icon!Arcibiskupy zatím nelze požádat"
  action_sway_prelate_to_rite_unlikely_combined_group_name: "$action_sway_prelate_to_rite_unlikely$"
@@ -621,7 +621,7 @@
  make_external_ruler_puppet_as_diarch_tt: "Jsi [Concept('diarch','diarchou')|E] pro [recipient.Custom('CZ_ShortUIName_A')] v [Concept('entrenched_regency','zakotveném regentství')|E]"
  make_external_ruler_puppet_as_hof_tt: "Jsi [Concept('head_of_faith','hlavou víry')|E], [Concept('challenger_hof','konkurenční hlavou víry')|E] nebo [Concept('head_of_rite','hlavou ritu')|E] pro [recipient.Custom('CZ_ShortUIName_A')]"
  make_external_ruler_puppet_as_gg_leader_tt: "Vedeš stranu [Concept('guelph','guelfů')|E] nebo [Concept('ghibelline','ghibellínů')|E], ke které [recipient.GetShortUIName] patří" # todo: NEW TRANSLATION
- make_external_ruler_puppet_as_merchant_creditor_tt: "Jsi [Concept('merchant','obchodníkem')|E] s [Concept('company_purpose','účelem společnosti')|E] [GetLaw('company_purpose_creditor').GetName] a máš na [recipient.GetShortUIName] [Concept('hooked','zavázaného')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ make_external_ruler_puppet_as_merchant_creditor_tt: "Jsi [Concept('merchant','kupcem')|E] se [Concept('company_purpose','zaměřením společnosti')|E] [GetLaw('company_purpose_creditor').GetName] a [recipient.GetShortUIName] je ti [Concept('hooked',Select_CString(recipient.IsFemale,'zavázána','zavázán'))|E]" # todo: NEW TRANSLATION
  fire_puppet_interaction: "Propustit loutku"
  fire_puppet_interaction_desc: "Ukončit vztah [Concept('puppet','loutky')|E] s [recipient.Custom('CZ_ShortUIName_I')]"
  fire_puppet_interaction_notification: "[recipient.GetShortUINameNoTooltip|U] už [Select_CString(recipient.IsLocalPlayer,'nejsi','není')|l] tvou [Concept('puppet','loutkou')|E]"
@@ -1429,7 +1429,7 @@
  pam_interactions_events.0090.a: "[actor.GetFaith.HighGodName|U] nám udělil nového panovníka s titulem [recipient.GetTitleAsNameNoTooltip|l]."
  pam_interactions_events.0090.a.flavor: "A ve své moudrosti... učinil [recipient.Custom('CZ_FirstNameNoTooltip_A')] [recipient.Custom('CZ_TitleAsNameNoTooltip_I')|l] s velkým dluhem vůči mně."
  has_valid_exclave_duchy_tt: "[Concept('duchies','Vévodství')|EU], která budou přidána ke [Concept('kingdom','království')|E] pod vládou [recipient.Custom('CZ_ShortUIName_G')], musejí sousedit s každým vévodstvím, které se jeho vytvořením stane exklávou [Concept('de_jure','de iure')|E]: vévodstvím bez hlavního sídla, které už nebude sousedit s ostatními vévodstvími svého království."
- create_custom_kingdom_de_jure_changes_interaction: "Všechna [Concept('held','držená')|E] nebo [Concept('completely_controlled','zcela ovládaná')|E] [Concept('duchies','vévodství')|E] tvoří území [Concept('de_jure','de iure')|E] nové [Concept('kingdom','království')|E]" # todo: CONCEPT CASE
+ create_custom_kingdom_de_jure_changes_interaction: "Všechna [Concept('held','držená')|E] nebo [Concept('completely_controlled','zcela ovládaná')|E] [Concept('duchies','vévodství')|E] tvoří území [Concept('de_jure','de iure')|E] nové [Concept('kingdom','království')|E]"
  RECIPIENT_CLAIMS_TARGET: "[recipient.GetShortUIName|U] [Select_CString(recipient.IsLocalPlayer,'máš','má')|l] nárok na [target.Custom('CZ_LandedName_A')]: $VALUE|=+0$"
  recipient_liege_is_emperor_or_none_tt: "[recipient.GetShortUIName|U] [Select_CString(recipient.IsLocalPlayer,'musíš','musí')|l] být nezávislým vládcem nebo být pod [Concept('liege','lenním pánem')|E] alespoň na [Concept('title_tier','úrovni titulu')|E] [Concept('emperor','císaře')|E]"
  recipient_liege_is_two_tiers_higher_or_none_tt: "[recipient.GetShortUIName|U] [Select_CString(recipient.IsLocalPlayer,'musíš','musí')|l] být nezávislým vládcem nebo alespoň o dvě [Concept('ranks','hodnosti')|E] níže než [recipient.GetLiege.GetName]"
@@ -1574,7 +1574,7 @@
  pam_interactions_events.0096.a: "Kéž se toto skutečně ukáže být souladným svazkem."
  any_available_title_same_tier_or_higher_tt: "Některý [Concept('titles','titul')|E] pod vládou [recipient.Custom('CZ_ShortUIName_G')] má titul [Concept('liege','lenního pána')|E] [Concept('de_jure','de iure')|E] bez [Concept('holder','držitele')|E] a nižší než [Concept('title_tier','úroveň titulu')|E] [Concept('hegemony','hegemonie')|E]"
  pam_clergy_legitimize_bastard_interaction: "Legitimizovat levobočka #weak (Duchovenstvo)#!"
- pam_clergy_legitimize_bastard_interaction_desc: "Prohlásit [recipient.Custom('CZ_ShortUINameNoTooltip_A')] za legitimního levobočka (legitimizovaného levobočka), jak si přeje [recipient.GetFaith.HighGodName]\n\n#weak Je to dostupné, protože patříš mezi [Concept('clergy','duchovenstvo')|E] a jde o [Concept('bastard','levobočka')|E] tvé [Concept('faith','víry')|E]#!" # todo: CONCEPT CASE
+ pam_clergy_legitimize_bastard_interaction_desc: "Prohlásit [recipient.Custom('CZ_ShortUINameNoTooltip_A')] za [Concept('legitimized_bastard','legitimizovaného levobočka')|E] — nechť to [recipient.GetFaith.HighGodName] uzná\n\n#weak Je to dostupné, protože jsi členem [Concept('clergy','duchovenstva')|E] a jde o [Concept('bastard','levobočka')|E] tvé [Concept('faith','víry')|E]#!"
  pam_clergy_legitimize_bastard_interaction_notification: "Levoboček legitimizován"
  pam_clergy_legitimize_bastard_archbishop_range_tt: "[recipient.GetShortUIName|U] [Select_CString(recipient.IsLocalPlayer,'musíš','musí')|l] být ve stejném [Concept('realm','panství')|E] jako ty nebo sídlit v tvé [Concept('clerical_region','církevní oblasti')|E]"
  pam_clergy_legitimize_bastard_realm_range_tt: "[recipient.GetShortUIName|U] [Select_CString(recipient.IsLocalPlayer,'musíš','musí')|l] být ve stejném [Concept('realm','panství')|E] jako ty"

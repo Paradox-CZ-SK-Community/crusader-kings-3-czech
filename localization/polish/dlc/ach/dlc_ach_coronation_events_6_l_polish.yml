@@ -21,7 +21,7 @@
  harm_confederation_candidate_vote_tt: "[confederation_heir.GetShortUIName]: [Concept('candidate_score','skóre kandidáta')|E] v zákoně [GetLaw('confederation_elective_succession_law').GetName] se na #high 10 let#! sníží o #N 20#!"
  confederation_harm_candidacy_tt: "Očernění během [Concept('coronation','korunovace')|E]: $VALUE|=+0$"
  confederation_house_promoted_tt: "Politikaření [Concept('house','rodu')|E] během [Concept('coronation','korunovace')|E]: $VALUE|=+0$"
- house_confederation_vote_bonus_tt: "Členové tvého [Concept('house','rodu')|E] získají na #high 10 let#! #P 20#! [Concept('candidate_score','skóre kandidáta')|E] v zákoně [GetLaw('confederation_elective_succession_law').GetName]"
+ house_confederation_vote_bonus_tt: "Členové tvého [Concept('house','rodu')|E] získají na #high 10 let#! #P 20#! [candidate_score_i][Concept('candidate_score','skóre kandidáta')|E] v zákoně [GetLaw('confederation_elective_succession_law').GetName]"
  custom.house_members_beneath_host: "Každý člen tvého [Concept('house','rodu')|E] [CZPrepV(host.GetPrimaryTitle.GetNameNoTooltip)] [host.GetPrimaryTitle.Custom('CZ_LandedName_L')]"
  coronation_events.6001.t: "Naše hlasy napříč věky"
  coronation_events.6001.desc: "#EMP „První mezi náčelníky! [ROOT.Char.GetTitleAsName] z posvátné přísahy a vůle kmenů!“#!\n\n[loyal_vassal.GetTitledFirstName] máchne mečem mým směrem, druhou ruku na srdci. Pak umlkne a pronese vážný slib.\n\n„V [loyal_vassal.GetPrimaryTitle.GetBaseNameNoTier] neuznáváme [old_de_jure.GetBaseName]. Milujeme [ROOT.Char.GetPrimaryTitle.GetDefinitiveName] a můj lid přísahá, že jej bude ctít navždy! #EMP Navždy!#!“"
@@ -46,7 +46,7 @@
  coronation_vote_log_2_title: "Získány dva hlasy Konfederace"
  coronation_vote_log_2: "Politikaření [root_scope.GetShortUIName] vyneslo na #high 10 let#! #P 2#! [Concept('vote_strength','síly hlasu')|E] v zákoně [GetLaw('confederation_elective_succession_law').GetName]"
  coronation_house_candidates_log_title: "Kandidáti rodu usilují o nástupnictví"
- coronation_house_candidates_log: "[Concept('house','Rod')|E] [root_scope.GetHouse.GetName] všechny ohromil a jeho potomci získávají na #high 10 let#! #P 20#! [Concept('candidate_score','skóre kandidáta')|E] v zákoně [GetLaw('confederation_elective_succession_law').GetName]"
+ coronation_house_candidates_log: "[Concept('house','Rod')|EU] [root_scope.GetHouse.GetName] všechny ohromil a jeho potomci získávají na #high 10 let#! #P 20#! [candidate_score_i][Concept('candidate_score','skóre kandidáta')|E] v zákoně [GetLaw('confederation_elective_succession_law').GetName]"
  admires_regal_kingdoms: "Obdiv královské nádhery"
  admires_regal_kingdoms_desc: "Ideály Konfederace u této postavy vyvolávají jen protáčení očí. Při zmínce o pompě a okázalých obřadech se jí však oči zasněně rozzáří."
  confederation_king_accepts_promise_tt: "[host.GetTitledFirstName] přijme tvůj slib"
@@ -67,9 +67,9 @@
  coronation_events.6011.c: "„Bojuj se mnou, nejstatečnější duše [loyal_vassal.GetCulture.GetName] kultury!“"
  coronation_events.6011.d_house: "„Rod [ROOT.Char.GetHouse.GetName|U] brání toto panství.“"
  coronation_events.6011.d: "„Odpočívej. Bdít je má povinnost jako [ROOT.Char.GetTitleAsNameNoTooltip].“"
- mass_mob_pros_tt: "V každém [Concept('county','hrabství')|E] v [Concept('domain','doméně')|E] [supporter.Custom('CZ_ShortUIName_G')] se [Concept('prosperity','prosperita')|E] sníží o #N [supporter.MakeScope.Var('mass_mobilitization_prosperity_value').GetValue|0]#!" # todo: NEW TRANSLATION
+ mass_mob_pros_tt: "V každém [Concept('county','hrabství')|E] v [Concept('domain','doméně')|E] [supporter.Custom('CZ_ShortUIName_G')] se [Concept('prosperity','prosperita')|E] sníží o #N [supporter.MakeScope.Var('mass_mobilitization_prosperity_value').GetValue|0]#!"
  mass_mob_fertility_tt: "Každé [Concept('county','hrabství')|E] v [Concept('domain','doméně')|E], kterou drží [supporter.GetShortUIName], má [Concept('county_fertility','úrodnost hrabství')|E] sníženou o #N [supporter.MakeScope.Var('mass_mobilitization_fertility_value').GetValue|0]#!"
- mass_mob_pros_progress_tt: "V každém [Concept('county','hrabství')|E] v [Concept('domain','doméně')|E] [supporter.Custom('CZ_ShortUIName_G')] se [Concept('prosperity_growth','růst prosperity')|E] sníží o #N [supporter.MakeScope.Var('mass_mobilitization_prosperity_progress_value').GetValue|0]#!" # todo: NEW TRANSLATION
+ mass_mob_pros_progress_tt: "V každém [Concept('county','hrabství')|E] v [Concept('domain','doméně')|E] [supporter.Custom('CZ_ShortUIName_G')] se [Concept('prosperity_growth','růst prosperity')|E] sníží o #N [supporter.MakeScope.Var('mass_mobilitization_prosperity_progress_value').GetValue|0]#!"
  coronation_mobilized_army_name: "Velká hotovost [host.GetTitleAsNameNoTooltip]"
  coronation_supporter_declare_war_tt: "[supporter.GetShortUIName] zahájí válku proti [foe.GetShortUIName] o [title_claim_1.Custom('CZ_LandedName_A')]"
  coronation_supporter_declare_war_no_title_tt: "[supporter.GetShortUIName] zahájí válku proti [foe.GetShortUIName]"
@@ -404,7 +404,7 @@
  coronation_piety_harmed_by_sinful_traits: "#weak [Concept('piety','Zbožnost')|E] snížena kvůli hříšným, opovrhovaným nebo zločinným [Concept('traits','rysům')|E]#!"
  coronation_piety_improved_by_piety_level: "#weak [Concept('piety','Zbožnost')|E] zvýšena díky [Concept('piety_level','úrovni oddanosti')|E]#!"
  coronation_piety_harmed_by_piety_level: "#weak [Concept('piety','Zbožnost')|E] snížena kvůli [Concept('piety_level','úrovni oddanosti')|E]#!"
- coronation_piety_improved_by_anointment: "#weak [Concept('piety','zbožnost')|E] zvýšena díky #high Pomazání#! při [Concept('coronation','korunovaci')|E]#!" # todo: NEW TRANSLATION
+ coronation_piety_improved_by_anointment: "#weak [Concept('piety','zbožnost')|E] zvýšena díky #high Pomazání#! při [Concept('coronation','korunovaci')|E]#!"
  coronation_prestige_improved_by_supporters: "#weak [Concept('prestige','Prestiž')|E] zvýšena díky [Concept('coronation_supporters','podporovatelům')|E]#!"
  coronation_prestige_harmed_by_detractors: "#weak [Concept('prestige','Prestiž')|E] snížena kvůli [Concept('coronation_detractors','odpůrcům')|E]#!"
  coronation_prestige_harmed_by_factions: "#weak [Concept('prestige','Prestiž')|E] snížena kvůli nepřátelským [Concept('factions','frakcím')|E]#!"
@@ -413,10 +413,10 @@
  coronation_prestige_improved_by_noble_traits: "#weak [Concept('prestige','Prestiž')|E] zvýšena díky vznešeným [Concept('traits','rysům')|E]#!"
  coronation_prestige_improved_by_legitimacy: "#weak [Concept('prestige','Prestiž')|E] zvýšena díky vysoké [Concept('legitimacy','legitimitě')|E]#!"
  coronation_legit_improved_by_peasant_leader: "#weak [Concept('legitimacy','Legitimita')|E] zvýšena díky rysu [GetTrait('peasant_leader').GetName(GetNullCharacter)] nebo [GetTrait('populist_leader').GetName(GetNullCharacter)]#!"
- coronation_legit_improved_by_popular_opinion: "#weak [Concept('legitimacy','legitimita')|E] zvýšena díky [Concept('popular_opinion','lidovému mínění')|E] v [location.GetCounty.Custom('CZ_LandedName_L')]#!" # todo: NEW TRANSLATION
- coronation_legit_improved_by_royal_chapel: "#weak [Concept('legitimacy','legitimita')|E] zvýšena díky $building_type_royal_chapel_1$ na daném místě#!" # todo: NEW TRANSLATION
+ coronation_legit_improved_by_popular_opinion: "#weak [Concept('legitimacy','legitimita')|E] zvýšena díky [Concept('popular_opinion','lidovému mínění')|E] v [location.GetCounty.Custom('CZ_LandedName_L')]#!"
+ coronation_legit_improved_by_royal_chapel: "#weak [Concept('legitimacy','legitimita')|E] zvýšena díky $building_type_royal_chapel_1$ na daném místě#!"
  coronation_legit_improved_by_anointment: "#weak [Concept('legitimacy','Legitimita')|E] zvýšena díky #high Pomazání#! při [Concept('coronation','korunovaci')|E]#!"
- coronation_legit_harmed_by_popular_opinion: "#weak [Concept('legitimacy','legitimita')|E] snížena kvůli [Concept('popular_opinion','lidovému mínění')|E] v [location.GetCounty.Custom('CZ_LandedName_L')]#!" # todo: NEW TRANSLATION
+ coronation_legit_harmed_by_popular_opinion: "#weak [Concept('legitimacy','legitimita')|E] snížena kvůli [Concept('popular_opinion','lidovému mínění')|E] v [location.GetCounty.Custom('CZ_LandedName_L')]#!"
  coronation_legit_harmed_by_county_control: "#weak [Concept('legitimacy','Legitimita')|E] snížena kvůli [Concept('county_control','kontrole hrabství')|E] [CZPrepV(location.GetCounty.GetNameNoTooltip)] [location.GetCounty.Custom('CZ_LandedName_L')]#!"
  coronation_legit_harmed_by_county_faction: "#weak [Concept('legitimacy','Legitimita')|E] snížena kvůli [Concept('faction','frakci')|E] [CZPrepV(location.GetCounty.GetNameNoTooltip)] [location.GetCounty.Custom('CZ_LandedName_L')]#!"
  coronation_legitimacy_harmed_by_tyranny: "#weak [Concept('legitimacy','Legitimita')|E] snížena kvůli [Concept('tyranny','tyranii')|E] při nedostatečné [Concept('dread','hrůze')|E]#!"

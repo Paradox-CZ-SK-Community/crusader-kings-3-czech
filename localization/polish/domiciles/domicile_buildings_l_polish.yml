@@ -6,8 +6,9 @@
  DOMICILE_BUILDING_COOLTIP_SLOT_EXTERNAL: "[DOMICILE_BUILDING_TYPE.GetDescAddNewline]#S Efekt:#!\n$EFFECTS$"
  DOMICILE_BUILDING_COOLTIP_SLOT_INTERNAL: "$DOMICILE_BUILDING_COOLTIP_SLOT_EXTERNAL$\n\n#S Vnitřní budovy:#!\n$LIST_INTERNAL_BUILDINGS$"
  DOMICILE_BUILDING_COOLTIP_COST: "#S Cena:\n#![GetCostString( DOMICILE_BUILDING_TYPE.GetBuildingCost( Character.Self ) )]"
- DOMICILE_BUILDING_COOLTIP_BUILD: "#T Postavit#! $DOMICILE_BUILDING_COOLTIP_NAME_AND_LEVEL$\n\n$DOMICILE_BUILDING_COOLTIP_SINGLE_BUILDING$\n\n$DOMICILE_BUILDING_COOLTIP_COST$\n\n#I Kliknutím zahájíš výstavbu#!"
- DOMICILE_BUILDING_COOLTIP_UPGRADE: "#T Vylepšit na#! $DOMICILE_BUILDING_COOLTIP_NAME_AND_LEVEL$\n\n$DOMICILE_BUILDING_COOLTIP_SINGLE_BUILDING$\n\n$DOMICILE_BUILDING_COOLTIP_COST$\n\n#I Kliknutím zahájíš výstavbu#!"
+ DOMICILE_BUILDING_COOLTIP_QUEUE: "#T Fronta#! $DOMICILE_BUILDING_COOLTIP_NAME_AND_LEVEL$$WARNINGS$\n$CONSTRUCTION_WILL_BE_QUEUED$\n\n$DOMICILE_BUILDING_COOLTIP_SINGLE_BUILDING$\n\n$DOMICILE_BUILDING_COOLTIP_COST$" # todo: NEW TRANSLATION
+ DOMICILE_BUILDING_COOLTIP_BUILD: "#T Postavit#! $DOMICILE_BUILDING_COOLTIP_NAME_AND_LEVEL$$WARNINGS$\n\n$DOMICILE_BUILDING_COOLTIP_SINGLE_BUILDING$\n\n$DOMICILE_BUILDING_COOLTIP_COST$\n\n#I Kliknutím zahájíš výstavbu#!" # todo: CHANGED (predtym: T Postavit ! $DOMICILE_BUILDING_COOLTIP_NAME_AND_LEVEL$\n\n$DOMICILE_BUILDING_COOLTIP_SINGLE_BUILDING$\n\n$DOMICILE_BUIL)
+ DOMICILE_BUILDING_COOLTIP_UPGRADE: "#T Vylepšit na#! $DOMICILE_BUILDING_COOLTIP_NAME_AND_LEVEL$$WARNINGS$\n\n$DOMICILE_BUILDING_COOLTIP_SINGLE_BUILDING$\n\n$DOMICILE_BUILDING_COOLTIP_COST$\n\n#I Kliknutím zahájíš výstavbu#!" # todo: CHANGED (predtym: T Vylepšit na ! $DOMICILE_BUILDING_COOLTIP_NAME_AND_LEVEL$\n\n$DOMICILE_BUILDING_COOLTIP_SINGLE_BUILDING$\n\n$DOMICILE_B)
  DOMICILE_TAX_VALUE: "@gold_icon! [OutlinerDomicileItem.GetGoldIncome|2]"
  estate_main_01_domicile_building: "Vila"
  estate_main_02_domicile_building: "Panské sídlo"
@@ -343,20 +344,20 @@
  feast_option_wine: "Výběr vín"
  feast_wine_none: "Bez vína"
  feast_wine_none_desc: "$EFFECT_LIST_BULLET$ [SelectLocalization( GetPlayer.GetGovernment.HasGovernmentFlag( 'government_has_merchant_company' ), 'feast_wine_none_expertise_desc', 'feast_wine_none_influence_desc' )]\n\n#weak Za víno a další nápoje nebude utraceno žádné další zlato.#!" # todo: CHANGED (predtym: $EFFECT_LIST_BULLET$ Žádný dodatečný zisk [Concept('influence','vlivu')|E]\n\n weak Za víno a další nápoje nebude utrace)
- feast_wine_none_influence_desc: "Žádný dodatečný zisk [Concept('influence','vliv')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- feast_wine_none_expertise_desc: "Žádná dodatečná $trade_category_alcohol$ [Concept('trade_expertise','obchodní zkušenost')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ feast_wine_none_influence_desc: "Žádný dodatečný zisk [Concept('influence','vlivu')|E]"
+ feast_wine_none_expertise_desc: "Žádná dodatečná $trade_category_alcohol$ [Concept('trade_expertise','obchodní odbornost')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  feast_wine_limited: "Omezený výběr vín"
  feast_wine_limited_desc: "#indent_newline:4 $EFFECT_LIST_BULLET$ [SelectLocalization( GetPlayer.GetGovernment.HasGovernmentFlag( 'government_has_merchant_company' ), 'feast_wine_limited_expertise_desc', 'feast_wine_limited_influence_desc' )]#!\n\n#weak Utrať malé množství zlata a nabídni trochu místního vína.#!" # todo: CHANGED (predtym: indent_newline:4 $EFFECT_LIST_BULLET$ Získej malé množství [Concept('influence','vlivu')|E] za každého účastníka !\n\n w)
- feast_wine_limited_influence_desc: "Za každého účastníka získáš malé množství [Concept('influence','vliv')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- feast_wine_limited_expertise_desc: "Získáš malé množství $trade_category_alcohol$ [Concept('trade_expertise','obchodní zkušenost')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ feast_wine_limited_influence_desc: "Za každého účastníka získáš malé množství [Concept('influence','vlivu')|E]"
+ feast_wine_limited_expertise_desc: "Získáš malé množství $trade_category_alcohol$ [Concept('trade_expertise','obchodní odbornost')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  feast_wine_normal: "Dostatečný výběr vín"
  feast_wine_normal_desc: "#indent_newline:4 $EFFECT_LIST_BULLET$ [SelectLocalization( GetPlayer.GetGovernment.HasGovernmentFlag( 'government_has_merchant_company' ), 'feast_wine_normal_expertise_desc', 'feast_wine_normal_influence_desc' )]#!\n\n#weak Nabídni širší výběr vín a exotických nápojů.#!" # todo: CHANGED (predtym: indent_newline:4 $EFFECT_LIST_BULLET$ Získej střední množství [Concept('influence','vlivu')|E] za každého účastníka !\n\)
- feast_wine_normal_influence_desc: "Za každého účastníka získáš střední množství [Concept('influence','vliv')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- feast_wine_normal_expertise_desc: "Získáš střední množství $trade_category_alcohol$ [Concept('trade_expertise','obchodní zkušenost')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ feast_wine_normal_influence_desc: "Za každého účastníka získáš střední množství [Concept('influence','vlivu')|E]"
+ feast_wine_normal_expertise_desc: "Získáš střední množství $trade_category_alcohol$ [Concept('trade_expertise','obchodní odbornost')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  feast_wine_extensive: "Bohatý výběr vín"
  feast_wine_extensive_desc: "#indent_newline:4 $EFFECT_LIST_BULLET$ [SelectLocalization( GetPlayer.GetGovernment.HasGovernmentFlag( 'government_has_merchant_company' ), 'feast_wine_extensive_expertise_desc', 'feast_wine_extensive_influence_desc' )]#!\n\n#weak K dispozici je obrovské množství vín všeho druhu, od místních odrůd až po ta dovážená z daleka!#!" # todo: CHANGED (predtym: indent_newline:4 $EFFECT_LIST_BULLET$ Získej značné množství [Concept('influence','vlivu')|E] za každého účastníka !\n\n)
- feast_wine_extensive_influence_desc: "Za každého účastníka získáš značné množství [Concept('influence','vliv')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- feast_wine_extensive_expertise_desc: "Získáš značné množství $trade_category_alcohol$ [Concept('trade_expertise','obchodní zkušenost')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ feast_wine_extensive_influence_desc: "Za každého účastníka získáš značné množství [Concept('influence','vlivu')|E]"
+ feast_wine_extensive_expertise_desc: "Získáš značné množství $trade_category_alcohol$ [Concept('trade_expertise','obchodní odbornost')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  wine_limited_reward_tt_title: "$final_reward_tt$"
  wine_limited_reward_tt: "Nabídka vína hosty uspokojila"
  wine_normal_reward_tt_title: "$final_reward_tt$"
@@ -654,11 +655,11 @@
  domicile_building_parameter_camp_infection_chance_buff_3: "[Concept('camp','Tábor')|E] získá #P dodatečnou střední#! odolnost vůči [Concept('epidemics','epidemiím')|E]"
  domicile_building_parameter_camp_infection_chance_buff_2: "[Concept('camp','Tábor')|E] získá #P dodatečnou střední#! odolnost vůči [Concept('epidemics','epidemiím')|E]"
  domicile_building_parameter_camp_infection_chance_buff_1: "[Concept('camp','Tábor')|E] získá #P vysokou#! odolnost vůči [Concept('epidemics','epidemiím')|E]"
- domicile_building_parameter_merchant_infection_chance_buff_5: "[Concept('company','Společnost')|E] získá #P dodatečnou velkou#! odolnost vůči [epidemics|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- domicile_building_parameter_merchant_infection_chance_buff_4: "[Concept('company','Společnost')|E] získá #P dodatečnou velkou#! odolnost vůči [epidemics|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- domicile_building_parameter_merchant_infection_chance_buff_3: "[Concept('company','Společnost')|E] získá #P dodatečnou střední#! odolnost vůči [epidemics|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- domicile_building_parameter_merchant_infection_chance_buff_2: "[Concept('company','Společnost')|E] získá #P dodatečnou střední#! odolnost vůči [epidemics|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- domicile_building_parameter_merchant_infection_chance_buff_1: "[Concept('company','Společnost')|E] získá #P střední#! odolnost vůči [epidemics|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ domicile_building_parameter_merchant_infection_chance_buff_5: "[Concept('company','Společnost')|E] získá #P dodatečnou velkou#! odolnost vůči [Concept('epidemics','epidemiím')|E]"
+ domicile_building_parameter_merchant_infection_chance_buff_4: "[Concept('company','Společnost')|E] získá #P dodatečnou velkou#! odolnost vůči [Concept('epidemics','epidemiím')|E]"
+ domicile_building_parameter_merchant_infection_chance_buff_3: "[Concept('company','Společnost')|E] získá #P dodatečnou střední#! odolnost vůči [Concept('epidemics','epidemiím')|E]"
+ domicile_building_parameter_merchant_infection_chance_buff_2: "[Concept('company','Společnost')|E] získá #P dodatečnou střední#! odolnost vůči [Concept('epidemics','epidemiím')|E]"
+ domicile_building_parameter_merchant_infection_chance_buff_1: "[Concept('company','Společnost')|E] získá #P střední#! odolnost vůči [Concept('epidemics','epidemiím')|E]"
  domicile_building_parameter_camp_enable_conversion: "Odemkne [Concept('interaction','interakci')|E] $ask_for_conversion_courtier_interaction$"
  domicile_building_parameter_camp_cheaper_cavalry_reinforcement: "Cena [Concept('interaction','interakce')|E] [Concept('reinforce_soldiers','doplnění vojáků')|E] pro jízdní pluky v @gold_icon! [Concept('gold','zlatě')|E]: #P -50%#!"
  domicile_building_parameter_estate_unlock_teach_governor_interaction: "Zpřístupní [Concept('scheme','intriku')|E] [GetScheme('teach_governor').GetTypeName]"

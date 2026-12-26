@@ -532,6 +532,7 @@
  pam_mend_great_schism_effect_tt: "Rity [roman_rite.GetName] a [byzantine_rite.GetName] spolu se všemi svými [Concept('rite_divergent','odlišnými')|E] [Concept('rites','rity')|E] budou začleněny do [CZFaithAdjDecline(mending_faith,'é')] [Concept('faith','víry')|E] [mending_faith.GetName]"
  pam_mend_great_schism_effect_tt_byz: "[CZFaithAdjDecline(byzantine_rite.GetFaith,'á')|U] [Concept('faith','víra')|E] se všemi svými [Concept('rite_divergent','odlišnými')|E] [Concept('rites','rity')|E] bude začleněna do [CZFaithAdjDecline(mending_faith,'é')] [Concept('faith','víry')|E], jejíž součástí se tyto rity stanou"
  pam_mend_great_schism_effect_tt_rom: "[CZFaithAdjDecline(roman_rite.GetFaith,'á')|U] [Concept('faith','víra')|E] se všemi svými [Concept('rite_divergent','odlišnými')|E] [Concept('rites','rity')|E] bude začleněna do [CZFaithAdjDecline(mending_faith,'é')] [Concept('faith','víry')|E], jejíž součástí se tyto rity stanou"
+ pam_cause_great_schism_decision_head_of_rite_title_tt: "[GetTitleByKey('k_papal_state').GetName] a [GetTitleByKey('k_orthodox').GetName] jsou v držení [rulers|E] různých [rites|E]" # todo: NEW TRANSLATION
  pam_unite_miaphysite_churches_decision: "Sjednotit miafyzitské církve"
  pam_unite_miaphysite_churches_decision_desc: "Ačkoli miafyzitské církve sdílejí stejné vyznání, již dlouhá staletí kráčejí oddělenými cestami a každou z nich vede vlastní nejvyšší duchovní představitel. Kdyby se jejich pastýři dokázali shodnout, úplnému sjednocení věřících by již nic nestálo v cestě."
  pam_unite_miaphysite_churches_decision_tooltip: "Sjednoť miafyzitské společenství začleněním všech jeho [Concept('rites','ritů')|E] pod [CZFaithAdjDecline(ROOT.Char.GetFaith,'ou')] [Concept('faith','víru')|E]"
@@ -719,6 +720,8 @@
  pam_antipope_clerical_gender_tt: "Pohlaví musí odpovídat [Concept('doctrine','doktríně')|E] určující pohlaví duchovenstva tvého [Concept('rite','ritu')|E]"
  declare_antipope_decision_toast_self: "Stal ses [Concept('challenger_hof','konkurenční hlavou víry')|E]"
  declare_antipope_decision_no_item_selected: ""
+ pam_declared_antipope_opinion: "Prohlásil vzdoropapeže" # todo: NEW TRANSLATION
+ pam_declared_me_antipope_opinion: "$pam_declared_antipope_opinion$"
  declare_yourself_antipope_decision: "Přijmout titul $anti_religious_head_name$"
  declare_yourself_antipope_decision_caliph: "Zpochybnit chalífovu autoritu"
  declare_yourself_antipope_decision_desc: "[ROOT.Char.GetFaith.GetReligiousHead.GetTitledFirstName|U] je vzdálenou a nehodnou osobou, která není připravena vést víru [ROOT.Char.GetFaith.GetName]. Přestože se ohání učeností, mnohé jemné pravdy [CZFaithAdjDecline(ROOT.Char.GetFaith,'ého')|l] učení [Select_CString(ROOT.Char.GetFaith.GetReligiousHead.IsFemale,'jí','mu')] prostě #EMP unikají#!.\n\nTo, co [Select_CString(ROOT.Char.GetFaith.GetReligiousHead.IsFemale,'ona','on')] nechápe, však #EMP já#! chápu..."
@@ -842,3 +845,15 @@
  pam_seize_capital_clerical_region_decision_confirm: "Převzít biskupský stolec"
  pam_seize_capital_clerical_region_decision_deposed_tt: "[pam_deposed_archbishop.GetShortUIName|U] [Select_CString(pam_deposed_archbishop.IsLocalPlayer,'přicházíš','přichází')] o svůj úřad"
  pam_seize_capital_clerical_region_decision_effect_tt: "Získáš [pam_seized_clerical_region.Custom('CZ_LandedName_A')]"
+ renounce_antipope_decision: "Zříci se: $anti_religious_head_name$" # todo: NEW TRANSLATION
+ renounce_antipope_decision_self: "Odvolat prohlášení o $anti_religious_head_name$" # todo: NEW TRANSLATION
+ renounce_antipope_decision_desc: "Je zřejmé, že [ROOT.Char.GetRite.HighGodName] neschválil vedení [ROOT.Char.GetSponsoredChallenger.Custom('CZ_TitledFirstName_G')], a každý den, kdy nadále podporuji [Select_CString(ROOT.Char.GetSponsoredChallenger.IsFemale,'její','jeho')] kázání, cítím, že všude činím příkoří [ROOT.Char.GetRite.GetAdherentNamePlural]...." # todo: NEW TRANSLATION
+ renounce_antipope_decision_desc_self: "[ROOT.Char.GetRite.HighGodName] ke mně již nepromlouvá a každý den, kdy nadále kážu, cítím, že všude činím příkoří [ROOT.Char.GetRite.GetAdherentNamePlural]..." # todo: NEW TRANSLATION
+ renounce_antipope_decision_desc_fallback: "Je zřejmé, že [ROOT.Char.GetRite.HighGodName] neschválil nového [ROOT.Char.GetRite.ReligiousHeadName], a každý den, kdy nadále podporuji taková kázání, cítím, že všude činím příkoří [ROOT.Char.GetRite.GetAdherentNamePlural]...." # todo: NEW TRANSLATION
+ renounce_antipope_decision_tooltip: "Přestaneš podporovat konkurenční [Concept('head_of_faith','hlavu víry')|E]" # todo: NEW TRANSLATION
+ renounce_antipope_decision_tooltip_self: "Odvoláš svůj nárok být konkurenční [Concept('head_of_faith','hlavou víry')|E]" # todo: NEW TRANSLATION
+ renounce_antipope_decision_confirm: "Odvolat své rozkolnictví" # todo: NEW TRANSLATION
+ pam_renounced_antipope_opinion: "Zřekl se vzdoropapeže" # todo: NEW TRANSLATION
+ renounce_antipope_toast_title: "Zřeknutí se $anti_religious_head_name$" # todo: NEW TRANSLATION
+ renounce_antipope_decision_valid_self_tt: "Jsi [challenger_hof|E]" # todo: NEW TRANSLATION
+ renounce_antipope_decision_valid_sponsor_tt: "Podporuješ [challenger_hof|E]" # todo: NEW TRANSLATION

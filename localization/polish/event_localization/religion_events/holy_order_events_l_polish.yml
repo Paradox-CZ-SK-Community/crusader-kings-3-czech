@@ -12,10 +12,10 @@
  holy_order.0001.desc_demand: "„Snad je v tom nějaká čest...“ bručí [Select_CString(recipient.IsFemale,'ona','on')], „zemřít při dobývání jakési cizí pohanské země. [Select_CString(recipient.IsFemale,'Myslela jsem, že zemřu','Myslel jsem, že zemřu')] v boji za panství [actor.GetPrimaryTitle.GetNameNoTier]...“\n\n[Select_CString(recipient.IsFemale,'ona','on')|U] nasedá na svého koně a ptá se: „Kam mám jet?“"
  holy_order.0001.desc: "„Tak tedy, [ROOT.Char.Custom('FormOfAddressForLiege')], kterému řádu mám sloužit s modlitbou v srdci a mečem v ruce?“"
  holy_order.0001.desc_relation: "„Můj meč už lační po prašivé kůži pohanů, [recipient.Custom2('RelationToMeShort', ROOT.Char)]! Ale kam mám vyrazit — kdo budou mí noví spolubojovníci?“"
- holy_order.0001.a: "Připojíš se k řádu [holy_order_1.GetName]."
- holy_order.0001.b: "Tvé místo je v řádu [holy_order_2.GetName]."
- holy_order.0001.c: "Daleko odsud. Ať už tě nevidím!"
- holy_order.0001.d: "Teď už jsi problémem pro [holy_order_4.GetName]."
+ holy_order.0001.a: "Připojíš se k řádu [holy_order_1.GetNameNoTooltip]."
+ holy_order.0001.b: "Tvé místo je v řádu [holy_order_2.GetNameNoTooltip]."
+ holy_order.0001.c: "Řád [holy_order_3.GetNameNoTooltip] tě přijme."
+ holy_order.0001.d: "Teď už jsi problémem pro [holy_order_4.GetNameNoTooltip]."
  holy_order.0001.e: "Udělal jsem chybu... Patříš sem!"
  holy_order.0001.toast_puppeteer: "[recipient.GetShortUIName] [Select_CString(recipient.IsLocalPlayer,Concatenate('jsi ',Select_CString(recipient.IsFemale,'přijala','přijal')),Select_CString(recipient.IsFemale,'přijala','přijal'))] výzvu [puppet_or_actor.Custom('CZ_ShortUIName_G')] ke vstupu do vojenského řádu"
  holy_order.0002.desc_angry: "Pronesením posvátných slov mě zavázala tvá vůle a nyní mě zavazuje také [ROOT.Char.GetFaith.HighGodName]."
@@ -28,8 +28,8 @@
  holy_order.0200.desc: "Vyslyšel jsem tvou prosbu o zlato a [order.GetName] odpoví na tvé volání."
  holy_order.0200.a: "[ROOT.Char.GetFaith.HighGodName] se na mě usmívá!"
  holy_order.0200.b: "Ale... Ale já ty peníze potřebuji!"
- holy_order.0202.second_time: "Znovu ti připomínám, že mému řádu dlužíš #bold [amount_owed|V0]#! zlata." # todo: CHANGED (predtym: Znovu ti připomínám, že mému řádu dlužíš bold [ROOT.Var('loan_amount_owed').GetValue|0] ! zlata.)
- holy_order.0202.opening: "Mému řádu dlužíš #bold [amount_owed|V0]#! zlata." # todo: CHANGED (predtym: Mému řádu dlužíš bold [ROOT.Var('loan_amount_owed').GetValue|0] ! zlata.)
+ holy_order.0202.second_time: "Znovu ti připomínám, že mému řádu dlužíš #bold [amount_owed|V0]#! zlata."
+ holy_order.0202.opening: "Mému řádu dlužíš #bold [amount_owed|V0]#! zlata."
  holy_order.0202.desc: "Pokud zlato nevrátíš, najdeme jiné způsoby, jak nám dluh splatíš... způsoby, které [ROOT.Char.GetFaith.HighGodName] jistě schválí, ale tobě se možná líbit nebudou."
  holy_order.0202.a: "Samozřejmě naši dohodu dodržím."
  holy_order.0202.a_no: "Zaplatím! Jen mi dej čas najít zlato..."
@@ -43,10 +43,10 @@
  holy_order.0203.desc: "Na ty, kdo nedodrží své slovo, se nedívám laskavě a [ROOT.Char.GetFaith.HighGodNameAlternate] také ne. Toto provinění napravíš tím, že nám pronajmeš [province.GetName], abychom mohli dále konat [ROOT.Char.GetFaith.HighGodNamePossessive] dílo."
  holy_order.0203.a: "Samozřejmě, [province.GetNameNoTierNoTooltip] bude vaše."
  holy_order.0203.b: "To je směšný požadavek!"
- holy_order.0203.b.tt: "Vaše půjčka od [holy_order.GetName] bude odepsána" # todo: NEW TRANSLATION
+ holy_order.0203.b.tt: "Tvá půjčka od řádu [holy_order.GetName] bude odpuštěna"
  holy_order.0204.desc: "Na ty, kdo nedodrží své slovo, se nedívám laskavě a [ROOT.Char.GetFaith.HighGodNameAlternate] také ne. Toto provinění napravíš tím, že nám pošleš [Select_CString(SCOPE.sC('child').IsFemale,'svou','svého')] [ROOT.Char.Custom2('CZ_RelationToMeShort_A', SCOPE.sC('child'))], [child.GetTitledFirstName], aby konal [ROOT.Char.GetFaith.HighGodNamePossessive] dílo."
  holy_order.0204.a: "Pošlu... pošlu [Select_CString(child.IsFemale, 'ji', 'ho')] na cestu."
- holy_order.0204.a.tt: "[holy_order.Custom('CZ_LandedName_D')] už nebudeš dlužit žádné zlato" # todo: CHANGED (predtym: Řádu už nebudeš dlužit žádné zlato)
+ holy_order.0204.a.tt: "[holy_order.Custom('CZ_LandedName_D')] už nebudeš dlužit žádné zlato"
  holy_order.0205.desc: "Celá tahle záležitost s půjčkou byla ostudnou ukázkou tvé chamtivosti. Postarám se, ať se o tom [ROOT.Char.GetFaith.ReligiousHeadName] dozví!"
  holy_order.0205.a: "K čertu!"
  holy_order_letter.opening: "Tobě, kdo stejně jako já sloužíš [ROOT.Char.GetFaith.HighGodNameAlternate]"
@@ -83,9 +83,9 @@
  holy_order.2010.4: "[tenet_4.GetName( order_rite )] a [monk_tenet_1.Custom('SisterBrother')|U] [monk_tenet_1.GetFirstNameNoTooltip]."
  holy_order.2010.5: "[tenet_5.GetName( order_rite )] a [monk_tenet_2.Custom('SisterBrother')|U] [monk_tenet_2.GetFirstNameNoTooltip]."
  holy_order.2010.6: "[tenet_6.GetName( order_rite )] a [monk_tenet_3.Custom('SisterBrother')|U] [monk_tenet_3.GetFirstNameNoTooltip]."
- holy_order.2010.a: "[personal_tenet_1.GetBaseNameNoTooltip]." # todo: NEW TRANSLATION
- holy_order.2010.b: "[personal_tenet_2.GetBaseNameNoTooltip]." # todo: NEW TRANSLATION
- holy_order.2010.c: "[personal_tenet_3.GetBaseNameNoTooltip]." # todo: NEW TRANSLATION
+ holy_order.2010.a: "[personal_tenet_1.GetBaseNameNoTooltip]."
+ holy_order.2010.b: "[personal_tenet_2.GetBaseNameNoTooltip]."
+ holy_order.2010.c: "[personal_tenet_3.GetBaseNameNoTooltip]."
  holy_order.2010.d: "[tenet_1.GetName( order_rite )] a [monk_tenet_1.Custom('SisterBrother')|U] [monk_tenet_1.GetFirstNameNoTooltip]."
  holy_order.2010.e: "[tenet_2.GetName( order_rite )] a [monk_tenet_2.Custom('SisterBrother')|U] [monk_tenet_2.GetFirstNameNoTooltip]."
  holy_order.2010.f: "[tenet_3.GetName( order_rite )] a [monk_tenet_3.Custom('SisterBrother')|U] [monk_tenet_3.GetFirstNameNoTooltip]."
@@ -120,7 +120,7 @@
  custom.every_domain_monastic_order: "Každý [Concept('monastic_holy_order','mnišský řád')|E] ve tvé [Concept('domain','doméně')|E]"
  order_gains_minor_tenet_popularity_tt: "Jejich [Concept('core_tenet','zásada')|E] získá #P [EmptyScope.ScriptValue('minor_tenet_popularity_value')|0]#! [Concept('tenet_popularity','rozšířenosti zásady')|E]"
  new_order_gains_minor_tenet_popularity_tt: "Tvůj nový [Concept('monastic_holy_order','mnišský řád')|E] poskytne své [Concept('core_tenet','zásadě')|E] dalších #P [EmptyScope.ScriptValue('minor_tenet_popularity_value')|0]#! [Concept('tenet_popularity','rozšířenosti zásady')|E]"
- custom.every_domain_military_monastic_order: "Každý [Concept('holy_order','svatý řád')|E] ve tvé [Concept('domain','doméně')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ custom.every_domain_military_monastic_order: "Každý [Concept('holy_order','svatý řád')|E] ve tvé [Concept('domain','doméně')|E]"
  holy_order.2030.t: "Dar řádu [recipient.GetPrimaryTitle.GetNameNoTooltip]"
  holy_order.2030.desc: "Mé bohatství putuje do sklepení klášterů [recipient.Custom('CZ_TitledFirstName_G')]. Dar, který zaplatí zbožné obdělávání půdy, opisování svatých textů i pozemské cíle řádu [recipient.GetPrimaryTitle.GetName]...\n\n...a tisíc modliteb věnovaných spáse mé nesmrtelné duše. Členové klášterů totiž žijí pro modlitbu a díky jejich jedinečné, spravedlivé oddanosti prý [ROOT.Char.GetFaith.random_GoodGodNames|U] naslouchá jejich modlitbám obzvláště pozorně.\n\n#EMP Slyší [actor.GetFaith.HighGodName], jak vyslovují mé jméno?#!"
  holy_order.2030.desc_desperate_plea: "#EMP Víš, jak [Select_CString(ROOT.Char.IsFemale,'jsem se plazila a žadonila','jsem se plazil a žadonil')] — jako [Select_CString(ROOT.Char.IsFemale,'největší ubožačka','největší ubožák')] — o tvé milosrdenství?#!"

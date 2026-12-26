@@ -2039,3 +2039,216 @@ macro = {
     definition = "CZRiteRandomName(TITLE,FAITH)"
     replace_with = "Select_CString(CZEnds(TITLE,'ýáé'),Concatenate(TrimBackChars(TITLE,'ýáé'),Select_CString(CZEnds(FAITH,'í'),'é','ý')),Select_CString(CZEnds(TITLE,'í'),TITLE,Concatenate(TITLE,Select_CString(CZEnds(FAITH,'í'),'ské','ský'))))"
 }
+
+# ------------------------------------------------
+# 1.21 IMPROVE: native getter adapters (guarded exact display text)
+# ------------------------------------------------
+# Only known inputs are declined. Never replace a market with its capital.
+# A missing lookup stays native; CZNameKnown is the guard for case-required templates.
+# Static type and dynasty name tables are intentionally finite. Rich labels fall back
+# to native formatting if the existing CZLandRich parser cannot preserve its envelope.
+# Runtime callers should avoid rich helpers in high-frequency list rendering.
+
+macro = {
+	description = "Exact text lookup key, same token encoding as CZUnderscore"
+	definition = "CZImproveKey(PREFIX,XN,XCASE)"
+	replace_with = "Concatenate(Concatenate(Concatenate(PREFIX,XCASE),'_'),CZUnderscore(XN))"
+}
+
+macro = {
+	description = "True only if exact nominative and requested case exist"
+	definition = "CZImproveKnown(PREFIX,XN,XCASE)"
+	replace_with = "And(EqualTo_string(Localize(CZImproveKey(PREFIX,XN,'N')),XN),And(Not(EqualTo_string(Localize(CZImproveKey(PREFIX,XN,XCASE)),CZImproveKey(PREFIX,XN,XCASE))),Not(StringIsEmpty(Localize(CZImproveKey(PREFIX,XN,XCASE))))))"
+}
+
+macro = {
+	description = "Guarded text case; unknown spelling stays unchanged"
+	definition = "CZImproveText(PREFIX,XN,XCASE)"
+	replace_with = "Select_CString(CZImproveKnown(PREFIX,XN,XCASE),Localize(CZImproveKey(PREFIX,XN,XCASE)),XN)"
+}
+
+macro = {
+	description = "Plain native geographical/market/static label in case, G D A L I; fallback native"
+	definition = "CZNameText(XN,XCASE)"
+	replace_with = "CZImproveText('CZGI_',XN,XCASE)"
+}
+
+macro = {
+	description = "Exact native text case known; use before requiring a grammatical preposition"
+	definition = "CZNameKnown(XN,XCASE)"
+	replace_with = "CZImproveKnown('CZGI_',XN,XCASE)"
+}
+
+macro = {
+	description = "Preserve native rich label, decline only if formatting can be reconstructed"
+	definition = "CZImproveRich(XR,XP,XD)"
+	replace_with = "Select_CString(EqualTo_string(XR,XP),XD,Select_CString(CZLandRichOK(XR,XP),Concatenate(Concatenate(CZLandRichPrefix(XR,XP),XD),CZLandRichClose(XR,XP)),XR))"
+}
+
+macro = {
+	description = "Use actual market short name, never substitute market capital"
+	definition = "CZTradeMarketShortNameNoTooltip(M,XCASE)"
+	replace_with = "CZNameText(M.GetShortNameNoTooltip,XCASE)"
+}
+
+macro = {
+	description = "Use actual full market label: adjective plus trh"
+	definition = "CZTradeMarketNameNoTooltip(M,XCASE)"
+	replace_with = "CZNameText(M.GetNameNoTooltip,XCASE)"
+}
+
+macro = {
+	description = "Rich market label, when native tooltip envelope can be preserved"
+	definition = "CZTradeMarketName(M,XCASE)"
+	replace_with = "CZImproveRich(M.GetName,M.GetNameNoTooltip,CZTradeMarketNameNoTooltip(M,XCASE))"
+}
+
+macro = {
+	description = "Plain actual market short names; fallback whole route if either G is unknown"
+	definition = "CZTradeMarketBetween(S,E)"
+	replace_with = "Select_CString(And(CZNameKnown(S,'G'),CZNameKnown(E,'G')),Concatenate(Concatenate(Concatenate(Concatenate(CZPrepZ(S),' '),CZNameText(S,'G')),' do '),CZNameText(E,'G')),Concatenate(Concatenate(S,'–'),E))"
+}
+
+macro = {
+	description = "Market locative phrase or native short label after colon when unknown"
+	definition = "CZTradeMarketAt(M)"
+	replace_with = "Select_CString(CZNameKnown(M.GetNameNoTooltip,'L'),Concatenate(' na ',CZTradeMarketNameNoTooltip(M,'L')),Concatenate(': ',M.GetShortNameNoTooltip))"
+}
+
+macro = {
+	description = "Native trade icon + existing Czech case of trade good"
+	definition = "CZTradeGoodNameWithIconNoTooltip(G,XCASE)"
+	replace_with = "Concatenate(Concatenate(G.GetTextIcon,' '),G.Custom(Concatenate('CZ_GetTradeGood_',XCASE)))"
+}
+
+macro = {
+	description = "Native trade category icon + Czech case"
+	definition = "CZTradeGoodCategoryNameWithIconNoTooltip(G,XCASE)"
+	replace_with = "Concatenate(Concatenate(G.GetTextIcon,' '),G.Custom(Concatenate('CZ_GetTradeGoodCategory_',XCASE)))"
+}
+
+macro = {
+	description = "Icon plus declined native rich good name, if safe"
+	definition = "CZTradeGoodNameWithIcon(G,XCASE)"
+	replace_with = "Concatenate(Concatenate(G.GetTextIcon,' '),CZImproveRich(G.GetName,G.GetNameNoTooltip,G.Custom(Concatenate('CZ_GetTradeGood_',XCASE))))"
+}
+
+macro = {
+	description = "Icon plus declined native rich category name, if safe"
+	definition = "CZTradeGoodCategoryNameWithIcon(G,XCASE)"
+	replace_with = "Concatenate(Concatenate(G.GetTextIcon,' '),CZImproveRich(G.GetName,G.GetNameNoTooltip,G.Custom(Concatenate('CZ_GetTradeGoodCategory_',XCASE))))"
+}
+
+macro = {
+	description = "Keep native explicit barony spelling, reuse barony title only on exact equality"
+	definition = "CZProvBaronyExplicitNameNoTooltip(P,XCASE)"
+	replace_with = "Select_CString(EqualTo_string(P.GetBaronyNameExplicitlyNoTooltip,P.GetTitle.GetNameNoTierNoTooltip),P.GetTitle.Custom(Concatenate('CZ_LandedNameNoTierNoTooltip_',XCASE)),CZNameText(P.GetBaronyNameExplicitlyNoTooltip,XCASE))"
+}
+
+macro = {
+	description = "Keep native province tooltip when reconstructible"
+	definition = "CZProvBaronyExplicitName(P,XCASE)"
+	replace_with = "CZImproveRich(P.GetBaronyNameExplicitly,P.GetBaronyNameExplicitlyNoTooltip,CZProvBaronyExplicitNameNoTooltip(P,XCASE))"
+}
+
+macro = {
+	description = "Known dynasty/house base spelling, otherwise native; separate from geographical names"
+	definition = "CZDynastyBaseText(XN,XCASE)"
+	replace_with = "CZImproveText('CZDI_',XN,XCASE)"
+}
+
+macro = {
+	description = "Dynasty or House base name, exact-name lookup only"
+	definition = "CZDynastyBaseNameNoTooltip(H,XCASE)"
+	replace_with = "CZDynastyBaseText(H.GetBaseNameNoTooltip,XCASE)"
+}
+
+macro = {
+	description = "Dynasty/House rich base name if native paired getter exists"
+	definition = "CZDynastyBaseName(H,XCASE)"
+	replace_with = "CZImproveRich(H.GetBaseName,H.GetBaseNameNoTooltip,CZDynastyBaseNameNoTooltip(H,XCASE))"
+}
+
+macro = {
+	description = "Static type plain display text, existing Czech name case index"
+	definition = "CZStaticTypeNameNoTooltip(XN,XCASE)"
+	replace_with = "CZNameText(XN,XCASE)"
+}
+
+macro = {
+	description = "Rich static label if native rich/plain pair exists"
+	definition = "CZStaticTypeName(XR,XP,XCASE)"
+	replace_with = "CZImproveRich(XR,XP,CZStaticTypeNameNoTooltip(XP,XCASE))"
+}
+
+macro = {
+	description = "Vanilla IsLandlessMerchant decision; Czech cases with concept links"
+	definition = "CZSuzerainRelationship(C,XCASE)"
+	replace_with = "SelectLocalization(IsLandlessMerchant(C),Concatenate('CZGI_PATRON_',XCASE),Concatenate('CZGI_SUZERAIN_',XCASE))"
+}
+
+macro = {
+	description = "For the exact generated Trasa prefix only"
+	definition = "CZRouteHead(XN,XCASE)"
+	replace_with = "Select_CString(EqualTo_string(XN,'Trasa'),Localize(Concatenate('CZGI_RouteHead_',XCASE)),Select_CString(EqualTo_string(XN,Concatenate('Trasa ',CZLandRest(XN))),Concatenate(Concatenate(Localize(Concatenate('CZGI_RouteHead_',XCASE)),' '),CZLandRest(XN)),XN))"
+}
+
+macro = {
+	description = "True for final Czech hard feminine -a acute"
+	definition = "CZRouteAdjHard(A)"
+	replace_with = "EqualTo_string(A,Concatenate(TrimBackChars(A,'á'),'á'))"
+}
+
+macro = {
+	description = "True for final Czech soft -i acute"
+	definition = "CZRouteAdjSoft(A)"
+	replace_with = "EqualTo_string(A,Concatenate(TrimBackChars(A,'í'),'í'))"
+}
+
+macro = {
+	description = "Inflect hard feminine route adjective, keep soft unchanged"
+	definition = "CZRouteAdjWord(A,XCASE)"
+	replace_with = "Select_CString(CZRouteAdjHard(A),CZAdjectiveDecline(A,Localize(Concatenate('CZGI_RouteAdj_',XCASE))),A)"
+}
+
+macro = {
+	description = "Exact adjectival route shape only; preserve unrecognized route names"
+	definition = "CZRouteAdjText(XN,A,R,XCASE)"
+	replace_with = "Select_CString(And(EqualTo_string(XN,Concatenate(Concatenate(A,' '),R)),And(Or(CZRouteAdjHard(A),CZRouteAdjSoft(A)),Or(EqualTo_string(R,'trasa'),EqualTo_string(R,Concatenate('trasa ',CZLandRest(R)))))),Concatenate(Concatenate(CZRouteAdjWord(A,XCASE),' '),Select_CString(EqualTo_string(R,'trasa'),Localize(Concatenate('CZGI_RouteHeadLower_',XCASE)),Concatenate(Concatenate(Localize(Concatenate('CZGI_RouteHeadLower_',XCASE)),' '),CZLandRest(R)))),XN)"
+}
+
+macro = {
+	description = "Inflect a known route naming template; arbitrary names remain native"
+	definition = "CZTradeRouteText(XN,XCASE)"
+	replace_with = "Select_CString(EqualTo_string(CZRouteHead(XN,XCASE),XN),CZRouteAdjText(XN,CZTitleWord1(XN),CZLandRest(XN),XCASE),CZRouteHead(XN,XCASE))"
+}
+
+macro = {
+	description = "Plain actual route name, generated templates only"
+	definition = "CZTradeRouteNameNoTooltip(R,XCASE)"
+	replace_with = "CZTradeRouteText(R.GetNameNoTooltip,XCASE)"
+}
+
+macro = {
+	description = "Rich actual route name, generated templates only"
+	definition = "CZTradeRouteName(R,XCASE)"
+	replace_with = "CZImproveRich(R.GetName,R.GetNameNoTooltip,CZTradeRouteNameNoTooltip(R,XCASE))"
+}
+
+macro = {
+	description = "Adjectival route with a caller-provided verified adjective (owner or commissioner); exact template guard"
+	definition = "CZTradeRouteAdjNameNoTooltip(R,A,XCASE)"
+	replace_with = "CZRouteAdjText(R.GetNameNoTooltip,A,CZLandRest(R.GetNameNoTooltip),XCASE)"
+}
+
+macro = {
+	description = "Exact known monopoly plain label, unknown remains native"
+	definition = "CZTradeMonopolyText(XN,XCASE)"
+	replace_with = "CZNameText(XN,XCASE)"
+}
+
+macro = {
+	description = "Exact known confederation label, unknown remains native"
+	definition = "CZConfederationText(XN,XCASE)"
+	replace_with = "CZNameText(XN,XCASE)"
+}

@@ -98,9 +98,9 @@
  dog_died_desc_1: "můj milovaný pes zemřel"
  dog_died_desc_second_perspective_1: "tvůj milovaný pes zemřel"
  dog_died_desc_third_perspective_1: "[owner.GetName] [Select_CString(owner.IsFemale, 'přišla', 'přišel')] o svého milovaného psa"
- cat_adopted_memory_desc: "[Select_CString(ROOT.Char.IsFemale,'Adoptovala','Adoptoval')] jsem kočku" # todo: NEW TRANSLATION # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
- cat_adopted_memory_desc_second_perspective: "[Select_CString(ROOT.Char.IsFemale,'Adoptovala','Adoptoval')] jsi kočku" # todo: NEW TRANSLATION # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
- cat_adopted_memory_desc_third_perspective: "[owner.GetNamePossessive] [Select_CString(owner.IsFemale,'adoptovala','adoptoval')] kočku" # todo: NEW TRANSLATION
+ cat_adopted_memory_desc: "[Select_CString(owner.IsFemale,'Adoptovala','Adoptoval')] jsem kočku"
+ cat_adopted_memory_desc_second_perspective: "[Select_CString(owner.IsFemale,'Adoptovala','Adoptoval')] jsi kočku"
+ cat_adopted_memory_desc_third_perspective: "[owner.GetName] [Select_CString(owner.IsFemale,'adoptovala','adoptoval')] kočku"
  cat_died_desc_1: "má milovaná kočka zemřela"
  cat_died_desc_second_perspective_1: "tvá milovaná kočka zemřela"
  cat_died_desc_third_perspective_1: "[owner.GetName] [Select_CString(owner.IsFemale, 'přišla', 'přišel')] o svou milovanou kočku"
@@ -565,7 +565,7 @@
  detestable_family: "[Select_CString(owner.IsFemale, 'stala se sokyní příbuzného svého soka', 'stal se sokem příbuzného svého soka')]"
  deviant_defiled_my_object: "zvrhlík znesvětil předmět"
  dog_died: "smrt psa"
- cat_adopted_memory: "Adopce kočky" # todo: NEW TRANSLATION
+ cat_adopted_memory: "Adopce kočky"
  cat_died: "smrt kočky"
  doppelganger_claimed_my_throne: "[Select_CString(doppelganger.IsFemale, 'dvojnice si nárokovala můj trůn', 'dvojník si nárokoval můj trůn')]"
  doppelganger_claimed_my_throne_failed: "[Select_CString(doppelganger.IsFemale, 'dvojnice neuspěla s nárokem na můj trůn', 'dvojník neuspěl s nárokem na můj trůn')]"
@@ -1142,24 +1142,24 @@
  completed_rites_of_passage_desc_third_perspective: "[owner.GetTitledFirstName] [Select_CString(owner.IsFemale, 'dokončila', 'dokončil')] posvátný obřad přechodu „[ROOT.Var('rites_of_passage_type').GetFlagName]“"
  childhood_education_guardian: "Výchova v dětství"
  childhood_education_guardian_desc: "Můj poručník [guardian.GetTitledFirstName] a dvůr [ROOT.Var('education_realm').Title.Custom('CZ_LandedNameNoTier_G')] mě konečně uznali za [Select_CString(owner.IsFemale, 'dospělou ženu', 'dospělého muže')]"
- childhood_education_guardian_merchant_desc: "můj poručník, [guardian.GetTitledFirstName], a [ROOT.Var('education_realm').Title.GetDefinitiveName|l] mě konečně uznali za dospělého [owner.GetWomanMan]" # todo: NEW TRANSLATION
+ childhood_education_guardian_merchant_desc: "[Select_CString(guardian.IsFemale,'má poručnice','můj poručník')], [guardian.GetTitledFirstName], a [ROOT.Var('education_realm').Title.GetDefinitiveName] mě konečně uznali za [Select_CString(owner.IsFemale,'dospělou ženu','dospělého muže')]"
  childhood_education_guardian_landless_desc: "Můj poručník [guardian.GetTitledFirstName] mě konečně [Select_CString(guardian.IsFemale, 'uznala', 'uznal')] za [Select_CString(owner.IsFemale, 'dospělou ženu', 'dospělého muže')]"
  childhood_education_guardian_desc_second_perspective: "tvůj poručník [guardian.GetTitledFirstName] a dvůr [ROOT.Var('education_realm').Title.Custom('CZ_LandedNameNoTier_G')] tě konečně uznali za [Select_CString(owner.IsFemale, 'dospělou ženu', 'dospělého muže')]"
- childhood_education_guardian_merchant_desc_second_perspective: "tvůj poručník, [guardian.GetTitledFirstName], a [ROOT.Var('education_realm').Title.GetDefinitiveName|l] tě konečně uznali za dospělého [owner.GetWomanMan]" # todo: NEW TRANSLATION
+ childhood_education_guardian_merchant_desc_second_perspective: "[Select_CString(guardian.IsFemale,'tvá poručnice','tvůj poručník')], [guardian.GetTitledFirstName], a [ROOT.Var('education_realm').Title.GetDefinitiveName] tě konečně uznali za [Select_CString(owner.IsFemale,'dospělou ženu','dospělého muže')]"
  childhood_education_guardian_landless_desc_second_perspective: "tvůj poručník [guardian.GetTitledFirstName] tě konečně [Select_CString(guardian.IsFemale, 'uznala', 'uznal')] za [owner.GetWomanMan]" # todo: CHANGED (predtym: můj poručník [guardian.GetTitledFirstName] mě konečně [Select_CString(guardian.IsFemale, 'uznala', 'uznal')] za [Select_)
  childhood_education_guardian_desc_third_perspective: "Poručník [owner.GetTitledFirstName], [guardian.GetTitledFirstName], a následovníci [ROOT.Var('education_realm').Title.GetNameNoTier] konečně uznali [owner.GetTitledFirstName] za [Select_CString(owner.IsFemale, 'dospělou ženu', 'dospělého muže')]"
- childhood_education_guardian_merchant_desc_third_perspective: "poručník [owner.GetTitledFirstNamePossessive], [guardian.GetTitledFirstName], a [ROOT.Var('education_realm').Title.GetDefinitiveName|l] konečně uznali [owner.GetHerHim] za dospělého [owner.GetWomanMan]" # todo: NEW TRANSLATION
+ childhood_education_guardian_merchant_desc_third_perspective: "[Select_CString(guardian.IsFemale,'poručnice','poručník')] [owner.Custom('CZ_TitledFirstName_G')], [guardian.GetTitledFirstName], a [ROOT.Var('education_realm').Title.GetDefinitiveName] konečně uznali [Select_CString(owner.IsFemale,'ji','ho')] za [Select_CString(owner.IsFemale,'dospělou ženu','dospělého muže')]"
  childhood_education_guardian_landless_desc_third_perspective: "Poručník [owner.GetTitledFirstName], [guardian.GetTitledFirstName], konečně [Select_CString(guardian.IsFemale, 'uznala', 'uznal')] [owner.GetTitledFirstName] za [Select_CString(owner.IsFemale, 'dospělou ženu', 'dospělého muže')]"
  childhood_education_no_guardian: "Výchova v dětství"
  childhood_education_no_guardian_desc: "Celý dvůr [ROOT.Var('education_realm').Title.Custom('CZ_LandedNameNoTier_G')] mě konečně uznal za [Select_CString(owner.IsFemale, 'dospělou ženu', 'dospělého muže')]"
- childhood_education_no_guardian_merchant_desc: "[ROOT.Var('education_realm').Title.GetDefinitiveName|l] mě konečně uznali za dospělého [owner.GetWomanMan]" # todo: NEW TRANSLATION
- childhood_education_no_guardian_landless_desc: "Svět mě konečně uznal za dospělého [owner.GetWomanMan]" # todo: NEW TRANSLATION
+ childhood_education_no_guardian_merchant_desc: "[ROOT.Var('education_realm').Title.GetDefinitiveName] – konečně mě zde uznali za [Select_CString(owner.IsFemale,'dospělou ženu','dospělého muže')]"
+ childhood_education_no_guardian_landless_desc: "Svět mě konečně uznal [Select_CString(owner.IsFemale,'za dospělou ženu','za dospělého muže')]"
  childhood_education_no_guardian_desc_second_perspective: "celý dvůr [ROOT.Var('education_realm').Title.Custom('CZ_LandedNameNoTier_G')] tě konečně uznal za [Select_CString(owner.IsFemale, 'dospělou ženu', 'dospělého muže')]"
- childhood_education_no_guardian_merchant_desc_second_perspective: "[ROOT.Var('education_realm').Title.GetDefinitiveName|l] tě konečně uznali za dospělého [owner.GetWomanMan]" # todo: NEW TRANSLATION
- childhood_education_no_guardian_landless_desc_second_perspective: "Svět tě konečně uznal za dospělého [owner.GetWomanMan]" # todo: NEW TRANSLATION
+ childhood_education_no_guardian_merchant_desc_second_perspective: "[ROOT.Var('education_realm').Title.GetDefinitiveName] – konečně tě zde uznali za [Select_CString(owner.IsFemale,'dospělou ženu','dospělého muže')]"
+ childhood_education_no_guardian_landless_desc_second_perspective: "Svět tě konečně uznal [Select_CString(owner.IsFemale,'za dospělou ženu','za dospělého muže')]"
  childhood_education_no_guardian_desc_third_perspective: "Celý dvůr [ROOT.Var('education_realm').Title.Custom('CZ_LandedNameNoTier_G')] konečně uznal [owner.GetTitledFirstName] za [Select_CString(owner.IsFemale, 'dospělou ženu', 'dospělého muže')]"
- childhood_education_no_guardian_merchant_desc_third_perspective: "[ROOT.Var('education_realm').Title.GetDefinitiveName|l] konečně uznali [owner.GetHerHim] za dospělého [owner.GetWomanMan]" # todo: NEW TRANSLATION
- childhood_education_no_guardian_landless_desc_third_perspective: "Svět konečně uznal [owner.GetHerHim] za dospělého [owner.GetWomanMan]" # todo: NEW TRANSLATION
+ childhood_education_no_guardian_merchant_desc_third_perspective: "[ROOT.Var('education_realm').Title.GetDefinitiveName] – konečně zde uznali [Select_CString(owner.IsFemale,'ji','ho')] za [Select_CString(owner.IsFemale,'dospělou ženu','dospělého muže')]"
+ childhood_education_no_guardian_landless_desc_third_perspective: "Svět konečně uznal [Select_CString(owner.IsFemale,'ji','ho')] [Select_CString(owner.IsFemale,'za dospělou ženu','za dospělého muže')]"
  reaffirmed_cultural_identity: "[Select_CString(owner.IsFemale, 'Znovu potvrdila', 'Znovu potvrdil')] svou kulturní identitu"
  reaffirmed_cultural_identity_desc: "Plně jsem [Select_CString(owner.IsFemale, 'přijala', 'přijal')] svou [owner.GetCulture.GetName] kulturu a [Select_CString(owner.IsFemale, 'odmítla', 'odmítl')] vliv [other_culture_head.GetCulture.GetName] kultury"
  reaffirmed_cultural_identity_desc_second_perspective: "plně jsi [Select_CString(owner.IsFemale, 'přijala', 'přijal')] svou [owner.GetCulture.GetName] kulturu a [Select_CString(owner.IsFemale, 'odmítla', 'odmítl')] vliv [other_culture_head.GetCulture.GetName] kultury"
@@ -1328,14 +1328,14 @@
  was_adventurer_family_adopted_desc_1: "[adopter.GetFullName] mě [Select_CString(adopter.IsFemale, 'přijala', 'přijal')] do dynastie [ROOT.Var('adopted_dynasty').Dynasty.GetBaseName]"
  was_adventurer_family_adopted_desc_second_perspective_1: "[adopter.GetFullName] tě [Select_CString(adopter.IsFemale, 'přijala', 'přijal')] do dynastie [ROOT.Var('adopted_dynasty').Dynasty.GetBaseName]"
  was_adventurer_family_adopted_desc_third_perspective_1: "[adopter.GetFullName] [Select_CString(adopter.IsFemale, 'přijala', 'přijal')] [owner.GetFirstName] do dynastie [ROOT.Var('adopted_dynasty').Dynasty.GetBaseName]"
- merchant_family_adopted: "Adopce do kupecké rodiny" # todo: NEW TRANSLATION
- merchant_family_adopted_desc_1: "[Select_CString(ROOT.Char.IsFemale,'Adoptovala','Adoptoval')] jsem [adoptee.GetFullName] do rodu [ROOT.Var('adopted_house').House.GetBaseName]" # todo: NEW TRANSLATION # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
- merchant_family_adopted_desc_second_perspective_1: "[Select_CString(ROOT.Char.IsFemale,'Adoptovala','Adoptoval')] jsi [adoptee.GetFullName] do rodu [ROOT.Var('adopted_house').House.GetBaseName]" # todo: NEW TRANSLATION # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
- merchant_family_adopted_desc_third_perspective_1: "[owner.GetFirstName] [Select_CString(owner.IsFemale,'adoptovala','adoptoval')] [adoptee.GetFullName] do dynastie [ROOT.Var('adopted_house').House.GetBaseName]" # todo: NEW TRANSLATION
- was_merchant_family_adopted: "Adopce do kupecké rodiny" # todo: NEW TRANSLATION
- was_merchant_family_adopted_desc_1: "[Select_CString(ROOT.Char.IsFemale,'Byla','Byl')] jsem [Select_CString(ROOT.Char.IsFemale,'adoptována','adoptován')] do rodu [ROOT.Var('adopted_house').House.GetBaseName] osobou [adopter.GetFullName]" # todo: NEW TRANSLATION # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
- was_merchant_family_adopted_desc_second_perspective_1: "[Select_CString(ROOT.Char.IsFemale,'Byla','Byl')] jsi [Select_CString(ROOT.Char.IsFemale,'adoptována','adoptován')] do rodu [ROOT.Var('adopted_house').House.GetBaseName] osobou [adopter.GetFullName]" # todo: NEW TRANSLATION # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
- was_merchant_family_adopted_desc_third_perspective_1: "[owner.GetFirstName] [Select_CString(owner.IsFemale,'byla adoptována','byl adoptován')] do rodu [ROOT.Var('adopted_house').House.GetBaseName] osobou [adopter.GetFullName]" # todo: NEW TRANSLATION
+ merchant_family_adopted: "Adopce do kupeckého rodu"
+ merchant_family_adopted_desc_1: "[Select_CString(owner.IsFemale,'Adoptovala','Adoptoval')] jsem [adoptee.Custom('CZ_FullName_A')] do rodu [ROOT.Var('adopted_house').House.GetBaseName]"
+ merchant_family_adopted_desc_second_perspective_1: "[Select_CString(owner.IsFemale,'Adoptovala','Adoptoval')] jsi [adoptee.Custom('CZ_FullName_A')] do rodu [ROOT.Var('adopted_house').House.GetBaseName]"
+ merchant_family_adopted_desc_third_perspective_1: "[owner.GetFirstName] [Select_CString(owner.IsFemale,'adoptovala','adoptoval')] [adoptee.Custom('CZ_FullName_A')] do dynastie [ROOT.Var('adopted_house').House.GetBaseName]"
+ was_merchant_family_adopted: "Adopce do kupeckého rodu"
+ was_merchant_family_adopted_desc_1: "[Select_CString(owner.IsFemale,'Byla','Byl')] jsem [Select_CString(owner.IsFemale,'adoptována','adoptován')] do rodu [ROOT.Var('adopted_house').House.GetBaseName] [adopter.Custom('CZ_FullName_I')]"
+ was_merchant_family_adopted_desc_second_perspective_1: "[Select_CString(owner.IsFemale,'Byla','Byl')] jsi [Select_CString(owner.IsFemale,'adoptována','adoptován')] do rodu [ROOT.Var('adopted_house').House.GetBaseName] [adopter.Custom('CZ_FullName_I')]"
+ was_merchant_family_adopted_desc_third_perspective_1: "[owner.GetFirstName] [Select_CString(owner.IsFemale,'byla adoptována','byl adoptován')] do rodu [ROOT.Var('adopted_house').House.GetBaseName] [adopter.Custom('CZ_FullName_I')]"
  procured_estate_memory: "Získání statku"
  procured_estate_memory_desc: "[benefactor.GetTitledFirstName] mi [Select_CString(benefactor.IsFemale, 'pomohla', 'pomohl')] zanechat dobrodružného života, získat honosný statek a vstoupit do světa správní politiky"
  procured_estate_memory_desc_second_perspective: "[benefactor.GetTitledFirstName] ti [Select_CString(benefactor.IsFemale, 'pomohla', 'pomohl')] zanechat dobrodružného života, získat honosný statek a vstoupit do světa správní politiky"

@@ -9,7 +9,7 @@
  activity_survey_destination_selection: "\n[Concept('inspections','Inspekce')|E] jsou přínosnější v [Concept('counties','hrabstvích')|E] s nízkou [Concept('county_control','kontrolou hrabství')|E] nebo podél hranic s cizími [Concept('realms','panstvími')|E], kde místní byrokracie selhává. V těchto oblastech se ti může naskytnout více příležitostí a mají vyšší [Concept('inspection_success_chance_no_prefix','pravděpodobnost úspěchu')|E]."
  survey_activity_not_capital: "[Concept('inspections','Inspekci')|E] nelze pořádat v [Concept('capital','hlavním sídle')|E]"
  survey_activity_on_cooldown: "V jednom [Concept('county','hrabství')|E] lze [Concept('inspections','inspekci')|E] pořádat pouze jednou za #bold 5#! let"
- rewards_inspection_tt: "\n$BULLET_WITH_TAB$@pressed_claim![Concept('claims','Nároky')|E]\n$BULLET_WITH_TAB$@vassal_icon![Concept('offer_vassalization','přijetí nabídky vazalizace')|E]\n$BULLET_WITH_TAB$@gold_icon![Concept('taxes','Daně')|E]\n$BULLET_WITH_TAB$[Concept('prosperity_i','@prosperity_icon!')|E] [Concept('prosperity','prosperita')|E]\n$BULLET_WITH_TAB$[Concept('control_i','@control_icon!')|E] [Concept('control','kontrola')|E]\n$BULLET_WITH_TAB$@stationed_regiment_icon![Concept('levies','Odvedenci')|E]\n$BULLET_WITH_TAB$[Concept('opinion_i','@opinion_icon!')|E] [Concept('opinion','mínění')|E]\n$BULLET_WITH_TAB$[Concept('popular_opinion_i','@popular_opinion_icon!')|E] [Concept('popular_opinion','lidové mínění')|E]" # todo: CONCEPT CASE
+ rewards_inspection_tt: "\n$BULLET_WITH_TAB$@pressed_claim![Concept('claims','Nároky')|E]\n$BULLET_WITH_TAB$@vassal_icon![Concept('offer_vassalization','přijetí nabídky vazalizace')|E]\n$BULLET_WITH_TAB$@gold_icon![Concept('taxes','Daně')|E]\n$BULLET_WITH_TAB$[prosperity_i|E] [Concept('prosperity','prosperita')|E]\n$BULLET_WITH_TAB$[control_i|E] [Concept('control','kontrola')|E]\n$BULLET_WITH_TAB$@stationed_regiment_icon![Concept('levies','Odvedenci')|E]\n$BULLET_WITH_TAB$[opinion_i|E] [Concept('opinion','mínění')|E]\n$BULLET_WITH_TAB$[popular_opinion_i|E] [Concept('popular_opinion','lidové mínění')|E]"
  activity_survey_predicted_cost: "Náklady na [Concept('inspection','inspekci')|E] ovlivňuje především množství prostředků vyčleněných na [Concept('activity','aktivitu')|E]. Vyšší financování usnadní plnění úkolů, ale také zvýší náklady."
  activity_survey_gain_merit_desc: "$BULLET_WITH_TAB$$may_gain_merit_desc$\n"
  phase_surveying: "Inspekce panství"
@@ -47,7 +47,7 @@
  inspection_large_fund_desc: "$EFFECT_LIST_BULLET$ [Concept('skill_challenges','Výzvy dovedností')|E] během [Concept('activity','aktivity')|E] mají výrazně vyšší šanci na úspěch\n$EFFECT_LIST_BULLET$ V událostech jsou náklady v [gold_i] [Concept('gold','zlatě')|E] sníženy o #p 40%#!\n\n#weak Se značným obnosem zlata si jen těžko dokážeš představit, že by v provincii zůstalo něco, co bys nedokázal financovat.#!"
  bp3_survey.0005.t: "Příjezd"
  bp3_survey.0005.desc.holder: "Po příjezdu do místa zvaného [ROOT.Char.GetCurrentLocation.GetName] mě uvedou do malé pracovny, kde mě přijímá [county_holder.GetTitledFirstName]. Posel dorazil předem, takže má přítomnost nemůže být žádným překvapením, přesto je zjevné, že důvod mé návštěvy budí zvědavost. A všechna ta přehnaná pozornost kolem mě? Pramení ze špatného svědomí, nebo jsou to jen prázdné zdvořilosti?\n\nNa tom teď nezáleží. Nejsem tu kvůli tomu. Jsem tu, abych..."
- bp3_survey.0005.desc.capital: "Mé účetní knihy zůstaly příliš dlouho bez dozoru. Vidím to v daňových záznamech a cítím to v náladě dvora. Ať už se musím věnovat čemukoli dalšímu, bude to muset počkat, než tu všechno napravím.\n\nSvolám své úředníky a pustím se do práce, počínaje..." # todo: NEW TRANSLATION
+ bp3_survey.0005.desc.capital: "Mé účetní knihy zůstaly příliš dlouho stranou mé pozornosti. Vidím to v daňových záznamech a cítím to v náladě dvora. Ať už se musím věnovat čemukoli dalšímu, bude to muset počkat, než tu všechno napravím.\n\nSvolám své úředníky a pustím se do práce, počínaje..."
  bp3_survey.0005.desc.no_holder: "Po příjezdu do místa zvaného [ROOT.Char.GetCurrentLocation.GetName] mě uvedou do pracovny. Skupina služebnictva se nějakou dobu stará o každé mé přání a neustále kolem mě pobíhá, dokud je nepožádám, aby odešli. Jak se mám soustředit na práci, když se mi pořád motají po místnosti?\n\nKonečně mám klid a mohu se pustit do svých plánů. Hodlám..."
  bp3_survey.0005.a: "Rozšířit své hranice."
  bp3_survey.0005.a.tt: "[Concept('inspection','Inspekce')|E] se pokusí dosáhnout následujícího:$SurveyArrivalIntroClaims$ $SurveyARrivalIntroVassals$"
@@ -64,18 +64,18 @@
  SurveyArrivalIntroOpinion: "[activity.GetHost.Custom2('SurveyArrivalIntroOpinionLoc', county_holder)]"
  SurveyArrivalIntroPopularOpinion: "[activity.GetHost.Custom('SurveyArrivalIntroPopularOpinionLoc')]"
  SurveyArrivalIntroProsperityLocMaxed: ""
- SurveyArrivalIntroProsperityLocGood: "\n$BULLET_WITH_TAB$ Zlepšit @prosperity_icon![Concept('prosperity','prosperitu')|E] (#bold #p [ROOT.Char.MakeScope.ScriptValue('survey_province_prosperity_info_value')|0]#!#!)" # todo: NEW TRANSLATION
- SurveyArrivalIntroProsperityLocBad: "\n$BULLET_WITH_TAB$ Zlepšit @prosperity_icon![Concept('prosperity','prosperitu')|E] (#bold #n [ROOT.Char.MakeScope.ScriptValue('survey_province_prosperity_info_value')|0]#!#!)" # todo: NEW TRANSLATION
- SurveyArrivalIntroProsperityLocNeutral: "\n$BULLET_WITH_TAB$ Zlepšit @prosperity_icon![Concept('prosperity','prosperitu')|E] (#bold #color_yellow [ROOT.Char.MakeScope.ScriptValue('survey_province_prosperity_info_value')|0]#!#!)" # todo: NEW TRANSLATION
+ SurveyArrivalIntroProsperityLocGood: "\n$BULLET_WITH_TAB$ Zlepšit @prosperity_icon![Concept('prosperity','prosperitu')|E] (#bold #p [ROOT.Char.MakeScope.ScriptValue('survey_province_prosperity_info_value')|0]#!#!)"
+ SurveyArrivalIntroProsperityLocBad: "\n$BULLET_WITH_TAB$ Zlepšit @prosperity_icon![Concept('prosperity','prosperitu')|E] (#bold #n [ROOT.Char.MakeScope.ScriptValue('survey_province_prosperity_info_value')|0]#!#!)"
+ SurveyArrivalIntroProsperityLocNeutral: "\n$BULLET_WITH_TAB$ Zlepšit @prosperity_icon![Concept('prosperity','prosperitu')|E] (#bold #color_yellow [ROOT.Char.MakeScope.ScriptValue('survey_province_prosperity_info_value')|0]#!#!)"
  SurveyArrivalIntroControlLocMaxed: ""
  SurveyArrivalIntroControlLocBad: "\n$BULLET_WITH_TAB$ Zvýšit @control_icon![Concept('control','kontrolu')|E] (#bold #n [ROOT.Char.MakeScope.ScriptValue('survey_province_control_info_value')|0]#!#!)"
  SurveyArrivalIntroControlLocNeutral: "\n$BULLET_WITH_TAB$ Zvýšit @control_icon![Concept('control','kontrolu')|E] (#bold #color_yellow [ROOT.Char.MakeScope.ScriptValue('survey_province_control_info_value')|0]#!#!)"
  SurveyArrivalIntroOpinionLocEmpty: ""
  SurveyArrivalIntroOpinionLocGood: "\n$BULLET_WITH_TAB$ Zlepšit @opinion_icon![Concept('opinion','mínění')|E] (#bold #p [second.GetOpinionOf( GetPlayer )|=]#!#!)"
  SurveyArrivalIntroOpinionLocBad: "\n$BULLET_WITH_TAB$ Zlepšit @opinion_icon![Concept('opinion','mínění')|E] (#bold #n [second.GetOpinionOf( GetPlayer )|=]#!#!)"
- SurveyArrivalIntroPopularOpinionLocMaxed: "\n$BULLET_WITH_TAB$ Zlepšit [Concept('popular_opinion_i','@popular_opinion_icon!')|E] [Concept('popular_opinion','lidové mínění')|E] (#bold #p [ROOT.Char.MakeScope.ScriptValue('survey_province_popular_opinion_info_value')|0]#!#!)" # todo: CHANGED (predtym: \n$BULLET_WITH_TAB$ Zlepšit @domain_icon![Concept('county_opinion','lidové mínění')|E] ( bold p [ROOT.Char.MakeScope.Scr) # todo: CONCEPT CASE
- SurveyArrivalIntroPopularOpinionLocBad: "\n$BULLET_WITH_TAB$ Zlepšit [Concept('popular_opinion_i','@popular_opinion_icon!')|E] [Concept('popular_opinion','lidové mínění')|E] (#bold #n [ROOT.Char.MakeScope.ScriptValue('survey_province_popular_opinion_info_value')|0]#!#!)" # todo: CHANGED (predtym: \n$BULLET_WITH_TAB$ Zlepšit @domain_icon![Concept('county_opinion','lidové mínění')|E] ( bold n [ROOT.Char.MakeScope.Scr) # todo: CONCEPT CASE
- SurveyArrivalIntroPopularOpinionLocNeutral: "\n$BULLET_WITH_TAB$ Zlepšit [Concept('popular_opinion_i','@popular_opinion_icon!')|E] [Concept('popular_opinion','lidové mínění')|E] (#bold #color_yellow [ROOT.Char.MakeScope.ScriptValue('survey_province_popular_opinion_info_value')|0]#!#!)" # todo: CHANGED (predtym: \n$BULLET_WITH_TAB$ Zlepšit @domain_icon![Concept('county_opinion','lidové mínění')|E] ( bold color_yellow [ROOT.Char.Ma) # todo: CONCEPT CASE
+ SurveyArrivalIntroPopularOpinionLocMaxed: "\n$BULLET_WITH_TAB$ Zlepšit [popular_opinion_i|E] [Concept('popular_opinion','lidové mínění')|E] (#bold #p [ROOT.Char.MakeScope.ScriptValue('survey_province_popular_opinion_info_value')|0]#!#!)"
+ SurveyArrivalIntroPopularOpinionLocBad: "\n$BULLET_WITH_TAB$ Zlepšit [popular_opinion_i|E] [Concept('popular_opinion','lidové mínění')|E] (#bold #n [ROOT.Char.MakeScope.ScriptValue('survey_province_popular_opinion_info_value')|0]#!#!)"
+ SurveyArrivalIntroPopularOpinionLocNeutral: "\n$BULLET_WITH_TAB$ Zlepšit [popular_opinion_i|E] [Concept('popular_opinion','lidové mínění')|E] (#bold #color_yellow [ROOT.Char.MakeScope.ScriptValue('survey_province_popular_opinion_info_value')|0]#!#!)"
  bp3_survey.0010.t: "Závěr"
  bp3_survey.0010.desc.border.success: "Naše úsilí podél hranic kraje zvaného [province.GetName] slavilo obrovský úspěch. Jasně jsme dali najevo, že tato oblast by měla spadat pod správu [ROOT.Char.GetPrimaryTitle.Custom('CZ_LandedName_G')], a je to znát i z toho, jak o ní lidé mluví.\n\nMnozí místní se prý už chovají, jako by mi skutečně podléhali."
  bp3_survey.0010.desc.border.failure: "Navzdory veškerému úsilí skončil každý náš pokus prosadit nárok na pohraničí kraje zvaného [province.GetName] neúspěchem, ne-li přímo ostudou. Mezi některými místními se dokonce začalo říkat „dopadnout jako [ROOT.Char.GetTitledFirstName]“ těm, kdo neuspěli při námluvách.\n\nZačínám toho všeho litovat..."
@@ -126,7 +126,7 @@
  inspection_conclusion_success_tax_key_title: "Upravené zdanění"
  inspection_conclusion_success_tax_key: "[host.GetShortUIName] [Select_CString(host.IsFemale, 'vylepšila', 'vylepšil')] výběr daní [CZPrepV(province.GetNameNoTooltip)] [CZProvName(province,'L')] a odstranil[Select_CString(host.IsFemale, 'a', '')] řadu mezer v daňových pravidlech."
  inspection_conclusion_success_prosperity_key_title: "Vylepšená infrastruktura"
- inspection_conclusion_success_prosperity_key: "Na renovaci silnic a mostů [CZPrepV(province.GetNameNoTooltip)] [CZProvName(province,'L')] byla vyčleněna značná částka." # todo: NEW TRANSLATION
+ inspection_conclusion_success_prosperity_key: "Na renovaci silnic a mostů [CZPrepV(province.GetNameNoTooltip)] [CZProvName(province,'L')] byla vyčleněna značná částka."
  inspection_conclusion_success_control_key_title: "Posílená kontrola"
  inspection_conclusion_success_control_key: "Místní posádka byla posílena a přeškolena, aby dokázala řešit případné problémy [CZPrepV(province.GetNameNoTooltip)] [CZProvName(province,'L')]."
  inspection_conclusion_success_levy_key_title: "Posílení odvedenci"
@@ -185,7 +185,7 @@
  inspection_mid_activity_tax_average_modifier: "Upravený výběr daní"
  inspection_mid_activity_tax_average_modifier_desc: "Byrokracie spojená s výběrem daní v hrabství byla nedávno upravena."
  inspection_mid_activity_prosperity_great_modifier: "Zvýšená prosperita"
- inspection_mid_activity_prosperity_great_modifier_desc: "Místní lenní pán podnikl kroky k přerozdělení prostředků, aby výrazně zlepšil místní infrastrukturu." # todo: NEW TRANSLATION
+ inspection_mid_activity_prosperity_great_modifier_desc: "Místní lenní pán podnikl kroky k přerozdělení prostředků, aby výrazně zlepšil místní infrastrukturu."
  inspection_mid_activity_prosperity_average_modifier: "Upravená prosperita"
  inspection_mid_activity_prosperity_average_modifier_desc: "Byly vyčleněny prostředky na zlepšení místní byrokracie."
  inspection_mid_activity_control_great_modifier: "Zlepšená kontrola"
@@ -276,7 +276,7 @@
  bp3_survey.1020.b: "Povoláme na práci obyvatele."
  bp3_survey.1020.c: "Postará se o to posádka."
  bp3_survey.1020.d: "Tak velký problém to není."
- inspection_value_old_roads_desc: "\t#weak Zvýšení za každé #bold 3#! body [Concept('prosperity','prosperity')|E] pod hodnotou #bold 30#!#!" # todo: CHANGED (predtym: \t weak Zvýšení za každé bold 3 ! body [Concept('development','rozvoje')|E] pod hodnotou bold 30 ! !)
+ inspection_value_old_roads_desc: "\t#weak Zvýšení za každé #bold 3#! body [Concept('prosperity','prosperity')|E] pod hodnotou #bold 30#!#!"
  MODIFIER_DEFINITION_OLD_ROADS_DESC: "\nČím nižší je [Concept('prosperity','prosperita')|E], tím je tento modifikátor vyšší"
  inspection_old_roads_of_x_border_modifier: "Nové cesty"
  inspection_old_roads_of_x_border_modifier_desc: "Na údržbu místní sítě cest byla vyčleněna značná suma zlata."

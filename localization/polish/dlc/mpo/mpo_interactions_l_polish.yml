@@ -3,8 +3,8 @@
  offer_confederation_interaction_desc: "Požádat [recipient.Custom('CZ_ShortUINameNoTooltip_A')], aby se s tebou [Select_CString(recipient.IsFemale,'spojila','spojil')] v [Concept('nomadic_confederation','kočovné konfederaci')|E]."
  forming_confederation_tt: "Dosud jsi [Select_CString(GetPlayer.IsFemale,'nepřijala','nepřijal')] [Concept('decision','rozhodnutí')|E] #high $call_for_confederation_decision$#!"
  make_blood_brother_desc: "Požádat [recipient.Custom('CZ_ShortUINameNoTooltip_A')], aby se [Select_CString(recipient.IsFemale,'stala','stal')] tvým [Concept('blood_brother','pokrevním bratrem')|E]."
- confederation_leadership: "Nabídnout postavení [Concept('liege','lenního pána')|E] v [Concept('nomadic_confederation','kočovné konfederaci')|E]" # todo: CHANGED (predtym: Nabídnout postavení [Concept('liege','lenního pána')|E] v [Concept('confederation','konfederaci')|E])
- CONFEDERATION_LEADERSHIP_OFFERED: "Nabídnutý [Concept('title','titul')|E] [Concept('liege','lenního pána')|E] [Concept('nomadic_confederation','kočovné konfederace')|E]: $VALUE|+0=$" # todo: CHANGED (predtym: Nabídnutý [Concept('title','titul')|E] [Concept('liege','lenního pána')|E] [Concept('confederation','konfederace')|E]: $)
+ confederation_leadership: "Nabídnout postavení [Concept('liege','lenního pána')|E] v [Concept('nomadic_confederation','kočovné konfederaci')|E]"
+ CONFEDERATION_LEADERSHIP_OFFERED: "Nabídnutý [Concept('title','titul')|E] [Concept('liege','lenního pána')|E] [Concept('nomadic_confederation','kočovné konfederace')|E]: $VALUE|+0=$"
  confederation_membership: "#EMP Přidej se k nám!#!"
  TRADE_PRESTIGE_FOR_BETTER_AI_ACCEPTANCE: "Zapůsobit pomocí [prestige_i][Concept('prestige','prestiže')|E]"
  TRADE_PRESTIGE_FOR_BETTER_AI_ACCEPTANCE_ICON: "Zapůsobit pomocí [piety_i][Concept('piety','zbožnosti')|E]"
@@ -25,7 +25,7 @@
  NO_FRIGHTENING_NEIGHBOR_REASON: "Nemá žádného sousedního [Concept('ruler','vládce')|E], proti němuž by se vyplatilo vytvořit konfederaci: $VALUE|=+0$"
  TERRIFYING_NEIGHBOR_REASON: "Strach ze sousedního [Concept('ruler','vládce')|E]: $VALUE|=+0$"
  NO_SHARED_CONFEDERATION_FOE_REASON: "Neexistuje žádná hrozba, proti níž by bylo třeba vytvořit konfederaci: $VALUE|=+0$"
- TOO_MANY_CONFEDERATION_VASSALS_REASON: "Počet členů [Concept('nomadic_confederation','kočovné konfederace')|E]: $VALUE|=+0$" # todo: CHANGED (predtym: Počet členů [Concept('confederation','konfederace')|E]: $VALUE|=+0$)
+ TOO_MANY_CONFEDERATION_VASSALS_REASON: "Počet členů [Concept('nomadic_confederation','kočovné konfederace')|E]: $VALUE|=+0$"
  CONFEDERATION_CULTURE_REASON: "[recipient.GetShortUINameNoTooltip|U] vládne [Concept('nomadic_confederation','kočovné konfederaci')|E] a sdílí tvou [Concept('culture','kulturu')|E]: $VALUE|=+0$" # todo: CHANGED (predtym: [recipient.GetShortUINameNoTooltip|U] vládne [Concept('confederation','konfederaci')|E] a sdílí tvou [Concept('culture',)
  ANOTHER_CULTURE_CONFEDERATION_REASON: "Existuje [Concept('nomadic_confederation','kočovná konfederace')|E] [Concept('culture','kultury')|E] [recipient.Custom('CZ_ShortUINameNoTooltip_G')]: $VALUE|=+0$" # todo: CHANGED (predtym: Existuje [Concept('confederation','konfederace')|E] kultury [recipient.Custom('CZ_ShortUINameNoTooltip_G')]: $VALUE|=+0$)
  LIEGE_LOW_LEGITIMACY_REASON: "Nízká [Concept('legitimacy','legitimita')|E] tvého [Concept('top_liege','nejvyššího lenního pána')|E]: $VALUE|=+0$"
@@ -37,11 +37,11 @@
  VASSAL_OR_TRIBUTARY_REASON: "[recipient.GetShortUIName|U] je tvým [Concept('vassal','vazalem')|E] nebo [Concept('tributary','tributářem')|E]: $VALUE|=+0$"
  NOMADIC_AUTHORITY_REASON: "Dojde ke snížení [Concept('nomadic_authority','dominance')|E]: $VALUE|=+0$"
  TRIBAL_AUTHORITY_REASON: "Dojde ke snížení [Concept('tribal_authority','kmenové autority')|E]: $VALUE|=+0$"
- CONFEDERATION_MEMBER_REASON: "[recipient.GetShortUIName|U] je členem [Concept('nomadic_confederation','kočovné konfederace')|E]: $VALUE|=+0$" # todo: CHANGED (predtym: [recipient.GetShortUIName|U] je členem [Concept('confederation','konfederace')|E]: $VALUE|=+0$)
+ CONFEDERATION_MEMBER_REASON: "[recipient.GetShortUIName|U] [CharAreIs(recipient)] [Select_CString(recipient.IsFemale,'členkou','členem')] [Concept('nomadic_confederation','kočovné konfederace')|E]: $VALUE|=+0$"
  JUST_SETTLED_REASON: "[recipient.GetShortUIName|U] [Select_CString(recipient.IsLocalPlayer,'jsi','je')] [Concept('tributary','tributářem')|E] a [Select_CString(recipient.IsFemale,'usadila','usadil')] se před méně než #V 3#! lety: $VALUE|=+0$"
- LEFT_YOUR_CONFEDERATION_REASON: "[Select_CString(recipient.IsFemale,'Nedávno opustila','Nedávno opustil')] tvou [Concept('nomadic_confederation','kočovnou konfederaci')|E]: $VALUE|=+0$" # todo: CHANGED (predtym: [Select_CString(recipient.IsFemale,'Nedávno opustila','Nedávno opustil')] tvou [Concept('confederation','konfederaci')|E)
+ LEFT_YOUR_CONFEDERATION_REASON: "[Select_CString(recipient.IsFemale,'Nedávno opustila','Nedávno opustil')] tvou [Concept('nomadic_confederation','kočovnou konfederaci')|E]: $VALUE|=+0$"
  confederation_interaction_aibehavior_claimant_tt: "[recipient.GetSheHe|U] je [Concept('claimant','pretendentem')|E] na vedení tvé [Concept('nomadic_confederation','kočovné konfederace')|E]: $VALUE|=+0$" # todo: CHANGED (predtym: Je [Concept('claimant','pretendentem')|E] na vedení tvé [Concept('confederation','konfederace')|E]: $VALUE|=+0$)
- confederation_offerer_illegitimate_tt: "V čele tvé [Concept('nomadic_confederation','kočovné konfederace')|E] stojí nelegitimní [Concept('ruler','vládce')|E]: $VALUE|=+0$" # todo: CHANGED (predtym: V čele tvé [Concept('confederation','konfederace')|E] stojí nelegitimní [Concept('ruler','vládce')|E]: $VALUE|=+0$)
+ confederation_offerer_illegitimate_tt: "V čele tvé [Concept('nomadic_confederation','kočovné konfederace')|E] stojí nelegitimní [Concept('ruler','vládce')|E]: $VALUE|=+0$"
  offer_confederation_offerer_rival_tt: "Je [Concept('rival','sokem')|E] tvého [Concept('top_liege','nejvyššího lenního pána')|E]: $VALUE|=+0$"
  offer_confederation_offerer_nemesis_tt: "Je [Concept('nemesis','úhlavním nepřítelem')|E] tvého [Concept('top_liege','nejvyššího lenního pána')|E]: $VALUE|=+0$"
  offer_confederation_offerer_vassal_opinion_tt: "[Concept('opinion','Mínění')|EU] [Concept('powerful_vassals','mocných vazalů')|E] tvého [Concept('realm','panství')|E]: $VALUE|=+0$ #weak (max. +20)#!"
@@ -49,8 +49,8 @@
  offer_confederation_independence_war_reverse_tt: "[Select_CString(ROOT.Char.IsFemale,'Vybojovala','Vybojoval')] sis nezávislost na [recipient.Custom('CZ_ShortUINameNoTooltip_L')]: $VALUE|=+0$"
  bankrupt_reason_liege: "Tvůj [Concept('top_liege','nejvyšší lenní pán')|E] je na mizině: $VALUE|+=0$"
  OFFER_CONFEDERATION_INTERACTION_NOTIFICATION: "Abychom se ubránili lovcům těchto zemí, neměli bychom se my, vyzáblí vlci, semknout?"
- unlock_leave_confederation_decision_tt: "Lze použít #high $leave_confederation_decision$#! [Concept('decision','rozhodnutí')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- confederation_defensive_wars_tt: "Automaticky se zapojíš do obranných [Concept('wars','válek')|E] [Concept('nomadic_confederation','kočovné konfederace')|E]" # todo: CHANGED (predtym: Automaticky se zapojíš do obranných [Concept('wars','válek')|E] [Concept('confederation','konfederace')|E])
+ unlock_leave_confederation_decision_tt: "Lze použít [Concept('decision','rozhodnutí')|E] #high $leave_confederation_decision$#!"
+ confederation_defensive_wars_tt: "Automaticky se zapojíš do obranných [Concept('wars','válek')|E] [Concept('nomadic_confederation','kočovné konfederace')|E]"
  FORCED_TO_JOIN_WAR_REASON: "[recipient.GetShortUINameNoTooltip|U] [Select_CString(recipient.IsLocalPlayer,'budeš','bude')] [Select_CString(recipient.IsFemale,'donucena','donucen')] vstoupit do [Concept('war','války')|E]: $VALUE|=+0$"
  TAKING_OVER_DEFENSIVE_WAR_REASON: "Tví [Concept('confederates','konfederáti')|E] pomohou [recipient.Custom('CZ_ShortUINameNoTooltip_D')] v obranné [Concept('war','válce')|E]: $VALUE|=+0$"
  confederates_joining_recipient_war_tt: "Tví [Concept('confederates','konfederáti')|E] pomohou [recipient.Custom('CZ_ShortUIName_D')] jako obránci ve [Concept('war','válce')|E]"
@@ -76,7 +76,7 @@
  msg_joined_confederation: "Nový konfederát: [joiner.GetShortUINameNoTooltip|U]"
  msg_joined_confederation_desc: "[joiner.GetUIName|U] [CharHaveHas( joiner )] už patří do konfederace [confederation.GetName]" # todo: CHANGED (predtym: [joiner.GetUIName|U] [Select_CString(joiner.IsLocalPlayer,'už patříš','už patří')] do konfederace [confederation.GetName)
  msg_left_confederation: "Ztracený konfederát: [left_confederation.GetShortUINameNoTooltip]" # todo: NEW TRANSLATION
- msg_left_confederation_desc: "[left_confederation.GetUIName|U] [CharHaveHas( left_confederation )] konfederaci [confederation.GetName]" # todo: NEW TRANSLATION
+ msg_left_confederation_desc: "[CZProDrop(left_confederation,'opustila','opustil')|U] konfederaci [confederation.GetName]"
  mpo_interactions_events.0003.opening: "[Select_CString(ROOT.Char.IsFemale,'Má sestro, má vznešená ochránkyně,','Můj bratře, můj vznešený ochránce,')]"
  mpo_interactions_events.0003.desc: "Budu ctít zásady konfederace [confederation.GetName]. Společně obstojíme!\n\nKaždý meč, který se rozmáchne proti tvému hrdlu, narazí na mou čepel. Žádný šíp mířící na tvé srdce nebude rychlejší než můj štít."
  mpo_interactions_events.0003.a: "Máme [Select_CString(recipient.IsFemale,'ji','ho')] na své straně."
@@ -85,7 +85,7 @@
  mpo_interactions_events.0004.desc_join: "Odběhni zpátky do své díry, kryso. Nepotřebujeme tě."
  mpo_interactions_events.0004.desc_offer: "Ne. Nebudu patřit k žádné ubohé konfederaci."
  mpo_interactions_events.0004.a: "Krysa je chytrá. Ty ne."
- RECENTLY_LEFT_CONFEDERATION_REASON: "Nedávný odchod z tvé [Concept('nomadic_confederation','kočovné konfederace')|E]: $VALUE|=+0$" # todo: CHANGED (predtym: Nedávný odchod z tvé [Concept('confederation','konfederace')|E]: $VALUE|=+0$)
+ RECENTLY_LEFT_CONFEDERATION_REASON: "Nedávný odchod z tvé [Concept('nomadic_confederation','kočovné konfederace')|E]: $VALUE|=+0$"
  nomad_vassal_modify_vassal_contract_interaction: "Požádat o změnu smlouvy"
  nomad_vassal_modify_vassal_contract_interaction_send: "Požádat o změnu"
  nomad_vassal_modify_vassal_contract_interaction_desc: "S [secondary_recipient.Custom('CZ_ShortUINameNoTooltip_I')] znovu vyjednat podmínky [Concept('vassal_contract','vazalské smlouvy')|E] pro [puppet_or_actor.Custom('CZ_ShortUIName_A')]"
@@ -126,7 +126,7 @@
  mpo_interaction_ask_for_paiza_desc: "Získáš [Concept('artifact','artefakt')|E] v podobě pajdzy a zavážeš se k [Concept('obedient','poslušnosti')|E]"
  mpo_interaction_ask_for_paiza_notification: "Žádám o možnost jezdit pod tvou ochranou. Uděl mi pajdzu, vyraženou tvou vlastní rukou, a já ti za to slíbím poslušnost. Zavážu se ti svými stády, svými jezdci i vlastním slovem."
  mpo_interaction_leverage_khan_authority: "Využít chánské autority"
- mpo_interaction_leverage_khan_authority_desc: "Odebrat [recipient.Custom('CZ_ShortUIName_D')] část [Concept('herd','stáda')|E] a [Concept('gold','zlato')|E] a pokud možno si vynutit [Concept('obedient','poslušnost')|E].\n@alert_icon! [Concept('gurkhan','Gürkhan')|EU] může na toto zneužití pravomocí zareagovat." # todo: CHANGED MINOR
+ mpo_interaction_leverage_khan_authority_desc: "Odebrat [recipient.Custom('CZ_ShortUIName_D')] část [Concept('herd','stáda')|E] a [Concept('gold','zlata')|E] a pokud možno si vynutit [Concept('obedient','poslušnost')|E].\n@alert_icon! [Concept('gurkhan','Gürkhan')|EU] může na toto zneužití pravomocí zareagovat."
  mpo_decisions_events.paiza_granted: "Pajdza udělena"
  REMOVE_COST_BEFRIEND_SCHEME: "Odstraňuje náklady na [Concept('scheme','intriku')|E] [GetScheme('befriend').GetTypeName] vyjádřené v @prestige_icon![Concept('prestige','prestiži')|E]"
  I_HAVE_FREE_BEFRIEND_SCHEME: "Odstraňuje náklady na [Concept('scheme','intriku')|E] [GetScheme('befriend').GetTypeName] vyjádřené v @prestige_icon![Concept('prestige','prestiži')|E]"
@@ -346,8 +346,8 @@
  BLOOD_BROTHERHOOD_OPINION_TRAIT_GREGARIOUS: "Rys [GetTrait('gregarious').GetName(recipient.Self)] podporuje vznik vztahu [Concept('blood_brothers','pokrevních bratrů')|E]: $VALUE|=+0$"
  BLOOD_BROTHERHOOD_OPINION_TRAIT_JUST: "Rys [GetTrait('just').GetName(recipient.Self)] podporuje vznik vztahu [Concept('blood_brothers','pokrevních bratrů')|E]: $VALUE|=+0$"
  BLOOD_BROTHERHOOD_OPINION_TRAIT_LOYAL: "Rys [GetTrait('loyal').GetName(recipient.Self)] podporuje vznik vztahu [Concept('blood_brothers','pokrevních bratrů')|E]: $VALUE|=+0$"
- RECIPIENT_AT_WAR_REASON: "[recipient.GetShortUIName] [Select_CString(recipient.IsLocalPlayer,'jsi','je')] ve [Concept('war','válce')|E]: $VALUE|=+0$" # todo: CHANGED (predtym: [recipient.GetShortUIName|U] [Select_CString(recipient.IsLocalPlayer,'jsi','je')] ve válce: $VALUE|=+0$)
- RECIPIENT_AT_DEFENSIVE_WAR_REASON: "[recipient.GetShortUIName] [Select_CString(recipient.IsLocalPlayer,'jsi','je')] v obranné [Concept('war','válce')|E]: $VALUE|=+0$" # todo: CHANGED (predtym: [recipient.GetShortUIName|U] [Select_CString(recipient.IsLocalPlayer,'jsi','je')] v obranné válce: $VALUE|=+0$)
+ RECIPIENT_AT_WAR_REASON: "[recipient.GetShortUIName] [Select_CString(recipient.IsLocalPlayer,'jsi','je')] ve [Concept('war','válce')|E]: $VALUE|=+0$"
+ RECIPIENT_AT_DEFENSIVE_WAR_REASON: "[recipient.GetShortUIName] [Select_CString(recipient.IsLocalPlayer,'jsi','je')] v obranné [Concept('war','válce')|E]: $VALUE|=+0$"
  BLOOD_BROTHER_ETHOS_REASON: "Kulturní [Concept('ethos','étos')|E] u [recipient.Custom('CZ_ShortUIName_G')]: $VALUE|=+0$"
  BLOOD_BROTHER_GENDER_REASON: "Nemáte stejné pohlaví: $VALUE|=+0$"
  BLOOD_BROTHER_TRUCE_REASON: "Příměří uzavřené prostřednictvím sňatku: $VALUE|=+0$"
@@ -516,9 +516,9 @@
  gok_cb_event_troops_quality_tt: "Získá bojeschopné, případně i jedinečné [Concept('special_troops','vojsko z událostí')|E], jehož velikost odpovídá [Concept('realm','panství')|E] [gok_victim.Custom('CZ_ShortUIName_G')]"
  gok_cb_event_troops_siege_tt: "Získá [Concept('special_troops','vojsko z událostí')|E] s [Concept('siege_weapons','obléhacími zbraněmi')|E], jehož velikost odpovídá [Concept('realm','panství')|E] [gok_victim.Custom('CZ_ShortUIName_G')]"
  make_blood_brother_interaction_intergender_req: "[Concept('blood_brothers','Pokrevními bratry')|EU] opačného pohlaví se mohou stát pouze dva [Concept('rulers','vládci')|E]"
- join_confederation_neighboring_foe_tt: "Nedaleký [Concept('ruler','vládce')|E] ohrožuje [Concept('nomadic_confederation','kočovnou konfederaci')|E]: $VALUE|=+0$" # todo: CHANGED (predtym: Nedaleký [Concept('ruler','vládce')|E] ohrožuje [Concept('confederation','konfederaci')|E]: $VALUE|=+0$)
- join_confederation_abandoned_confederation_tt: "[Select_CString(GetPlayer.IsFemale,'Opustila','Opustil')] jsi [Concept('nomadic_confederation','kočovnou konfederaci')|E]: $VALUE|=+0$" # todo: CHANGED (predtym: [Select_CString(GetPlayer.IsFemale,'Opustila','Opustil')] jsi [Concept('confederation','konfederaci')|E]: $VALUE|=+0$)
- JOINING_CONFEDERATION_WAR_REASON: "Připojíš se k obranné válce [Concept('nomadic_confederation','kočovné konfederace')|E]: $VALUE|=+0$" # todo: CHANGED (predtym: Připojíš se k obranné [Concept('war','válce')|E] [Concept('confederation','konfederace')|E]: $VALUE|=+0$)
+ join_confederation_neighboring_foe_tt: "Nedaleký [Concept('ruler','vládce')|E] ohrožuje [Concept('nomadic_confederation','kočovnou konfederaci')|E]: $VALUE|=+0$"
+ join_confederation_abandoned_confederation_tt: "[Select_CString(GetPlayer.IsFemale,'Opustila','Opustil')] jsi [Concept('nomadic_confederation','kočovnou konfederaci')|E]: $VALUE|=+0$"
+ JOINING_CONFEDERATION_WAR_REASON: "Připojíš se k obranné válce [Concept('nomadic_confederation','kočovné konfederace')|E]: $VALUE|=+0$"
  join_confederation_interaction: "Vstoupit do konfederace"
  join_confederation_interaction_desc: "Požádat [recipient.Custom('CZ_ShortUINameNoTooltip_A')] o přijetí do [Concept('nomadic_confederation','kočovné konfederace')|E]" # todo: CHANGED (predtym: Požádat [recipient.Custom('CZ_ShortUINameNoTooltip_A')] o přijetí do [Concept('confederation','konfederace')|E])
  join_confederation_loyal_tt: "[GetTrait('loyal').GetName( ROOT.Char )|U]: $VALUE|=+0$"

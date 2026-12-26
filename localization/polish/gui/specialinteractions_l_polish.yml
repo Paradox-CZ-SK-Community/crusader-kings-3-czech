@@ -597,7 +597,7 @@
  GRANT_TITLE_LEASED_OUT_VASSAL: "#T Včetně [Concept('leased','pronajatých')|E] [Concept('holdings','držav')|E]: #!\n[Title.GetLeasedOutVassalList]"
  THEOCRATIC_LEASE_VASSAL: "[TITLE.GetName] ([Concept('church_property','církevní majetek')|E])"
  REVOKABLE_LEASE_VASSAL: "[TITLE.GetName] ([TITLE_2.GetName])"
- TITLE_CONTAINS_MARKET_CAPITAL: "Drží [Concept('market_capital','hlavní sídlo trhu')|E] titulu [Title.GetTradeMarketCapitalTitle.GetTradeMarket.GetNameNoTooltip]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ TITLE_CONTAINS_MARKET_CAPITAL: "Drží [Concept('market_capital','hlavní sídlo trhu')|E]: [Title.GetTradeMarketCapitalTitle.GetTradeMarket.GetNameNoTooltip]"
  REVOKE_TITLE_PRESSED_CLAIM: "Na [Title.Custom('CZ_LandedName_A')] máš [Concept('pressed_claim','uplatněný nárok')|E]"
  REVOKE_TITLE_UNPRESSED_CLAIM: "Na [Title.Custom('CZ_LandedName_A')] máš [Concept('unpressed_claim','neuplatněný nárok')|E]"
  FAITH_IS_REFORMED: "[CHARACTER.GetFaith.GetName] je [Concept('organized','organizovanou')|E] [Concept('faith','vírou')|E]"
@@ -624,7 +624,7 @@
  DECLARED_WAR_REASON: "Vyhlášení [Concept('war','války')|E] proti mně: $VALUE|=+0$"
  IS_AT_WAR_REASON: "Jsi ve [Concept('war','válce')|E]: $VALUE|=+0$"
  IS_AT_WAR_WITH_TARGET_REASON: "[secondary_recipient.GetShortUIName] válčí s [recipient.GetShortUIName]: $VALUE|+0$"
- IS_POW_REASON: "[secondary_recipient.GetShortUIName] je [Concept('prisoner','zajatcem')|E] v probíhajících [Concept('war','válce')|E] [recipient.Custom('CZ_ShortUIName_G')]: $VALUE|+0$" # todo: CHANGED (predtym: [secondary_recipient.GetShortUIName] je válečným zajatcem: $VALUE|+0$) # todo: CONCEPT CASE
+ IS_POW_REASON: "[secondary_recipient.GetShortUIName] je [Concept('prisoner','zajatcem')|E] v probíhající [Concept('war','válce')|E] [recipient.Custom('CZ_ShortUIName_G')]: $VALUE|+0$"
  GRANT_REVOKE_VIEW_WRONG_HOLDING_TYPE: "#T Nesprávný typ [Concept('holding','državy')|E]#!\nPostavy s vládou [GetPlayer.GetGovernment.GetName] nemohou efektivně držet državy typu [Title.GetProvince.GetHolding.GetType.GetName|V], a proto z nich nezískají žádné [Concept('taxes','daně')|E] ani [Concept('levies','odvedence')|E]"
  EXISTING_ALLIANCES_REASON: "Tvůj současný počet [Concept('alliances','aliancí')|E]: $VALUE|=+0$"
  THEIR_EXISTING_ALLIANCES_REASON: "Současný počet [Concept('alliances','aliancí')|E] [recipient.GetShortUINamePossessive]: $VALUE|=+0$"
@@ -756,7 +756,7 @@
  INFLUENCE_SEND_OPTION: "Vynaložit @influence_icon![Concept('influence','vliv')|E]"
  HISTORICAL_ADMIN_REASON: "Historické vazby kultury [recipient.GetCulture.GetName] k [Concept('government_bureaucratic_type','byrokratické')|E] [Concept('government','vládě')|E]: $VALUE|=+0$"
  WILL_BE_VASSALIZED_REASON: "Stane se tvým [Concept('vassal','vazalem')|E]: $VALUE|=+0$"
- WILL_BECOME_PUPPET_REASON: "Bude sloužit [puppet_or_actor.Custom('CZ_ShortUIName_G')] jako [puppet|E]: $VALUE|=+0$" # todo: NEW TRANSLATION
+ WILL_BECOME_PUPPET_REASON: "Stane se [Concept('puppet','loutkou')|E] [puppet_or_actor.Custom('CZ_ShortUIName_G')]: $VALUE|=+0$"
  RIVAL_VASSAL_REASON: "Soupeřící [Concept('vassal','vazal')|E] v [Concept('realm','panství')|E]: $VALUE|=+0$"
  negotiate_settlement_title_cant_receive_reason_higher_tier_without_county: "[recipient.GetShortUINameNotMe] musí spolu s [target.GetName] držet nebo obdržet alespoň jedno hrabství"
  AI_ACCEPT_assume_house_bloc_leadership_interaction_requirement_tt: "Více než #V 51 %#! [Concept('member_houses','členských rodů')|E] [Concept('bloc','bloku')|E] má [Concept('house_head','hlavu rodu')|E], která je s [actor.GetShortUIName] [Concept('allied','spojena aliancí')|E], je jím [Concept('cowed','vyděšena')|E], patří mezi jeho [Concept('friends','přátele')|E], je s ním v [Concept('lover','mileneckém vztahu')|E], je jeho [Concept('vassal','vazalem')|E] či poddaným některého z jeho vazalů nebo je jím [Concept('hooked','držena v šachu pákou')|E], případně mu jako svému [Concept('dynast','hlavě dynastie')|E] dluží věrnost: $VALUE|=+0$"
@@ -861,18 +861,18 @@
  SWAY_TO_RITE_CATHEDRAL_STARTED_REASON: "$pam_grand_cathedral_started_modifier$: $VALUE|=+0$"
  SWAY_TO_RITE_CATHEDRAL_COMPLETED_REASON: "$pam_grand_cathedral_completed_modifier$: $VALUE|=+0$"
  SWAY_TO_RITE_ESTATE_REASON: "[Concept('ecclesiastical_domicile_building','budova církevního domicilu')|EU] [GetDomicileBuilding('ecclesiastical_domicile_main_02').GetName]: $VALUE|=+0$"
- AI_ACTOR_RECIPIENT_SPOUSE_REASON: "[actor.GetShortUIName] [CharAreIs(actor)] [recipient.Custom('CZ_ShortUIName_G')|U] [Concept('spouse','Choť')|E]: $VALUE|=+0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- AI_ACTOR_RECIPIENT_CLOSE_FAMILY_REASON: "[actor.GetShortUIName] [CharAreIs(actor)] [recipient.Custom('CZ_ShortUIName_G')|U] [Concept('close_family','Blízká rodina')|E]: $VALUE|=+0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- AI_RECIPIENT_GOLD_REASON: "[recipient.Custom('CZ_ShortUIName_G')|U] [Concept('gold_i','@gold_icon!')|E][Concept('gold','Zlato')|E]: $VALUE|=+0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ AI_ACTOR_RECIPIENT_SPOUSE_REASON: "[actor.GetShortUIName] je [Concept('spouse','chotí')|E] [recipient.Custom('CZ_ShortUIName_G')]: $VALUE|=+0$"
+ AI_ACTOR_RECIPIENT_CLOSE_FAMILY_REASON: "[actor.GetShortUIName] je z [Concept('close_family','blízké rodiny')|E] [recipient.Custom('CZ_ShortUIName_G')]: $VALUE|=+0$"
+ AI_RECIPIENT_GOLD_REASON: "[gold_i|E][Concept('gold','Zlato')|E] [recipient.Custom('CZ_ShortUIName_G')]: $VALUE|=+0$"
  AI_RECIPIENT_AFFORD_ACTOR_LOAN_REASON: "[recipient.GetShortUIName|U] [Select_CString(recipient.IsLocalPlayer,'si nemůžeš','si nemůže')] dovolit splatit: $VALUE|=+0$"
- AI_RECIPIENT_CAN_REPUDIATE_LOAN_REASON: "[recipient.Custom('CZ_ShortUIName_G')|U] [Concept('faith','Víra')|E] může odmítnout [Concept('usury','lichva')|E]: $VALUE|=+0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- AI_ACTOR_RECIPIENT_ALLIED_REASON: "[actor.GetShortUIName] [CharAreIs(actor)] [recipient.Custom('CZ_ShortUIName_G')|U] [Concept('ally','Spojenec')|E]: $VALUE|=+0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- RECIPIENT_TRADE_ROUTES_IN_ACTOR_CAPITAL_MARKET_REASON: "[recipient.Custom('CZ_ShortUIName_G')|U] [Concept('routes','Trasy')|E] na trhu [actor.GetCapitalLocation.GetTitle.GetTradeMarket.GetName|l]: $VALUE|=+0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ AI_RECIPIENT_CAN_REPUDIATE_LOAN_REASON: "[Concept('faith','Víra')|E] [recipient.Custom('CZ_ShortUIName_G')] může odmítnout [Concept('usury','lichvu')|E]: $VALUE|=+0$"
+ AI_ACTOR_RECIPIENT_ALLIED_REASON: "[actor.GetShortUIName] je [Concept('ally','spojencem')|E] [recipient.Custom('CZ_ShortUIName_G')]: $VALUE|=+0$"
+ RECIPIENT_TRADE_ROUTES_IN_ACTOR_CAPITAL_MARKET_REASON: "[Concept('routes','Trasy')|E] [recipient.Custom('CZ_ShortUIName_G')] na trhu [actor.GetCapitalLocation.GetTitle.GetTradeMarket.GetName|l]: $VALUE|=+0$"
  RECIPIENT_NOT_TRADING_IN_ACTOR_CAPITAL_MARKET_REASON: "Neobchoduje[CZTradeMarketAt(actor.GetCapitalLocation.GetTitle.GetTradeMarket)]: $VALUE|=+0$"
  RECIPIENT_ACTOR_DIASPORIC_REASON: "Sdílená [Concept('tradition','tradice')|E] [GetCultureTradition('tradition_diasporic').GetName]: $VALUE|=+0$"
  SAME_FAITH_REASON: "Sdílená [CZFaithAdjDecline(actor.GetFaith,'á')|l] [Concept('faith','víra')|E]: $VALUE|=+0$"
  AI_RECIPIENT_IS_REPUBLIC_REASON: "Má [Concept('republican','republikánskou')|E] formu vlády: $VALUE|=+0$"
  AI_RECIPIENT_INHERITED_LOAN_REASON: "[recipient.GetShortUIName|U] [Select_CString(recipient.IsLocalPlayer,'se chceš','se chce')] zbavit zděděné [Concept('loan','půjčky')|E]: $VALUE|=+0$"
- AI_RECIPIENT_LOAN_DURATION_REASON: "[recipient.Custom('CZ_ShortUIName_G')|U] [Concept('loan','Půjčka')|E] je dlouhodobá: $VALUE|=+0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- AI_RECIPIENT_LOAN_REMINDERS_REASON: "Upomínky ohledně [Concept('loan','půjčky')|E] od [actor.Custom('CZ_ShortUIName_G')|U]: $VALUE|=+0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ AI_RECIPIENT_LOAN_DURATION_REASON: "[Concept('loan','Půjčka')|E] [recipient.Custom('CZ_ShortUIName_G')] trvá už dlouho: $VALUE|=+0$"
+ AI_RECIPIENT_LOAN_REMINDERS_REASON: "Upomínky ohledně [Concept('loan','půjčky')|E] od [actor.Custom('CZ_ShortUIName_G')]: $VALUE|=+0$"
  AI_RECIPIENT_LOAN_CUT_LOSSES_REASON: "[actor.GetShortUIName|U] by [Select_CString(actor.IsFemale,'odpustila','odpustil')] část [Concept('loan','půjčky')|E]: $VALUE|=+0$"

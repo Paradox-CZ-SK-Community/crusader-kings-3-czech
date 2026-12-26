@@ -22,8 +22,8 @@
  estate_unlock_granary_decision_capital_tt: "#weak Tvůj [Concept('estate','statek')|E] leží v [Concept('capital','hlavním sídle')|E]#!"
  estate_unlock_granary_decision_terrain_tt: "#weak Tvůj [Concept('estate','statek')|E] leží v [Concept('terrain','terénu')|E] typu [domicile_owner.GetDomicile.GetLocation.GetTerrain.GetName]#!"
  estate_unlock_granary_decision_control_tt: "#weak [domicile_owner.GetDomicile.GetLocation.GetCounty.GetName] trpí sníženou úrovní [Concept('county_control','kontroly hrabství')|E]#!"
- estate_unlock_granary_decision_prosperity_1_tt: "#weak [domicile_owner.GetDomicile.GetLocation.GetCounty.GetName] má alespoň [EmptyScope.ScriptValue('estate_granary_prosperity_bonus_1_value')|V0] [Concept('prosperity','prosperity')|E]#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- estate_unlock_granary_decision_prosperity_2_tt: "#weak [domicile_owner.GetDomicile.GetLocation.GetCounty.GetName] má alespoň [EmptyScope.ScriptValue('estate_granary_prosperity_bonus_2_value')|V0] [Concept('prosperity','prosperity')|E]#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ estate_unlock_granary_decision_prosperity_1_tt: "#weak [domicile_owner.GetDomicile.GetLocation.GetCounty.GetName] má alespoň [EmptyScope.ScriptValue('estate_granary_prosperity_bonus_1_value')|V0] [Concept('prosperity','prosperity')|E]#!"
+ estate_unlock_granary_decision_prosperity_2_tt: "#weak [domicile_owner.GetDomicile.GetLocation.GetCounty.GetName] má alespoň [EmptyScope.ScriptValue('estate_granary_prosperity_bonus_2_value')|V0] [Concept('prosperity','prosperity')|E]#!"
  estate_unlock_granary_decision_epidemic_tt: "#weak [CZPrepV(domicile_owner.GetDomicile.GetLocation.GetNameNoTooltip)|U] [CZProvName(domicile_owner.GetDomicile.GetLocation,'L')] řádí [Concept('epidemic','epidemie')|E], a tak místní za tvé obilí zaplatí ještě víc#!"
  hold_triumph_decision: "Uspořádat triumf"
  hold_triumph_decision_desc: "Triumfy patří mezi nejstarší a nejuctívanější římské tradice. V dávných dobách vítězný generál přicházel do Říma za jásajícím davem a největšími poctami — na jeden den byl téměř roven bohu. Dnes budou lidé slavit mé největší úspěchy a prosperitu, kterou jsem jim [Select_CString(ROOT.Char.IsFemale,'přinesla','přinesl')]!$ep3_triumph_influence_cost_desc$"
@@ -233,9 +233,9 @@
  become_landless_adventurer_decision_tier_tt: "Musíš být [Concept('count','hrabětem')|E] nebo [Concept('duke','vévodou')|E]"
  become_landless_adventurer_decision_domain_size_tt: "Tvá [Concept('domain','doména')|E] nesmí být větší než #V 3#! [Concept('holdings','državy')|E]"
  become_landless_adventurer_decision_title_scope_tt: "#negative_value Všechny tvé [Concept('titles','tituly')|E] a [Concept('vassals','vazalové')|E] přejdou na [THIS.Char.GetName]#!" # todo: CHANGED (predtym: negative_value Všechny tvé [Concept('landed','zeměpanské')|E] [Concept('titles','tituly')|E] a [Concept('vassals','vazal)
- become_landless_adventurer_decision_title_created_tt: "#negative_value Všechny tvé [Concept('titles','tituly')|E] přejdou na nového místního [Concept('ruler','vládce')|E]#!" # todo: CHANGED (predtym: negative_value Všechny tvé [Concept('landed','zeměpanské')|E] [Concept('titles','tituly')|E] přejdou na nového místního )
- gdp_recently_became_merchant_decision_cooldown_tt: "[Concept('merchant','Kupec')|E] jsi už #V 5 let#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- gdp_become_adventurer_debtors_to_contracts_tt: "@alert_icon! #M Tvé půjčky budou odpuštěny a všichni dřívější dlužníci budou přidáni do tvého [Concept('contact_list','seznamu patronů')|E]#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ become_landless_adventurer_decision_title_created_tt: "#negative_value Všechny tvé [Concept('titles','tituly')|E] přejdou na nového místního [Concept('ruler','vládce')|E]#!"
+ gdp_recently_became_merchant_decision_cooldown_tt: "Už #V 5 let#! máš postavení [Concept('merchant','kupce')|E]"
+ gdp_become_adventurer_debtors_to_contracts_tt: "@alert_icon! #M Tvé půjčky budou odpuštěny a všichni dřívější dlužníci budou přidáni do tvého [Concept('contact_list','seznamu patronů')|E]#!"
  gdp_become_adventurer_debts_transferred_tt: "@alert_icon! #M Tvé dluhy přejdou na tvého nástupce#!"
  wipe_slate_decision: "Očistit se"
  wipe_slate_decision_desc: "Musí člověk navždy trpět za zločiny spáchané v těch nejzoufalejších okolnostech? Nemají snad všichni [ROOT.Char.GetFaith.GetAdherentNamePlural] nárok na cestu k vykoupení?\n\nS časem, úsilím a – což je nejdůležitější – #EMP penězi#! může svět odpustit hříchy všeho druhu."
@@ -302,9 +302,9 @@
  greek_backwater_modifier_removal_tt: "Každé [Concept('county','hrabství')|E] s [GetModifier('backwater_county_modifier').GetNameWithTooltip] a s více než #HIGH 50#! [Concept('prosperity','prosperity')|E] ztratí [Concept('county_modifier','modifikátor hrabství')|E]"
  no_backwater_counties_meet_criteria_tt: "@alert_icon! #alert_trial Žádné okresy momentálně nesplňují tato kritéria!#!"
  greek_backwater_modifier_region: "Řecko"
- backwater_county_eligible_modifier_removal_tt: "[Concept('prosperity','Prosperita')|E] alespoň jednoho [Concept('county','hrabství')|E] v podřízeném panství s [Concept('county_modifier','modifikátorem hrabství')|E] [GetModifier('backwater_county_modifier').GetName] je #V 50#! nebo vyšší" # todo: CHANGED (predtym: [Concept('development','Rozvoj')|E] alespoň jednoho [Concept('county','hrabství')|E] v podřízeném panství s [Concept('co)
+ backwater_county_eligible_modifier_removal_tt: "[Concept('prosperity','Prosperita')|E] alespoň jednoho [Concept('county','hrabství')|E] v podřízeném panství s [Concept('county_modifier','modifikátorem hrabství')|E] [GetModifier('backwater_county_modifier').GetName] je #V 50#! nebo vyšší"
  restored_greek_theme_modifier: "Obnovené Téma"
- restored_greek_theme_modifier_desc: "Tato postava obnovila Téma, aby překonala zlaté dny minulosti." # todo: CHANGED (predtym: Tato postava obnovila Téma, aby překonala zlaté dny minulosti.\n[Concept('governor_efficiency','Efektivita guvernéra')|E)
+ restored_greek_theme_modifier_desc: "Tato postava obnovila thému, aby překonala její někdejší zlatý věk."
  ep3_theme_not_backwater.t: "[target_theme.GetNameNoTierNoTooltip] – obnoveno"
  ep3_theme_not_backwater.desc: "Každé [Concept('county','hrabství')|E] [CZPrepV(target_theme.GetNameNoTierNoTooltip)] [target_theme.Custom('CZ_LandedNameNoTierNoTooltip_L')] ztratilo [GetModifier('backwater_county_modifier').GetName] [Concept('county_modifier','modifikátor hrabství')|E]"
  ep3_decisions_event.3001.opening: "[ROOT.Char.GetTopLiege.Custom2('AppropriateGreeting', ROOT.Char)]"
@@ -543,7 +543,7 @@
  embrace_responsibilities_decision_tooltip: "Umožníte si znovu dědit [Concept('titles','tituly')|E]"
  embrace_responsibilities_decision_confirm: "Zpět do práce"
  embrace_responsibilities_decision.tt.possible_heir_embraces_inheritance: "[ROOT.Character.GetTitledFirstName] znovu přijímá [Select_CString(ROOT.Character.IsFemale,'její','jeho')] dědictví"
- embrace_responsibilities_decision.tt.effects_delayed: "#WEAK Může trvat několik měsíců, než se [Concept('succession','nástupce')|E] usadí na svém novém místě#!" # todo: TERMINOLOGY succession -> nástupnictví (Concept 'succession': 'nástupce')
+ embrace_responsibilities_decision.tt.effects_delayed: "#WEAK Může trvat několik měsíců, než se nové [Concept('succession','nástupnictví')|E] ustálí#!"
  change_election_candidacy_status_decision: "Změnit status kandidatury v volbách"
  change_election_candidacy_status_decision_desc.reject: "#EMP Volba k vládnutí?#! To není volba, to je losování o otrávený pohár. Dávám přednost svému krbu a domovu před tím hnusným zmatkem."
  change_election_candidacy_status_decision_desc.embrace: "Po rozmyšlení jsem [Select_CString(ROOT.Char.IsFemale,'zjistila','zjistil')], že jsem možná... trochu #EMP příliš#! ukvapeně [Select_CString(ROOT.Char.IsFemale,'odmítla','odmítl')] možnost vyšší koruny. Pokud mě kolegové podpoří, kdo jsem, abych jim to [Select_CString(ROOT.Char.IsFemale,'odepřela','odepřel')]?"
@@ -606,7 +606,7 @@
  convert_to_feudalism_from_administrative_decision_desc: "Méně byrokracie a více #EMP činění#! tohle říše potřebuje. Pokud má [ROOT.Char.GetPrimaryTitle.GetNameNoTierNoTooltip] rozkvést, musíme se přestat vázat na věci, které nás brzdí."
  convert_to_feudalism_from_administrative_decision_confirm: "Přijmout [ROOT.Char.Custom('GetTribalReformGovernment')|U] způsoby"
  convert_to_feudalism_from_administrative_decision_tooltip: "Změnit typ [Concept('government','vlády')|E]"
- liege_has_realm_law_authority_0_tt: "Tvůj [Concept('liege','lenní pán')|E] má nejnižší úroveň [Concept('government_authority','vládní autorita')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ liege_has_realm_law_authority_0_tt: "Tvůj [Concept('liege','lenní pán')|E] má nejnižší úroveň [Concept('government_authority','vládní autority')|E]"
  you_have_governorship_rights_tt: "Tvůj [Concept('liege','lenní pán')|E] ti prostřednictvím [Concept('decision','rozhodnutí')|E] [GetDecisionWithKey('petition_liege_decision').GetName] udělil #high práva provinčního rodu#! ve tvé [GetPlayer.Custom('GetProvinceConcept')|l]"
  governorship_is_on_the_border_tt: "Tvá [GetPlayer.Custom('GetProvinceConcept')|l] hraničí s jiným [Concept('realm','panstvím')|E]"
  ep3_decisions_event.4070.t: "$major_decisions.0200.t$"
@@ -661,10 +661,10 @@
  seasoned_visitor_decision: "Cesty [ROOT.Char.Custom('CZ_FullNameNoTooltip_G')]"
  seasoned_visitor_decision_desc: "[Select_CString(ROOT.Char.IsFemale,'Cestovala','Cestoval')] jsem daleko a široko, [Select_CString(ROOT.Char.IsFemale,'navštívila','navštívil')] místa podivná a bizarní. Moudrost, kterou jsem [Select_CString(ROOT.Char.IsFemale,'nasbírala','nasbíral')], je nepřekonatelná, poklad pro každou zvědavou a učenou duši."
  seasoned_visitor_decision_tooltip: "Ohlédněte se za svými cestami"
- seasoned_visitor_decision_reward_desc: "Odemkneš nové [Concept('perks','talenty')|E] [Concept('lifestyle','životního stylu')|E] #EMP nebo#! vytvoříš knihu ([Concept('artifact','artefakt')|E]), která budoucím držitelům zvýší zisk [Concept('lifestyle_experience','zkušeností životního stylu')|E]\n#i Každých #V 12#! navštívených [Concept('points_of_interest','zajímavých míst')|E], až do #V 60#!, zvýší odměny#!" # todo: CHANGED NUMBER
+ seasoned_visitor_decision_reward_desc: "Odemkneš nové [Concept('perks','talenty')|E] [Concept('lifestyle','životního stylu')|E] #EMP nebo#! vytvoříš knihu ([Concept('artifact','artefakt')|E]), která budoucím držitelům zvýší zisk [Concept('lifestyle_experience','zkušeností životního stylu')|E]\n#i Každých #V 18#! navštívených [Concept('points_of_interest','zajímavých míst')|E], až do #V 90#!, zvýší odměny#!"
  seasoned_visitor_decision_confirm: "[Select_CString(ROOT.Char.IsFemale,'Viděla','Viděl')] jsem divy"
- seasoned_visitor_decision_not_enough_poi: "[Select_CString(GetPlayer.IsFemale,'Navštívila','Navštívil')] jsi #color_white 26#! [Concept('points_of_interest','zajímavých míst')|E] #weak (aktuálně: [THIS.Var('poi_visited').GetValue|V0])#!" # todo: CHANGED NUMBER
- seasoned_visitor_decision_not_enough_poi_advanced: "[Select_CString(GetPlayer.IsFemale,'Navštívila','Navštívil')] jsi #color_white 42#! [Concept('points_of_interest','zajímavých míst')|E] #weak (aktuálně: [THIS.Var('poi_visited').GetValue|V0])#!" # todo: CHANGED NUMBER
+ seasoned_visitor_decision_not_enough_poi: "[Select_CString(GetPlayer.IsFemale,'Navštívila','Navštívil')] jsi #color_white 35#! [Concept('points_of_interest','zajímavých míst')|E] #weak (aktuálně: [THIS.Var('poi_visited').GetValue|V0])#!"
+ seasoned_visitor_decision_not_enough_poi_advanced: "[Select_CString(GetPlayer.IsFemale,'Navštívila','Navštívil')] jsi #color_white 60#! [Concept('points_of_interest','zajímavých míst')|E] #weak (aktuálně: [THIS.Var('poi_visited').GetValue|V0])#!"
  NOT_ARTIFACT_CREATOR: "Není tvůrcem tohoto artefaktu"
  ep3_laamp_decision_event.1100.t: "$seasoned_visitor_decision$"
  ep3_laamp_decision_event.1100.desc: "Jasné slunce vycházející nad zasněženými horskými štíty, perlivé stoky rozlehlých měst, chrámy ukrývající nejzbožnější i nejzapadlejší duše.\n\nDíla lidí napříč staletími, zázraky přírody stvořené rukou, již vede [ROOT.Char.GetFaith.HighGodName] Všemohoucí. [Select_CString(ROOT.Char.IsFemale,'Viděla','Viděl')] jsem to všechno.\n\n[Select_CString(ROOT.Char.IsFemale,'Mluvila','Mluvil')] jsem s vysokými i nízkými, [Select_CString(ROOT.Char.IsFemale,'viděla','viděl')] jsem lidi žít mnoha způsoby. Taková pokladnice bystrých pozorování, mých bezchybných vzpomínek, by byla ceněným zázrakem pro každého s jiskrou zvědavosti... pokud se rozhodnu to sepsat."
@@ -776,7 +776,7 @@
  start_city_construction_decision_tooltip: "Udeř do země!"
  start_city_construction_decision_confirm: "Vezměte lopaty!"
  start_city_construction_decision_empty_holding: "Musíš být v [Concept('barony','baronství')|E], které nemá žádnou državu"
- start_city_construction_decision_more_rewards: "Splnění více volitelných požadavků nabídne další možnosti při zakládání města, včetně výstavby unikátních [Concept('buildings','budov')|E]\n\n#weak Po tomto budete moci založit více měst.\nPo dokončení budete mít šanci město si násilně přivlastnit.\n\nJinak bude město každý rok vyplácet dividendy. Výše závisí na součtu úrovní [Concept('building','budov')|E] v této [Concept('barony','baronství')|E] a na [Concept('prosperity','prosperitě')|E] hrabství, od [gold_i]25 až do [gold_i]200. Tato částka bude po každém roce po dokončení stavby postupně klesat.#!" # todo: CHANGED (predtym: Splnění více volitelných požadavků nabídne další možnosti při zakládání města, včetně výstavby unikátních [Concept('buil)
+ start_city_construction_decision_more_rewards: "Splnění více volitelných požadavků nabídne další možnosti při zakládání města, včetně výstavby jedinečných [Concept('buildings','budov')|E]\n\n#weak Poté budeš moci založit více měst.\nPo dokončení budeš mít možnost město si násilně přivlastnit.\n\nJinak bude město každý rok vyplácet dividendy. Výše závisí na součtu úrovní [Concept('building','budov')|E] v této [Concept('barony','baronství')|E] a na [Concept('prosperity','prosperitě')|E] hrabství, od [gold_i]25 až do [gold_i]200. Tato částka bude po každém roce po dokončení stavby postupně klesat.#!"
  ep3_laamp_decision_event.1130.t: "Osada [city_location.GetNameNoTooltip] — Začátek"
  ep3_laamp_decision_event.1130.desc: "Země pod mýma nohama je nedotčená lidskýma rukama. Zatím.\n\nAle už vidím, kde bude stát radnice. Kde obchodníci zváží své zboží a zaplatí daně pod bdělým okem stráží. Slyším zvony zvonící ve věži.\n\nZásoby jsou shromážděny, moji stoupenci netrpělivě čekají. Stačí mé slovo."
  ep3_laamp_decision_event.1130.a: "Začněme!"
@@ -787,7 +787,7 @@
  ep3_laamp_decision_event.1131.desc: "Před lety jsem [Select_CString(ROOT.Char.IsFemale,'stála','stál')] zde, když to bylo jen místo uprostřed divočiny. Teď je to hrdé město. Jak úžasné! Ale zajímá mě, zda je [city_location.GetCounty.GetTitle.GetHolder.GetName] tím správným, kdo zajistí budoucnost mého nového sídla.\n\nO desetiletí později se budou vyprávět příběhy o tom, jak jsem [Select_CString(ROOT.Char.IsFemale,'přišla','přišel')] do [CZProvNameNoTooltip(city_location,'G')], [Select_CString(ROOT.Char.IsFemale,'přinesla','přinesl')] jeho potenciál a..."
  ep3_laamp_decision_event.1131.a: "...[Select_CString(ROOT.Char.IsFemale,'dobyla','dobyl')] jsem ho!"
  ep3_laamp_decision_event.1131.b: "...[Select_CString(ROOT.Char.IsFemale,'odešla','odešel')] jsem, abych jinde dosáhl víc."
- ep3_laamp_decision_event.1131.b.desc: "Každý rok bude [city_location.GetHolding.GetHoldingType.GetName] vyplácet dividendy. Výše závisí na součtu úrovní [Concept('building','budov')|E] [CZPrepV(city_location.GetNameNoTooltip)] [CZProvName(city_location,'L')] a na [Concept('prosperity','prosperitě')|E] [city_location.GetCounty.GetName]." # todo: CHANGED (predtym: Každý rok bude město vyplácet dividendy. Výše závisí na součtu úrovní [Concept('building','budov')|E] [CZPrepV(city_loca)
+ ep3_laamp_decision_event.1131.b.desc: "Každý rok bude [city_location.GetHolding.GetHoldingType.GetName] vyplácet dividendy. Výše závisí na součtu úrovní [Concept('building','budov')|E] [CZPrepV(city_location.GetNameNoTooltip)] [CZProvName(city_location,'L')] a na [Concept('prosperity','prosperitě')|E] [city_location.GetCounty.GetName]."
  ep3_laamp_decision_event.1133.t: "Osada [city_location.GetName] — Síla vody"
  ep3_laamp_decision_event.1133.desc: "Nedaleko líně teče potok. S náležitými znalostmi, jako jsou ty mé, a pořádnou prací, jako je ta mých družiníků, ho můžeme odvést blíž k místu [city_location.GetName].\n\nPotom by stavba vodního mlýna měla být hračka. Může to být i větší mlýn, pokud zbydou prostředky."
  ep3_laamp_decision_event.1133.a: "Nádherné!"
@@ -834,7 +834,7 @@
  ep3_renounced_estate: "Poklidná zima"
  ep3_renounced_estate_desc: "Tato postava se stáhla ze všech povinností, aby dožila zbytek svého života mimo veřejné dění."
  tgp_western_renounced_estate: "Ušlechtilý odchod do ústraní"
- tgp_western_renounced_estate_desc: "Tato postava se rozhodla stáhnout ze světských záležitostí a péči o svou rodinu svěřit důstojnému nástupci." # todo: NEW TRANSLATION
+ tgp_western_renounced_estate_desc: "Tato postava se rozhodla stáhnout ze světských záležitostí a péči o svou rodinu svěřit důstojnému nástupci."
  ep3_decisions_event.4090.t: "Krok zpět"
  ep3_decisions_event.4090.desc: "Za zdmi statku křičí děti při hrách, vozíky naráží na větší kameny, obchodník křičí své zboží.\n\n[Select_CString(ROOT.Char.IsFemale,'Sloužila','Sloužil')] jsem [liege.Custom('CZ_TitledFirstName_D')] dostatečně dlouho.\n\nTyto zdi si samy nepostaví — a dům potřebuje pevné základy nade vše."
  ep3_decisions_event.4090.a: "Budu čekat."

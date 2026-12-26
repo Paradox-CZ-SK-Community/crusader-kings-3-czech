@@ -172,8 +172,8 @@
  purchase_land_interaction_desc: "Vyměňte své [Concept('gold','zlato')|E] za [Concept('title','titul')|E], abyste se [Select_CString(ROOT.Char.IsFemale,'stala','stal')] [Concept('landed','zeměpanským')|E] [Concept('ruler','vládcem')|E]"
  purchase_land_interaction_offer_gold: "@gold_icon! Zaplatit dvojnásobek"
  purchase_land_interaction_offer_gold_desc: "Nabídnout [recipient.GetShortUIName] dvojnásobek za [target.Custom('CZ_LandedName_A')] [gold_i|E][Concept('gold','zlata')|E]" # todo: CHANGED (predtym: Nabídnout [recipient.GetShortUIName] dvojnásobek za [target.Custom('CZ_LandedName_A')])
- purchase_land_interaction_offer_hook: "Nabídnout [hook_i][Concept('hook','páku')|E]" # todo: CHANGED (predtym: Nabídnout [hook_i][Concept('hook','páku')|E] na sobě)
- purchase_land_interaction_offer_hook_desc: "[recipient.GetShortUIName] na tebe bude mít [Concept('hook','páku')|E], kterou může [recipient.GetSheHe] použít, jak uzná za vhodné." # todo: CHANGED (predtym: [recipient.GetShortUIName|U] na tebe bude mít [Concept('hook','páku')|E], kterou může použít, jak uzná za vhodné.)
+ purchase_land_interaction_offer_hook: "Nabídnout [hook_i][Concept('hook','páku')|E]"
+ purchase_land_interaction_offer_hook_desc: "[recipient.GetShortUIName|U] na tebe získá [Concept('hook','páku')|E], kterou může použít, jak uzná za vhodné."
  purchase_land_interaction_offer_obligations: "Nabídnout zvýšené [Concept('vassal_obligations','povinnosti subjektů')|E]"
  purchase_land_interaction_offer_obligations_desc: "Tvá [Concept('vassal_contract','vazalská smlouva')|E] získá $feudal_tax_extortionate|E$ a $feudal_levies_extortionate|E$"
  PURCHASE_LAND_MINIMUM_COUNTY_TT: "#N [TARGET_CHARACTER.GetShortUIName] musí vlastnit alespoň #V 2#! [Concept('counties','hrabství')|E]#!"
@@ -189,15 +189,15 @@
  purchase_land_duchy_tt: "Abyste koupili [Concept('duchy','vévodství')|E], musíte mít alespoň [GetModifier( 'prestige_level_3' ).GetNameWithTooltip|L]"
  PURCHASE_LAND_DE_JURE_DUCHY_REASON: "[target.GetNameNoTier] je v rámci [Concept('de_jure','de iure')|E] [Concept('duchy','vévodství')|E] mého [Concept('capital','hlavního sídla')|E]: $VALUE|+=0$"
  PURCHASE_LAND_DE_JURE_KINGDOM_REASON: "[target.GetNameNoTier] je v rámci [Concept('de_jure','de iure')|E] [Concept('kingdom','království')|E] mého [Concept('capital','hlavního sídla')|E]: $VALUE|+=0$"
- PURCHASE_LAND_VALUE_REASON: "[Concept('prosperity','Blahobyt')|E] a [Concept('buildings','budovy')|E] [target.Custom('CZ_LandedNameNoTier_G')]: $VALUE|+=0$" # todo: CHANGED (predtym: [Concept('development','Rozvoj')|E] a [Concept('buildings','budovy')|E] [target.Custom('CZ_LandedNameNoTier_G')]: $VALUE)
+ PURCHASE_LAND_VALUE_REASON: "[Concept('prosperity','Prosperita')|E] a [Concept('buildings','budovy')|E] [target.Custom('CZ_LandedNameNoTier_G')]: $VALUE|+=0$"
  PURCHASE_LAND_FOREIGN_CULTURE_REASON: "[target.GetNameNoTier] není mé [Concept('culture','kultury')|E] ([recipient.GetCulture.GetName]): $VALUE|+=0$"
  PURCHASE_LAND_DIFFERENT_FAITH_REASON: "[target.GetNameNoTier] není mé [Concept('faith','víry')|E] ([recipient.GetFaith.GetName]): $VALUE|+=0$"
  PURCHASE_LAND_MY_CULTURE_REASON: "Dávat zemi mé [Concept('culture','kultury')|E] ([recipient.GetCulture.GetName]) cizinci: $VALUE|+=0$"
  PURCHASE_LAND_MY_FAITH_REASON: "Dávat zemi mé [Concept('faith','víry')|E] ([recipient.GetFaith.GetAdjective]) [recipient.Custom2('GetUnbelieverTerm', actor)]: $VALUE|+=0$"
  PURCHASE_LAND_NUM_TITLES_REASON: "Počet a [Concept('title_tier','úroveň')|E] koupených [Concept('titles','titulů')|E]: $VALUE|+=0$"
  PURCHASE_LAND_DISTANCE_REASON: "Vzdálenost [target.GetPreferredCapital.Custom('CZ_LandedNameNoTier_G')] od mého [Concept('capital','hlavního sídla')|E]: $VALUE|+=0$"
- PURCHASE_LAND_DOUBLE_GOLD_REASON: "[Select_CString(GetPlayer.IsFemale,'Nabídla','Nabídl')] jsi dvojnásobek [Concept('gold_i','@gold_icon!')|E][Concept('gold','zlata')|E]: $VALUE|+=0$" # todo: CHANGED (predtym: [Select_CString(GetPlayer.IsFemale,'Nabídla','Nabídl')] jsi dvojnásobek zlata: $VALUE|+=0$) # todo: CONCEPT CASE
- PURCHASE_LAND_OFFER_HOOK_REASON: "[Select_CString(GetPlayer.IsFemale,'Nabídla','Nabídl')] jsi [Concept('hook_i','@cs_weak_hook_icon!')|E][Concept('hook','páku')|E] na sebe: $VALUE|+=0$" # todo: CONCEPT CASE
+ PURCHASE_LAND_DOUBLE_GOLD_REASON: "[Select_CString(GetPlayer.IsFemale,'Nabídla','Nabídl')] jsi dvojnásobek [gold_i|E][Concept('gold','zlata')|E]: $VALUE|+=0$"
+ PURCHASE_LAND_OFFER_HOOK_REASON: "[Select_CString(GetPlayer.IsFemale,'Nabídla','Nabídl')] jsi [hook_i|E][Concept('hook','páku')|E] na sebe: $VALUE|+=0$"
  PURCHASE_LAND_OBLIGATIONS_REASON: "[Select_CString(GetPlayer.IsFemale,'Nabídla','Nabídl')] jsi zvýšené [Concept('vassal_obligations','povinnosti subjektů')|E]: $VALUE|+=0$"
  PURCHASE_LAND_RELATIONSHIP_REASON: "Máš kladný [Concept('relation','vztah')|E] k [target.Custom('CZ_LandedNameNoTier_D')]: $VALUE|+=0$"
  purchase_land_interaction_shortened_effect_duchy_desc: "Získá [target.Custom('CZ_LandedName_A')], jeho de jure [Concept('counties','hrabství')|E] a jeho [Concept('vassals','vazaly')|E]"
@@ -223,9 +223,9 @@
  PURCHASE_SACRED_LAND_PIETY_LEVEL_REASON: "Vysoká [Concept('piety_level','úroveň oddanosti')|E]: $VALUE|+=0$"
  purchase_sacred_land_ecclesiastical_tt: "Přijmeš [Concept('ecclesiastical_government','církevní vládu')|E]"
  purchase_sacred_land_theocracy_tt: "Přijmeš [Concept('theocracy_government','teokratickou vládu')|E]"
- ep3_ennobled_adventurer_modifier_tt_3: "Získá [GetModifier('ep3_ennobled_adventurer_modifier_3').GetNameWithTooltip] na #V 30 let#! $ep3_ennobled_adventurer_modifier_reason_3$\n$ep3_ennobled_adventurer_modifier_rules$" # todo: NEW TRANSLATION
- ep3_ennobled_adventurer_modifier_tt_2: "Získá [GetModifier('ep3_ennobled_adventurer_modifier_2').GetNameWithTooltip] na #V 20 let#! $ep3_ennobled_adventurer_modifier_reason_2$\n$ep3_ennobled_adventurer_modifier_rules$" # todo: NEW TRANSLATION
- ep3_ennobled_adventurer_modifier_tt_1: "Získá [GetModifier('ep3_ennobled_adventurer_modifier_1').GetNameWithTooltip] na #V 10 let#! $ep3_ennobled_adventurer_modifier_reason_1$\n$ep3_ennobled_adventurer_modifier_rules$" # todo: NEW TRANSLATION
+ ep3_ennobled_adventurer_modifier_tt_3: "Získá [GetModifier('ep3_ennobled_adventurer_modifier_3').GetNameWithTooltip] na #V 30 let#! $ep3_ennobled_adventurer_modifier_reason_3$\n$ep3_ennobled_adventurer_modifier_rules$"
+ ep3_ennobled_adventurer_modifier_tt_2: "Získá [GetModifier('ep3_ennobled_adventurer_modifier_2').GetNameWithTooltip] na #V 20 let#! $ep3_ennobled_adventurer_modifier_reason_2$\n$ep3_ennobled_adventurer_modifier_rules$"
+ ep3_ennobled_adventurer_modifier_tt_1: "Získá [GetModifier('ep3_ennobled_adventurer_modifier_1').GetNameWithTooltip] na #V 10 let#! $ep3_ennobled_adventurer_modifier_reason_1$\n$ep3_ennobled_adventurer_modifier_rules$"
  ep3_ennobled_adventurer_modifier_reason_3: "Kvůli tomu, že [new_primary_title.GetAdjective] lidé mají o vás #EMP #N Otřesný#!#! názor" # todo: CHANGED (predtym: Protože [new_primary_title.GetAdjective] lidé mají o vás EMP N Otřesný ! ! názor:)
  ep3_ennobled_adventurer_modifier_reason_2: "Kvůli tomu, že [new_primary_title.GetAdjective] lidé mají o vás #EMP #N Hrozný#!#! názor" # todo: CHANGED (predtym: Protože [new_primary_title.GetAdjective] lidé mají o vás EMP N Hrozný ! ! názor:)
  ep3_ennobled_adventurer_modifier_reason_1: "Kvůli tomu, že [new_primary_title.GetAdjective] lidé mají o vás #EMP #N Špatný#!#! názor" # todo: CHANGED (predtym: Protože [new_primary_title.GetAdjective] lidé mají o vás EMP N Špatný ! ! názor:)
@@ -264,8 +264,8 @@
  NEGOTIATE_SETTLEMENT_KINGDOM_TT: "$negotiate_settlement_tier_tt$"
  NEGOTIATE_SETTLEMENT_RELIGIOUS_TT: "[Concept('titles','Tituly')|E] [Concept('head_of_faith','hlavy víry')|E] nelze nabídnout"
  NEGOTIATE_SETTLEMENT_NOBLE_FAMILY_TT: "[Concept('titles','Tituly')|E] [Concept('noble_family','šlechtické rodiny')|E] nelze nabídnout"
- NEGOTIATE_SETTLEMENT_LANDLESS_ADVENTURER_TT: "[Concept('adventurer','Dobrodruh')|E] [Concept('titles','tituly')|E] nelze nabízet" # todo: CHANGED (predtym: [Concept('adventurer','Dobrodruh')|E])
- NEGOTIATE_SETTLEMENT_MERCHANT_TT: "Nelze nabídnout [Concept('merchant','kupec')|E] [Concept('titles','titulů')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ NEGOTIATE_SETTLEMENT_LANDLESS_ADVENTURER_TT: "[Concept('titles','Tituly')|E] [Concept('adventurer','dobrodruhů')|E] nelze nabídnout"
+ NEGOTIATE_SETTLEMENT_MERCHANT_TT: "[Concept('titles','Tituly')|E] [Concept('merchant','kupců')|E] nelze nabídnout"
  negotiate_settlement_tier_tt: "Lze nabídnout pouze [Concept('counties','hrabství')|E] a [Concept('duchies','vévodství')|E]"
  negotiate_settlement_capital_tt: "Nemůžete nabídnout [Concept('rulerpossessive','vládcovo')|E] [Concept('county','hrabství')|E] s [Concept('capital','hlavním sídlem')|E]"
  negotiate_settlement_primary_tt: "Nemůžete nabídnout [Concept('rulerpossessive','vládcův')|E] [Concept('primary_title','hlavní titul')|E]"
@@ -274,7 +274,7 @@
  negotiate_settlement_defensive_wars_tt: "[actor.GetTitledFirstName] nesmí vést žádné obranné [Concept('wars','války')|E], ve kterých [recipient.GetTitledFirstName] není na protistraně"
  NEGOTIATE_SETTLEMENT_CLAIM_REASON: "[Concept('claims','Nároky')|E] na nebo pod [target.Custom('CZ_LandedNameNoTier_A')]: $VALUE|+=0$"
  NEGOTIATE_SETTLEMENT_WAR_TARGET_REASON: "[Concept('wars','Války')|E] cílící na [target.Custom('CZ_LandedNameNoTier_A')] nebo níže: $VALUE|+=0$"
- NEGOTIATE_SETTLEMENT_VALUE_REASON: "[Concept('prosperity','Blahobyt')|E] a [Concept('buildings','budovy')|E] [target.Custom('CZ_LandedNameNoTier_G')]: $VALUE|+=0$" # todo: CHANGED (predtym: [Concept('development','Rozvoj')|E] a [Concept('buildings','budovy')|E] [target.Custom('CZ_LandedNameNoTier_G')]: $VALUE)
+ NEGOTIATE_SETTLEMENT_VALUE_REASON: "[Concept('prosperity','Prosperita')|E] a [Concept('buildings','budovy')|E] [target.Custom('CZ_LandedNameNoTier_G')]: $VALUE|+=0$"
  NEGOTIATE_SETTLEMENT_FOREIGN_CULTURE_REASON: "[target.GetNameNoTier] není mé [Concept('culture','kultury')|E] ([recipient.GetCulture.GetName]): $VALUE|+=0$"
  NEGOTIATE_SETTLEMENT_DIFFERENT_FAITH_REASON: "[target.GetNameNoTier] není mé [Concept('faith','víry')|E] ([recipient.GetFaith.GetName]): $VALUE|+=0$"
  NEGOTIATE_SETTLEMENT_MY_CULTURE_REASON: "Předání půdy mé [Concept('culture','kultury')|E] ([recipient.GetCulture.GetName]) cizinci: $VALUE|+=0$"
@@ -348,14 +348,14 @@
  contact_list_request_interaction.request_marriage: "Umožní [actor.Custom('CZ_ShortUIName_D')] domluvit [Concept('marriage','sňatek')|E] mezi [Concept('camp','táborem')|E] [actor.Custom('CZ_ShortUIName_G')] a [Concept('court','dvorem')|E] [recipient.Custom('CZ_Name_G')]"
  contact_list_request_interaction.request_marriage.marriagable_women: "#WEAK [Concept('court','Dvůr')|E] [recipient.Custom('CZ_FirstName_G')] má [recipient.MakeScope.ScriptValue('laamp_marriable_women_realistic_value')|P+0] [Concept('unimportant','nevýznamných')|E] žen na vdávání (celkem [recipient.MakeScope.ScriptValue('laamp_marriable_women_realistic_value')|V0])#!" # todo: CHANGED (predtym: WEAK [Concept('court','Dvůr')|E] [recipient.Custom('CZ_FirstName_G')] má [recipient.MakeScope.ScriptValue('laamp_marriab)
  contact_list_request_interaction.request_marriage.marriagable_men: "#WEAK [Concept('court','Dvůr')|E] [recipient.Custom('CZ_FirstName_G')] má [recipient.MakeScope.ScriptValue('laamp_marriable_men_realistic_value')|P+0] [Concept('unimportant','nevýznamných')|E] mužů na ženění (celkem [recipient.MakeScope.ScriptValue('laamp_marriable_men_realistic_value')|V0])#!" # todo: CHANGED (predtym: WEAK [Concept('court','Dvůr')|E] [recipient.Custom('CZ_FirstName_G')] má [recipient.MakeScope.ScriptValue('laamp_marriab)
- contact_list_request_interaction.request_marriage.warning: "@alert_icon! #alert_trial [Concept('landed','Zeměpanští')|E] [Concept('rulers','vládci')|E] jsou velmi zdrženliví souhlasit s [Concept('marriages','sňatky')|E], i pro nevýznamné [Concept('characters','postavy')|E], pokud k vám nemají vysoké [Concept('opinion','mínění')|E] nebo na ně nemáte [Concept('hook','páku')|E]#!" # todo: CHANGED MINOR
+ contact_list_request_interaction.request_marriage.warning: "@alert_icon! #alert_trial [Concept('landed','Zeměpanští')|E] [Concept('rulers','vládci')|E] jen velmi neradi souhlasí s [Concept('marriages','sňatky')|E], i pro [Concept('unimportant_characters','nevýznamné postavy')|E], pokud o tobě nemají vysoké [Concept('opinion','mínění')|E] nebo na ně nemáš [Concept('hook','páku')|E]#!"
  contact_list_request_interaction.request_contract: "[actor.GetShortUIName|U] bude nabídnut #V 1#! z možných [Concept('task_contracts','zakázek')|E]"
  contact_list_request_interaction.possible_outcomes: "#S $RANDOM_LIST_DEFAULT_DESC$:#!"
  contact_list_request_interaction.create_contracts: "[TARGET_CHARACTER.GetShortUIName] nemá žádné platné [Concept('task_contracts','zakázky')|E]"
  contact_list_request_interaction.create_contracts.already_has_contract: "[recipient.GetShortUIName] vám již [Select_CString(recipient.IsFemale,'vydala','vydal')] [Concept('task_contract','zakázku')|E]"
  contact_list_request_interaction.request_gold.poor_actor: "[actor.GetShortUIName|U] je chudý: $VALUE|+=0$"
  contact_list_request_interaction.request_gold.poor_recipient: "[recipient.GetShortUIName|U] je chudý: $VALUE|+=0$"
- contact_list_request_interaction.request_prestige.poor_recipient: "[recipient.GetShortUIName|U] má nízkou [prestige]: $VALUE|+=0$" # todo: NEW TRANSLATION
+ contact_list_request_interaction.request_prestige.poor_recipient: "[recipient.GetShortUIName|U] [Select_CString(recipient.IsLocalPlayer,'máš','má')] málo [Concept('prestige','prestiže')|E]: $VALUE|+=0$"
  contact_list_request_interaction.request_gold.contract: "Žádost o [Concept('task_contracts','zakázky')|E]: $VALUE|+=0$"
  contact_list_request_interaction.traveler: "[recipient.GetShortUIName] je [GetTrait('lifestyle_traveler').GetName( GetNullCharacter )]: $VALUE|+=0$"
  contact_list_request_interaction.adventurer: "[recipient.GetShortUIName] je [GetTrait('adventurer').GetName( GetNullCharacter )]: $VALUE|+=0$"
@@ -441,9 +441,9 @@
  any_valid_candidacy_tt: "[THIS.Char.GetShortUIName|U] musí být kandidátem pro jakýkoli [THIS.Char.GetTopLiege.GetPrimaryTitle.GetAdjective] [Concept('title','titul')|E]"
  is_candidate_for_title_tt: "[THIS.Char.GetShortUIName|U] musí být kandidátem na tento [Concept('title','titul')|E]"
  can_be_appointed_interaction_tt: "[THIS.Char.GetWomenMen|U] musí být ve tvé [Concept('faith','víře')|E] ([THIS.Char.GetFaith.GetName]) dominantním, rovnoprávným nebo kněžským pohlavím"
- has_appointment_succession_tt: "[Concept('title','titulu')|E] [target.GetName] musí být přiřazeno některé [Concept('appointment_succession_law','zákon nástupnictví jmenováním')|E]" # todo: CHANGED (predtym: Titulu [target.GetName] musí být přiřazeno některé [Concept('appointment_succession_law','zákon nástupnictví jmenováním')
- acclamation_succession_warning_tt: "@warning_icon! #X [Concept('title','titul')|E] [target.GetName] nebo jeho [Concept('holder','držitele')|E] má aklamaci [Concept('succession_law','zákon nástupnictví')|E], která přepíše skóre kandidátů a připadne primárnímu dědici.#!" # todo: CHANGED (predtym: @warning_icon! X Titul [target.GetName] nebo jeho [Concept('holder','držitele')|E] má aklamaci [Concept('succession_law')
- follows_other_title_appointment_tt: "Kandidáti nemohou soupeřit o [Concept('titles','tituly')|E], které automaticky připadnou k $game_concept_title$ vyšší [Concept('title_tier','úrovně')|E]" # todo: CHANGED (predtym: Kandidáti nemohou soupeřit o [Concept('titles','tituly')|E], které automaticky připadnou k [Concept('title','titulu')|E])
+ has_appointment_succession_tt: "[Concept('title','Titul')|E] [target.GetName] musí mít některý [Concept('appointment_succession_law','zákon nástupnictví jmenováním')|E]"
+ acclamation_succession_warning_tt: "@warning_icon! #X [Concept('title','Titul')|E] [target.GetName] nebo jeho [Concept('holder','držitel')|E] má [Concept('succession_law','zákon nástupnictví')|E] aklamací. Aklamace má přednost před skóre kandidátů a titul připadne primárnímu dědici.#!"
+ follows_other_title_appointment_tt: "Kandidáti nemohou soupeřit o [Concept('titles','tituly')|E], které automaticky připadnou k titulu vyšší [Concept('title_tier','hodnosti')|E]"
  ep3_interactions_events.0101.t: "Žádost patrona: Pronajmout [recipient.Custom('KnightCultureNoTooltip')]"
  ep3_interactions_events.0101.desc: "„S ohledem na to, koho mohu propustit...“ říká [recipient.GetName]. „[Select_CString(recipient.IsFemale,'Vybrala','Vybral')] jsem několik mých nejnestřídmějších [recipient.Custom('KnightCulturePluralNoTooltip')|l]. Představte se!“\n\n"
  ep3_interactions_events.0101.desc_knight_1_trait: "„Jsem proslulý [cool_trait_1.GetName(knight_to_rent_1)]!“ chlubí se [knight_to_rent_1.GetName].\n\n"
@@ -1034,10 +1034,10 @@
  ep3_interactions_events.0801.a: "Sakra."
  ep3_join_faction_war_interaction_extra_icon: "$hook_extra_icon$"
  ep3_switch_faction_war_sides_interaction: "Přemluvit ke změně strany ve frakční válce"
- ep3_switch_faction_war_sides_interaction_desc: "Požádejte [recipient.Custom('CZ_ShortUIName_A')], aby [Select_CString(recipient.IsFemale,'změnila','změnil')] stranu v probíhajících [Concept('war','válce')|E] [Concept('faction','frakce')|E] proti [secondary_recipient.Custom('CZ_ShortUIName_D')]" # todo: CONCEPT CASE
+ ep3_switch_faction_war_sides_interaction_desc: "Požádat [recipient.Custom('CZ_ShortUIName_A')], aby [Select_CString(recipient.IsFemale,'změnila','změnil')] stranu v probíhající [Concept('war','válce')|E] [Concept('faction','frakce')|E] proti [secondary_recipient.Custom('CZ_ShortUIName_D')]"
  recipient_secondary_ep3_switch_faction_war_sides_interaction: "Nepřátelský vůdce [Concept('war','války')|E]"
  ep3_switch_faction_war_sides_interaction_primary_or_ally_or_claimant_tt: "[recipient.GetShortUIName|U] nesmí být nepřátelským [Concept('war_leader','vůdcem války')|E], ani jeho [Concept('ally','spojencem')|E], ani [Concept('claimant','pretendentem')|E] [Concept('faction','frakce')|E]"
- ep3_switch_faction_war_sides_interaction_tt: "[recipient.GetShortUIName|U] musí být na opačné straně v probíhajících [Concept('war','válce')|E] [Concept('faction','frakce')|E]" # todo: CONCEPT CASE
+ ep3_switch_faction_war_sides_interaction_tt: "[recipient.GetShortUIName|U] musí být na opačné straně v probíhající [Concept('war','válce')|E] [Concept('faction','frakce')|E]"
  WAR_STRENGTH_BALANCE_REASON: "Relativní síla [Concept('army','armády')|E] ve [Concept('war','válce')|E]: $VALUE|0+=$"
  WAR_SCORE_REASON: "Relativní skóre ve [Concept('war','válce')|E]: $VALUE|0+=$"
  ep3_switch_faction_war_sides_cooldown_effect_tt: "Nelze změnit stranu ve [Concept('war','válce')|E] [Concept('faction','frakce')|E] po dobu #V 10#! let"

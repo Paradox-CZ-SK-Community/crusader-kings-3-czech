@@ -42,9 +42,9 @@
  MODIFIERS: "[Concept('modifiers','Modifikátory')|E]"
  PERSONALITY_TRAITS: "[Concept('personality_traits','Osobnostní rysy')|E]"
  CV_NO_MODIFIERS: "Žádné aktuální modifikátory postavy"
- CV_TITLES: "[GetDataModelSize(CharacterWindow.GetTitles)|V] [Concept('titles','Tituly')|E]" # todo: CONCEPT CASE
+ CV_TITLES: "[GetDataModelSize(CharacterWindow.GetTitles)|V] [Concept('titles',CZPluralInt(GetDataModelSize(CharacterWindow.GetTitles),'titul','tituly','titulů'))|E]"
  CV_TITLES_NOCOUNT: "[Concept('titles','Tituly')|E]"
- CV_TITLES_SINGULAR: "[GetDataModelSize(CharacterWindow.GetTitles)|V] [Concept('title','Titul')|E]" # todo: CONCEPT CASE
+ CV_TITLES_SINGULAR: "[GetDataModelSize(CharacterWindow.GetTitles)|V] [Concept('title','titul')|E]"
  CV_TITLES_SHOW_TT: "#I Klikni pro rozbalení položek [Concept('title','titulů')|E]#!"
  CV_TITLES_HIDE_TT: "#I Klikni pro skrytí rozbalených položek [Concept('title','titulů')|E]#!"
  CV_REALM_TYPE: "[Character.Custom('GetRealmOrDomicileTooltip')]"
@@ -52,14 +52,14 @@
  CV_REALM_TYPE_HOLY_ORDER: "[SelectLocalization( ROOT.Char.GetGovernment.IsValid(), 'GOVERNMENT_ADJECTIVE_ICON', '' )] ([ROOT.Char.GetFaith.GetAdjective])"
  CV_REALM_TYPE_MERCENARY: "[SelectLocalization( ROOT.Char.GetGovernment.IsValid(), 'GOVERNMENT_ADJECTIVE_ICON', '' )]"
  CV_REALM_TYPE_HOF: "[SelectLocalization( ROOT.Char.GetGovernment.IsValid(), 'GOVERNMENT_ADJECTIVE_ICON', '' )] [Concept('vassal','Vazal')|E] ([Concept('head_of_faith','hlava víry')|E])" # todo: CONCEPT CASE
- CV_REALM_TYPE_HOF_LANDED: "[SelectLocalization( ROOT.Char.GetGovernment.IsValid(), 'GOVERNMENT_ADJECTIVE_ICON', '' )] ([Concept('head_of_faith','hlava víry')|E])" # todo: CONCEPT CASE
+ CV_REALM_TYPE_HOF_LANDED: "[SelectLocalization( ROOT.Char.GetGovernment.IsValid(), 'GOVERNMENT_ADJECTIVE_ICON', '' )] ([Concept('head_of_faith','hlava víry')|E])"
  CV_CIVIL_WAR_FACTION: "[Concept('faction','Frakce')|E] v [Concept('civil_war','občanské válce')|E]"
  CV_DIPLOMACY: "Diplomacie"
  CV_DIPLOMACY_SHOW_TT: "#I Klikni pro rozbalení položek diplomacie a přepnutí mapového režimu diplomatických vztahů#!"
  CV_DIPLOMACY_HIDE_TT: "#I Klikni pro skrytí rozbalených položek diplomacie a přepnutí mapového režimu diplomatických vztahů#!"
- CV_CLAIMS: "[GetDataModelSize(CharacterWindow.GetClaims)|V] [Concept('claims','Nároky')|E]" # todo: CONCEPT CASE
+ CV_CLAIMS: "[GetDataModelSize(CharacterWindow.GetClaims)|V] [Concept('claims',CZPluralInt(GetDataModelSize(CharacterWindow.GetClaims),'nárok','nároky','nároků'))|E]"
  CV_CLAIMS_NOCOUNT: "[Concept('claims','Nároky')|E]"
- CV_CLAIMS_SINGULAR: "[GetDataModelSize(CharacterWindow.GetClaims)|V] [Concept('claim','Nárok')|E]" # todo: CONCEPT CASE
+ CV_CLAIMS_SINGULAR: "[GetDataModelSize(CharacterWindow.GetClaims)|V] [Concept('claim','nárok')|E]"
  CV_CLAIMS_SHOW_TT: "#I Klikni pro rozbalení položek [Concept('claim','nároků')|E]#!"
  CV_CLAIMS_HIDE_TT: "#I Klikni pro skrytí rozbalených položek [Concept('claim','nároků')|E]#!"
  CHARACTER_WINDOW_MODIFIERS_SHOW_TT: "#I Klikni pro rozbalení [Concept('modifiers','modifikátorů')|E]#!"
@@ -67,9 +67,9 @@
  CHARACTER_WINDOW_MODIFIERS: "[SelectLocalization( CharacterWindow.AreModifiersExpanded, 'CHARACTER_WINDOW_MODIFIERS_HIDE_TT', 'CHARACTER_WINDOW_MODIFIERS_SHOW_TT' )]"
  CHARACTER_WINDOW_EXTRA_MODIFIERS: "+[CharacterWindow.GetExtraModifiersNumber]"
  SEXUALITY_TT: "#T Sexuální orientace: [Character.GetSexuality]#!\nPohlaví: [Select_CString( Character.IsFemale, 'žena', 'muž' )]"
- HAS_STRONG_CLAIM_ON: "#T [TITLE.GetBaseNameNoTooltip]#!\n@pressed_claim![Concept('pressed_claim','Uplatněný nárok')|E]" # todo: CONCEPT CASE
- HAS_WEAK_CLAIM_ON: "#T [TITLE.GetBaseNameNoTooltip]#!\n@unpressed_claim![Concept('unpressed_claim','Neuplatněný nárok')|E]" # todo: CONCEPT CASE
- HAS_IMPLICIT_CLAIM_ON: "#T [TITLE.GetBaseNameNoTooltip]#!\n[Concept('implicit_claim','Implicitní nárok')|E]" # todo: CONCEPT CASE
+ HAS_STRONG_CLAIM_ON: "#T [TITLE.GetBaseNameNoTooltip]#!\n@pressed_claim![Concept('pressed_claim','Uplatněný nárok')|E]"
+ HAS_WEAK_CLAIM_ON: "#T [TITLE.GetBaseNameNoTooltip]#!\n@unpressed_claim![Concept('unpressed_claim','Neuplatněný nárok')|E]"
+ HAS_IMPLICIT_CLAIM_ON: "#T [TITLE.GetBaseNameNoTooltip]#!\n[Concept('implicit_claim','Implicitní nárok')|E]"
  CHARACTER_TT_NAME_AGE: "[Character.GetUINameNotMeNoTooltip]#medium , [Character.GetAge]#!"
  CHARACTER_TT_NAME: "[Character.GetUINameNotMeNoTooltip]"
  CHARACTER_TT_AGE: "[Character.GetAge] let"
@@ -112,7 +112,7 @@
  CV_HOOKS_HEADER: "Tvé [Concept('hooks','páky')|E]"
  CV_HOOKS_ON_CHARACTER_HEADER: "Tvé [Concept('hooks','páky')|E] na [CharacterWindow.GetCharacter.GetNameOrMe]"
  CV_TARGET_HOOKS_HEADER: "[CharacterWindow.GetCharacter.GetNamePossessiveOrMy|U] [Concept('hooks','páky')|E] na tebe"
- HEALTH_INFO: "[Concept('health','Zdraví')|E]: $STATE$" # todo: CONCEPT CASE
+ HEALTH_INFO: "[Concept('health','Zdraví')|E]: $STATE$"
  HEALTH_DYING: "#N Umírá#!"
  HEALTH_NEAR_DEATH: "#N Na prahu smrti#!"
  HEALTH_POOR: "#Z Špatné#!"
@@ -142,8 +142,8 @@
  CHARACTER_WINDOW_CHOOSE_EDUCATION_FOCUS: "#I Klikni pro výběr vzdělávacího zaměření#!"
  CHARACTER_WINDOW_VIEW_LIFESTYLE_FOCUS: "#I Klikni pro zobrazení životního stylu#!"
  CHARACTER_WINDOW_VIEW_EDUCATION_FOCUS: "#I Klikni pro zobrazení vzdělávacího zaměření#!"
- LIFESTYLE_FOCUS_ICON_HEADER: "#T [Concept('lifestyle','Životní styl')|E]: [CHARACTER.GetFocus.GetName]#!" # todo: CONCEPT CASE
- LIFESTYLE_FOCUS_ICON_HEADER_NO_FOCUS: "#T [Concept('lifestyle','Životní styl')|E]: žádný#!" # todo: CONCEPT CASE
+ LIFESTYLE_FOCUS_ICON_HEADER: "#T [Concept('lifestyle','Životní styl')|E]: [CHARACTER.GetFocus.GetName]#!"
+ LIFESTYLE_FOCUS_ICON_HEADER_NO_FOCUS: "#T [Concept('lifestyle','Životní styl')|E]: žádný#!"
  EDUCATION_FOCUS_ICON_HEADER: "#T Vzdělávací zaměření: [CHARACTER.GetFocus.GetNameNoTooltip]#!"
  EDUCATION_FOCUS_ICON_HEADER_NO_FOCUS: "#T Vzdělávací zaměření: žádné#!"
  SKILL_ITEM_VALUE: "[SkillItem.GetValue]"
@@ -163,9 +163,9 @@
  THEOCRACY_LESSEE_APPROVAL_ENDORSE: "#T Tvůj [Concept('realm_priest','vrchní duchovní')|E] tě podporuje#!\nProtože $REASON$."
  THEOCRACY_LESSEE_APPROVAL_NO_ENDORSE: "#T Tvůj [Concept('realm_priest','vrchní duchovní')|E] tě #emphasis nepodporuje#!#!\nProtože $REASON$."
  THEOCRACY_LESSEE_INCOME_SECTION: "#bold [Concept('church_obligations','církevní odvody')|EU]#!\n[Concept('taxes','daně')|E]: [gold_i][TARGET_CHARACTER.GetIncomeFromTheocraticLease|1+=]/měsíc (z možných [gold_i][TARGET_CHARACTER.GetMaxIncomeFromTheocraticLease|1+=]/měsíc )\n[Concept('levies','odvedenci')|EU]: [soldier_i][TARGET_CHARACTER.GetLeviesFromTheocraticLease|V] (z možných [soldier_i][TARGET_CHARACTER.GetMaxLeviesFromTheocraticLease|V] )\n\nRozpis daňových povinností (max. #V [TARGET_CHARACTER.GetTheocraticRulerMaxTaxSplit|%0]#!):\n[TARGET_CHARACTER.GetTheocraticRulerIncomeRules]"
- CV_THEOCRACY_LESSEE_TOOLTIP_HEADER: "#T [Concept('church_property','Církevní državy')|E]#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- CV_THEOCRACY_LEASED_HOLDINGS: "[Character.GetNumTitlesFromTheocraticLease] chrámů pronajatých na základě [Concept('lease_contract','nájemní smlouvě')|E] [Character.GetFaith.GetTheocracyLeaseContractType.GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- CV_THEOCRACY_BALANCE_ENTRY: "Bilance [Concept('taxes','daně')|E] [Concept('lessee','nájemce')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ CV_THEOCRACY_LESSEE_TOOLTIP_HEADER: "#T [Concept('church_property','Církevní državy')|E]#!"
+ CV_THEOCRACY_LEASED_HOLDINGS: "[Character.GetNumTitlesFromTheocraticLease] [CZPluralInt(Character.GetNumTitlesFromTheocraticLease,'chrám','chrámy','chrámů')] pronajatých na základě [Concept('lease_contract','nájemní smlouvy')|E] [Character.GetFaith.GetTheocracyLeaseContractType.GetName]"
+ CV_THEOCRACY_BALANCE_ENTRY: "Bilance [Concept('taxes','daní')|E] [Concept('lessee','nájemce')|E]"
  BREAKDOWN_INCOME_ENTRY: "[Concept('income','Příjem')|E]"
  CV_THEOCRACY_RELIGIOUS_HEAD_TOOLTIP: "#T $RELIGIOUS_HEAD$#!\n\n[Concept('taxes','daně')|E]: [gold_i]$VALUE|1+=$/měsíc"
  THEOCRATIC_LEASE_BREAKDOWN_TO_RULER: "Pro [CHARACTER.Custom('CZ_ShortUIName_A')]"
@@ -222,20 +222,20 @@
  FIND_SPOUSE: "Najít [Concept('spouse','choť')|E]"
  KNOWN_LANGUAGES_TOOLTIP: "#T Známé [Concept('languages','jazyky')|E]#!\n[Character.GetKnownLanguagesString]\n\n#weak Současný [Concept('language_limit','limit cizích jazyků')|E]: [Character.MakeScope.ScriptValue('current_extra_languages')|V0] z [Character.MakeScope.ScriptValue('language_soft_cap')|V0]#!"
  REQUEST_CONTRIBUTION_TOOLTIP: "[AddLocalizationIf(Not(CharacterListItem.IsSelectable),'REQUEST_CONTRIBUTION_ERROR_TOOLTIP')]"
- REQUEST_CONTRIBUTION_ERROR_TOOLTIP: "@warning_icon! [Concept('great_project_contributor','Přispěvatel')|E] nelze vybrat, dokud nejsou splněny všechny požadavky pro [Concept('contribution','příspěvek')|E]" # todo: CONCEPT CASE
+ REQUEST_CONTRIBUTION_ERROR_TOOLTIP: "@warning_icon! [Concept('great_project_contributor','Přispěvatele')|E] nelze vybrat, dokud nejsou splněny všechny požadavky na [Concept('contribution','příspěvek')|E]"
  EXTENDED_RELATIONS_TOOLTIP: "[Character.GetRelationToStringExtended( GetPlayer )]"
  CHARACTER_WINDOW_LEGITIMACY_LEVEL: "[LegitimacyLevel.GetIndex|V]/[Subtract_int32( GetDataModelSize( LegitimacyType.GetLevels ), '(int32)1' )|V]"
  DIARCH_ICON_TOOLTIP: "#T Aktivní [Concept('power_sharing','sdílení moci')|E]\n#![Character.GetShortUIName|U] [Select_CString( Character.IsLocalPlayer, 'jsi', 'je' )] [Character.GetLiege.GetShortUINamePossessive] [Character.GetLiege.GetDiarchTitle]"
- RADIANCE_TOOLTIP_HEADER: "[Concept('mandala_radiance','Záře mandaly')|E]: $RADIANCE$/#V [GetDefine( 'NMandala', 'MAX_RADIANCE' )]#!" # todo: CONCEPT CASE
- RADIANCE_TOOLTIP_DISABLED: "@warning_icon! #WARNING Postava musí mít #HIGH $mandala_capital_01$#! [Concept('great_district','velkou čtvrť')|E] nebo vyšší úrovně, aby mohla mít [Concept('mandala_radiance','záři mandaly')|E]#!" # todo: CHANGED (predtym: @warning_icon! WARNING Postava musí mít HIGH $building_mandala_capital_01$ ! [Concept('great_building','velkolepou budov)
+ RADIANCE_TOOLTIP_HEADER: "[Concept('mandala_radiance','Záře mandaly')|E]: $RADIANCE$/#V [GetDefine( 'NMandala', 'MAX_RADIANCE' )]#!"
+ RADIANCE_TOOLTIP_DISABLED: "@warning_icon! #WARNING Postava musí mít #HIGH $mandala_capital_01$#! [Concept('great_district','velkolepou čtvrť')|E] nebo vyšší úrovně, aby mohla mít [Concept('mandala_radiance','záři mandaly')|E]#!"
  CHARACTER_VIEW_TRADE_POSTS: "[Character.GetNumTradePosts]/[Character.GetMaxTradePosts]"
- CHARACTER_VIEW_TRADE_POSTS_TT: "[Concept('trade_post_districts','Čtvrti faktorií')|E]: #V [Character.GetNumTradePosts]/[Character.GetMaxTradePosts]#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ CHARACTER_VIEW_TRADE_POSTS_TT: "[Concept('trade_post_districts','Čtvrti faktorií')|E]: #V [Character.GetNumTradePosts]/[Character.GetMaxTradePosts]#!"
  CHARACTER_VIEW_TRADE_POST_DISTRICT: "@trade_post_icon! [District.GetHolding.GetName] #weak ([TradeMarket.GetName])#!"
- CHARACTER_VIEW_TRADE_POST_LIMIT: "[Concept('trade_post_limit','Limit faktorií')|E]: [Character.GetMaxTradePosts|V]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- CHARACTER_VIEW_TRADE_POST_BASE_LIMIT: "Základ: #P $VALUE$#!" # todo: NEW TRANSLATION
- CHARACTER_VIEW_TRADE_POST_OVER_LIMIT_HEADER: "@warning_icon! #WARNING #EMP Překračujete [Concept('trade_post_limit','limit faktorií')|E]. Zvažte rozebrání některých [Concept('trade_posts','faktorií')|E], abyste se vyhnuli postihům.#!#!\nÚčinky za každý [Concept('trade_post','faktorie')|E] nad limit:" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ CHARACTER_VIEW_TRADE_POST_LIMIT: "[Concept('trade_post_limit','Limit faktorií')|E]: [Character.GetMaxTradePosts|V]"
+ CHARACTER_VIEW_TRADE_POST_BASE_LIMIT: "Základ: #P $VALUE$#!"
+ CHARACTER_VIEW_TRADE_POST_OVER_LIMIT_HEADER: "@warning_icon! #WARNING #EMP Překračuješ [Concept('trade_post_limit','limit faktorií')|E]. Zvaž rozebrání některých [Concept('trade_posts','faktorií')|E], a předejdi tak postihům.#!#!\nÚčinky každé [Concept('trade_post','faktorie')|E] nad limit:"
  CHARACTER_VIEW_PROFIT_ROUTES: "[Character.GetCurrentProfitRouteCount]"
- CHARACTER_VIEW_PROFIT_ROUTES_TT: "[Concept('profit_routes','Ziskové trasy')|E]: [Character.GetCurrentProfitRouteCount|V]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ CHARACTER_VIEW_PROFIT_ROUTES_TT: "[Concept('profit_routes','Ziskové trasy')|E]: [Character.GetCurrentProfitRouteCount|V]"
  CHARACTER_VIEW_PROFIT_ROUTE_NAME: "[TradeRoute.GetName]"
  MANDALA_ASPECT_DESC: "[Concept('mandala_aspect','Aspekt mandaly')|E]"
  ROSE_FROM_THE_ASHES: "[GetModifier('mandala_rise_from_the_ashes_modifier').GetNameWithTooltip]"

@@ -1443,9 +1443,27 @@ macro = {
 
 # cost: 14
 macro = {
-	description = "True if N is 'Rod <name>': only Rod is declined, the name stays (z Rodu Li)"
-	definition = "CZLandIsRod(N)"
+	description = "Exact generated Rod + surname title"
+	definition = "CZLandIsRodPrefix(N)"
 	replace_with = "And(CZTitleHasSecond(N),EqualTo_string(Concatenate('Rod ',CZLandRest(N)),N))"
+}
+
+macro = {
+	description = "Exact old saved surname + Rod title; preserve surname text"
+	definition = "CZLandIsRodSuffix(N)"
+	replace_with = "And(CZEnds(TrimBackChars(N,'Rod'),' '),And(Not(StringIsEmpty(TrimBackChars(TrimBackChars(N,'Rod'),' '))),EqualTo_string(N,Concatenate(TrimBackChars(N,'Rod'),'Rod'))))"
+}
+
+macro = {
+	description = "Recognize prefix and legacy suffix family names"
+	definition = "CZLandIsRod(N)"
+	replace_with = "Or(CZLandIsRodPrefix(N),CZLandIsRodSuffix(N))"
+}
+
+macro = {
+	description = "Extract surname from either supported family title form; unknown names unchanged"
+	definition = "CZLandRodName(N)"
+	replace_with = "Select_CString(CZLandIsRodPrefix(N),CZLandRest(N),Select_CString(CZLandIsRodSuffix(N),TrimBackChars(TrimBackChars(N,'Rod'),' '),N))"
 }
 
 # cost: 4246
@@ -1643,7 +1661,7 @@ macro = {
 macro = {
 	description = "Genitive of a plain title name text: Rod <name>, text table, then rules"
 	definition = "CZLandTextG(XTTL)"
-	replace_with = "Select_CString(CZLandIsRod(XTTL),Concatenate('Rodu ',CZLandRest(XTTL)),Select_CString(StringIsEmpty(Concatenate(Concatenate(Concatenate(Concatenate(CZLandTextTable0(XTTL),CZLandTextTable1(XTTL)),CZLandTextTable2(XTTL)),CZLandTextTable3(XTTL)),CZLandTextTable4(XTTL))),Select_CString(Or(And(Not(CZTitleHasSecond(XTTL)),CZLandIsAnimPl(XTTL)),Or(And(CZTitleHasSecond(XTTL),And(Not(CZTitleHasThird(XTTL)),CZLandIsAnimPl2(XTTL))),And(Not(CZTitleHasFourth(XTTL)),CZLandOneNoun(CZTitleWord1(XTTL),CZTitleWord2(XTTL),CZTitleWord3(XTTL))))),Select_CString(CZTitleHasThird(XTTL),CZLandCase3_G(XTTL),Select_CString(CZTitleHasSecond(XTTL),CZLandCase2_G(XTTL),CZLandCase1_G(XTTL))),XTTL),Concatenate(Concatenate(Concatenate(Concatenate(CZLandTextTable0(XTTL),CZLandTextTable1(XTTL)),CZLandTextTable2(XTTL)),CZLandTextTable3(XTTL)),CZLandTextTable4(XTTL))))"
+	replace_with = "Select_CString(CZLandIsRod(XTTL),Concatenate('Rodu ',CZLandRodName(XTTL)),Select_CString(StringIsEmpty(Concatenate(Concatenate(Concatenate(Concatenate(CZLandTextTable0(XTTL),CZLandTextTable1(XTTL)),CZLandTextTable2(XTTL)),CZLandTextTable3(XTTL)),CZLandTextTable4(XTTL))),Select_CString(Or(And(Not(CZTitleHasSecond(XTTL)),CZLandIsAnimPl(XTTL)),Or(And(CZTitleHasSecond(XTTL),And(Not(CZTitleHasThird(XTTL)),CZLandIsAnimPl2(XTTL))),And(Not(CZTitleHasFourth(XTTL)),CZLandOneNoun(CZTitleWord1(XTTL),CZTitleWord2(XTTL),CZTitleWord3(XTTL))))),Select_CString(CZTitleHasThird(XTTL),CZLandCase3_G(XTTL),Select_CString(CZTitleHasSecond(XTTL),CZLandCase2_G(XTTL),CZLandCase1_G(XTTL))),XTTL),Concatenate(Concatenate(Concatenate(Concatenate(CZLandTextTable0(XTTL),CZLandTextTable1(XTTL)),CZLandTextTable2(XTTL)),CZLandTextTable3(XTTL)),CZLandTextTable4(XTTL))))"
 }
 
 
@@ -1671,9 +1689,21 @@ macro = {
 
 # cost: 181
 macro = {
-	description = "Genitive of a plain title name text: Rod <name>, then the text table, else unchanged"
+	description = "Fast text table fallback; native string if unknown"
+	definition = "CZLandTextFastTableG(XTTL)"
+	replace_with = "Select_CString(EqualTo_string(Localize(CZTextKey(XTTL)),CZTextKey(XTTL)),XTTL,Localize(CZTextKey(XTTL)))"
+}
+
+macro = {
+	description = "Genitive of a title text: family prefix/suffix, then the text table, else unchanged"
 	definition = "CZLandTextFastG(XTTL)"
-	replace_with = "Select_CString(CZLandIsRod(XTTL),Concatenate('Rodu ',CZLandRest(XTTL)),Select_CString(EqualTo_string(Localize(CZTextKey(XTTL)),CZTextKey(XTTL)),XTTL,Localize(CZTextKey(XTTL))))"
+	replace_with = "Select_CString(CZLandIsRod(XTTL),Concatenate('Rodu ',CZLandRodName(XTTL)),CZLandTextFastTableG(XTTL))"
+}
+
+macro = {
+	description = "Native character name title phrase: family titles always z rodu + unchanged surname"
+	definition = "CZLandTextFastFrom(XTTL)"
+	replace_with = "Select_CString(CZLandIsRod(XTTL),Concatenate('z rodu ',CZLandRodName(XTTL)),Concatenate(Concatenate(CZPrepZ(XTTL),' '),CZLandTextFastTableG(XTTL)))"
 }
 
 # ------------------------------------------------
@@ -2185,6 +2215,12 @@ macro = {
 	description = "Vanilla IsLandlessMerchant decision; Czech cases with concept links"
 	definition = "CZSuzerainRelationship(C,XCASE)"
 	replace_with = "SelectLocalization(IsLandlessMerchant(C),Concatenate('CZGI_PATRON_',XCASE),Concatenate('CZGI_SUZERAIN_',XCASE))"
+}
+
+macro = {
+	description = "Owner/commissioner route head: merchant name, family title genitive, otherwise geographic adjective"
+	definition = "CZTradeOwnerRouteHead(C)"
+	replace_with = "Select_CString(IsLandlessMerchant(C),Concatenate(C.Custom('CZ_FirstNamePossessiveNoTooltip_F'),' trasa'),Select_CString(CZLandIsRod(C.GetPrimaryTitle.GetNameNoTierNoTooltip),Concatenate('Trasa rodu ',CZLandRodName(C.GetPrimaryTitle.GetNameNoTierNoTooltip)),Concatenate(C.GetPrimaryTitle.Custom('CZ_AdjectiveNoTooltip_aa'),' trasa')))"
 }
 
 macro = {

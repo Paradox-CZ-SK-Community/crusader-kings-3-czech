@@ -553,7 +553,7 @@
  child_defeated_by_rival: "[Select_CString(rival.IsFemale, 'sokyně poražena dítětem', 'sok poražen dítětem')]"
  child_defeated_rival: "dítě porazilo soka"
  child_killed_by_rival: "dítě zabito sokem"
- child_killed_rival: "sok [Select_CString(ROOT.Char.IsFemale,'zabita','zabit')] dítětem" # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
+ child_killed_rival: "Smrt soka rukou dítěte"
  childhood_started_bullying_positive: "[Select_CString(owner.IsFemale, 'začala šikanovat', 'začal šikanovat')]"
  childless_soulmate_memory: "spřízněná duše bez dětí"
  completed_pilgrimage: "[Select_CString(owner.IsFemale, 'dokončila pouť', 'dokončil pouť')]"
@@ -1146,7 +1146,7 @@
  childhood_education_guardian_landless_desc: "Můj poručník [guardian.GetTitledFirstName] mě konečně [Select_CString(guardian.IsFemale, 'uznala', 'uznal')] za [Select_CString(owner.IsFemale, 'dospělou ženu', 'dospělého muže')]"
  childhood_education_guardian_desc_second_perspective: "tvůj poručník [guardian.GetTitledFirstName] a dvůr [ROOT.Var('education_realm').Title.Custom('CZ_LandedNameNoTier_G')] tě konečně uznali za [Select_CString(owner.IsFemale, 'dospělou ženu', 'dospělého muže')]"
  childhood_education_guardian_merchant_desc_second_perspective: "[Select_CString(guardian.IsFemale,'tvá poručnice','tvůj poručník')], [guardian.GetTitledFirstName], a [ROOT.Var('education_realm').Title.GetDefinitiveName] tě konečně uznali za [Select_CString(owner.IsFemale,'dospělou ženu','dospělého muže')]"
- childhood_education_guardian_landless_desc_second_perspective: "tvůj poručník [guardian.GetTitledFirstName] tě konečně [Select_CString(guardian.IsFemale, 'uznala', 'uznal')] za [owner.GetWomanMan]" # todo: CHANGED (predtym: můj poručník [guardian.GetTitledFirstName] mě konečně [Select_CString(guardian.IsFemale, 'uznala', 'uznal')] za [Select_)
+ childhood_education_guardian_landless_desc_second_perspective: "[Select_CString(guardian.IsFemale,'tvá poručnice','tvůj poručník')] [guardian.GetTitledFirstName] tě konečně [Select_CString(guardian.IsFemale, 'uznala', 'uznal')] za [Select_CString(owner.IsFemale,'dospělou ženu','dospělého muže')]"
  childhood_education_guardian_desc_third_perspective: "Poručník [owner.GetTitledFirstName], [guardian.GetTitledFirstName], a následovníci [ROOT.Var('education_realm').Title.GetNameNoTier] konečně uznali [owner.GetTitledFirstName] za [Select_CString(owner.IsFemale, 'dospělou ženu', 'dospělého muže')]"
  childhood_education_guardian_merchant_desc_third_perspective: "[Select_CString(guardian.IsFemale,'poručnice','poručník')] [owner.Custom('CZ_TitledFirstName_G')], [guardian.GetTitledFirstName], a [ROOT.Var('education_realm').Title.GetDefinitiveName] konečně uznali [Select_CString(owner.IsFemale,'ji','ho')] za [Select_CString(owner.IsFemale,'dospělou ženu','dospělého muže')]"
  childhood_education_guardian_landless_desc_third_perspective: "Poručník [owner.GetTitledFirstName], [guardian.GetTitledFirstName], konečně [Select_CString(guardian.IsFemale, 'uznala', 'uznal')] [owner.GetTitledFirstName] za [Select_CString(owner.IsFemale, 'dospělou ženu', 'dospělého muže')]"
@@ -1647,7 +1647,7 @@
  founded_monastic_order_memory_desc_second_perspective: "[Select_CString(owner.IsFemale,'Postavila','Postavil')|U] jsi první útočiště pro [order_master.GetPrimaryTitle.Custom('CZ_LandedName_A')] a [Select_CString(owner.IsFemale,'pomohla','pomohl')|l] tak založit jejich řád"
  founded_monastic_order_memory_desc_third_perspective: "[owner.GetTitledFirstName|U] [Select_CString(owner.IsFemale,'postavila','postavil')|l] první útočiště pro [order_master.GetPrimaryTitle.Custom('CZ_LandedName_A')] a [Select_CString(owner.IsFemale,'pomohla','pomohl')|l] tak založit jejich řád"
  sent_to_join_monastic_order_memory: "[Select_CString(owner.IsFemale,'poslala','poslal')|U] do mnišského řádu"
- sent_to_join_monastic_order_memory_desc: "[Select_CString(liege.IsFemale,'Moje','Můj')] [owner.Custom2('RelationToMeShort', SCOPE.sC('liege'))|l], [liege.GetTitledFirstName], mě [Select_CString(liege.IsFemale,'poslala','poslal')|l] vstoupit do [order_leader.GetPrimaryTitle.Custom('CZ_LandedName_G')]" # todo: CHANGED (predtym: [Select_CString(SCOPE.sC('liege').GetMother.IsFemale,'Moje','Můj')] [owner.Custom2('RelationToMeShort', SCOPE.sC('liege')
+ sent_to_join_monastic_order_memory_desc: "[Select_CString(liege.IsFemale,'Moje','Můj')] [owner.Custom2('RelationToMeShort', SCOPE.sC('liege'))|l], [liege.GetTitledFirstName], mě [Select_CString(liege.IsFemale,'vyslala','vyslal')] do řad [order_leader.GetPrimaryTitle.Custom('CZ_LandedName_G')]"
  sent_to_join_monastic_order_memory_desc_second_perspective: "Tvoje [owner.Custom2('RelationToMeShort', SCOPE.sC('liege'))|l], [liege.GetTitledFirstName], tě [Select_CString(liege.IsFemale,'poslala','poslal')|l] vstoupit do [order_leader.GetPrimaryTitle.Custom('CZ_LandedName_G')]"
  sent_to_join_monastic_order_memory_desc_third_perspective: "[liege.GetTitledFirstName|U], [owner.Custom2('RelationToMeShort', SCOPE.sC('liege'))|l] [owner.Custom('CZ_TitledFirstName_G')], [Select_CString(liege.IsFemale,'poslala','poslal')|l] [owner.GetHerHim] vstoupit do [order_leader.GetPrimaryTitle.Custom('CZ_LandedName_G')]"
  negotiated_for_land_memory: "[Select_CString(owner.IsFemale,'získala','získal')|U] půdu pokojným vyjednáváním"

@@ -77,13 +77,13 @@
  CLAIMANT_WAR_NAME: "Válka za nárok [CLAIMANT.Custom('CZ_TitledFirstName_G')] na titul [TITLE.GetBaseName]"
  depose_war: "Sesazení"
  claim_cb: "Nárok"
- claim_cb_victory_desc_attacker_claimant: "[claimant.GetShortUIName|U] získá[_s( claimant )] sporný [Concept('title','titul')|El]." # todo: CHANGED (predtym: Získáš sporný [Concept('title','titul')|El].)
+ claim_cb_victory_desc_attacker_claimant: "[claimant.GetShortUIName|U] [Select_CString(claimant.IsLocalPlayer,'získáš','získá')] sporný [Concept('title','titul')|El]."
  claim_cb_victory_desc_attacker: "$claim_cb_victory_desc_attacker_claimant$"
  claim_cb_victory_desc: "$claim_cb_victory_desc_attacker_claimant$"
- claim_cb_white_peace_desc_defender: "[defender.GetShortUIName|U] si ponechá[_s( defender )] sporný [Concept('title','titul')|El]." # todo: CHANGED (predtym: Sporný [Concept('title','titul')|El] si ponecháš.)
+ claim_cb_white_peace_desc_defender: "[defender.GetShortUIName|U] [Select_CString(defender.IsLocalPlayer,'si ponecháš','si ponechá')] sporný [Concept('title','titul')|El]."
  claim_cb_white_peace_desc: "$claim_cb_white_peace_desc_defender$"
  claim_cb_defeat_desc_defender: "$claim_cb_white_peace_desc_defender$"
- claim_cb_defeat_desc_attacker_claimant: "[defender.GetShortUIName|U] si ponechá[_s( defender )] sporný [Concept('title','titul')|El]. [claimant.GetShortUIName|U] ztratí[_s( claimant )] [claimant.Custom('CZ_ShortUIName_G')] [Concept('claim','nárok')|El]." # todo: CHANGED (predtym: [defender.GetShortUIName|U] si ponechá sporný [Concept('title','titul')|El]. Ty ztratíš svůj [Concept('claim','nárok')|E)
+ claim_cb_defeat_desc_attacker_claimant: "[defender.GetShortUIName|U] [Select_CString(defender.IsLocalPlayer,'si ponecháš','si ponechá')] sporný [Concept('title','titul')|El]. [claimant.GetShortUIName|U] [Select_CString(claimant.IsLocalPlayer,'ztratíš svůj','ztratí svůj')] [Concept('claim','nárok')|El]."
  claim_cb_defeat_desc_attacker: "$claim_cb_defeat_desc_attacker_claimant$"
  claim_cb_defeat_desc: "$claim_cb_defeat_desc_attacker_claimant$"
  CB_CLAIM_COST_TARGET_TITLES: "Nárokované tituly"
@@ -282,7 +282,7 @@
  temp_tributary_protection_reason_var: "#weak (do [GetCurrentDateWithDiff( GetVarTimeRemaining( ROOT.Char.MakeScope, 'temp_tributary_protection') )])#!"
  temp_tributary_protection_reason_no_var: ""
  cease_tribute_disconnected_suzerain: "Odpojení od [Concept('realm','panství')|El] [Concept('suzerain_possessive','suzeréna')|El]: $VALUE|0+=$"
- cease_tribute_landless_suzerain: "[GetSuzerainRelationship(GetPlayer)] je [Concept('unlanded','bezzemek')|El]: $VALUE|0+=$" # todo: CHANGED (predtym: [Concept('suzerain','Suzerén')|El] je [Concept('unlanded','bezzemek')|El]: $VALUE|0+=$)
+ cease_tribute_landless_suzerain: "[GetSuzerainRelationship(GetPlayer)] je [Concept('unlanded','bezzemek')|El]: $VALUE|0+=$"
  must_neighbor_or_neighbor_tributary_tt: "Jejich území #bold nesousedí#! s tvým [Concept('realm','panstvím')|El] ani s panstvím tvých [Concept('tributaries','tributářů')|El]"
  tribals_can_only_tributarize_other_tribals_tt: "[Concept('tribal','Kmenoví')|El] [Concept('rulers','vládci')|El] mohou podrobit placení [Concept('tributary','tributu')|El] pouze jiné kmenové vládce"
  mandala_tributaries_must_be_destruction: "Vyžaduje #V 3.#! úroveň [Concept('aspect_of_destruction','aspektu zkázy')|El]"
@@ -802,7 +802,7 @@
  trade_league_commune_cb_victory_desc: "[attacker.GetShortUIName|U] [Select_CString(attacker.IsLocalPlayer,'osvobodíš','osvobodí')] sporné [Concept('county','hrabství')|E], kde místní [Concept('patrician','patricij')|E] vyhlásí komunu. Nová [Concept('republic','republika')|E] se připojí k [Concept('trade_league','obchodní lize')|E] [attacker.Custom('CZ_ShortUIName_G')]."
  msg_trade_league_commune_war_invalidated_message: "[war.GetName] skončila: sporné [Concept('county','hrabství')|E] už nedrží [defender.GetShortUIName], stalo se [Concept('republic','republikou')|E] nebo už v něm není hlavním sídlem [Concept('city','město')|E] ani [Concept('castle','hrad')|E]."
  league_commune_cb_proclaimed_tt: "Měšťané z #bold [commune_county.Custom('CZ_LandedName_G')]#! vyhlásí komunu pod vedením místního [Concept('patrician','patricije')|E] a založí nezávislou [Concept('republic','republikou')|E]"
- league_commune_cb_joins_league_tt: "Nová [Concept('republic','republika')|E] se připojí k tvé [Concept('trade_league','obchodní lize')|E] a nemůže ji opustit po dobu [EmptyScope.ScriptValue('gdp_league_commune_bound_years_value')|V0] let" # todo: CHANGED (predtym: Nová [Concept('republic','republika')|E] se připojí k tvé [Concept('trade_league','obchodní lize')|E])
+ league_commune_cb_joins_league_tt: "Nová [Concept('republic','republika')|E] se připojí k tvé [Concept('trade_league','obchodní lize')|E] a nemůže ji opustit po dobu [EmptyScope.ScriptValue('gdp_league_commune_bound_years_value')|V0] [CZPlural(EmptyScope.ScriptValue('gdp_league_commune_bound_years_value'),'roku','let','let')]"
  trade_league_monopoly_cb: "Vynutit monopol"
  TRADE_LEAGUE_MONOPOLY_WAR_NAME: "[ConcatIfNeitherEmpty('$ORDER|q$', ' ')]Válka o monopol na trhu v [TITLE.Custom('CZ_LandedNameNoTier_L')]"
  TRADE_LEAGUE_MONOPOLY_WAR_NAME_BASE: "[ATTACKER.GetPrimaryTitle.GetAdjective][DEFENDER.GetPrimaryTitle.GetName]"

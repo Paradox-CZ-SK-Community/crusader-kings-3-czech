@@ -33,7 +33,7 @@
  journey_activity_province_desc_medium_distance: "\n#positive_value + Střední vzdálenost#!"
  journey_activity_province_desc_long_distance: "\n#negative_value - Velká vzdálenost#!"
  journey_activity_province_desc_inspired_journey: "\n#positive_value +++ Inspirativní výprava#!"
- journey_activity_province_desc_special_buildings: "\n#positive_value ++ Zajímavé místo: [ROOT.Province.GetHolding.GetSpecialDistrictType.GetPrimaryBuildingType.CalcTriggeredName(ROOT.Province)]#!" # todo: CHANGED (predtym: \n positive_value ++ Zajímavé místo: [ROOT.Province.GetHolding.GetSpecialBuildingType.GetName] !)
+ journey_activity_province_desc_special_buildings: "\n#positive_value ++ Zajímavé místo: [ROOT.Province.GetHolding.GetSpecialDistrictType.GetPrimaryBuildingType.CalcTriggeredName(ROOT.Province)]#!"
  journey_activity_province_desc_inspection_modifier: "\n#positive_value ++ Chráněné zajímavé místo#!"
  journey_skill_type_desc: "#bold Vybraná [Concept('skill','dovednost')|E]: [Activity.Custom('GetChosenJourneySkill')]#!"
  journey_skill_desc: "#weak Šance na jedno dodatečné zvýšení dovednosti po skončení: #V [Activity.MakeScope.Var('skill_chance').GetValue|0]%#!#!"
@@ -273,7 +273,7 @@
  inspired_by_alms_modifier: "Inspirace organizovaným rozdáváním almužen"
  inspired_by_alms_modifier_desc: "Tato postava se při návštěvě památky inspirovala výbornou organizací rozdávání almužen."
  bp3_journey.1600.t: "Město koček"
- bp3_journey.1600.desc: "Kočky jsou tu #EMP všude#!. Není jediný kout, zákoutí ani skulina, kde by nějaká nespala! Dokonce kolem místa, kde stojí [location.Custom('GetSpecialBuildingPrefix')][location.GetHolding.GetSpecialDistrictType.GetPrimaryBuildingType.CalcTriggeredNameNoTooltip(location.Self)], kočky spí [location.Custom('GetSpecialBuildingCatSleepingSpot')]...\n\nNajednou se mi mezi nohama protáhne čiperné kotě a málem jako by mě lákalo do uličky, které jsem si předtím vůbec nevšiml. Jak zvláštní." # todo: CHANGED (predtym: Kočky jsou tu EMP všude !. Není jediný kout, zákoutí ani skulina, kde by nějaká nespala! Dokonce kolem místa, kde stojí )
+ bp3_journey.1600.desc: "Kočky jsou tu #EMP všude#!. Není jediný kout, zákoutí ani skulina, kde by nějaká nespala! Dokonce kolem místa, kde stojí [location.Custom('GetSpecialBuildingPrefix')][location.GetHolding.GetSpecialDistrictType.GetPrimaryBuildingType.CalcTriggeredNameNoTooltip(location.Self)], kočky spí [location.Custom('GetSpecialBuildingCatSleepingSpot')]...\n\nNajednou se mi mezi nohama protáhne čiperné kotě a málem jako by mě lákalo do uličky, jež dosud unikala mé pozornosti. Jak zvláštní."
  bp3_journey.1600.knowledge_hoarding: "Jaká tajemství tam na nás čekají, malý příteli?"
  bp3_journey.1600.curiosity: "Místní své kočky milují, takže je všechny nakrmím!"
  bp3_journey.1600.a: "Jedno #EMP jediné#! kotě jim přece chybět nebude..."
@@ -305,11 +305,11 @@
  cats_sleeping_natural_wonders_02: "na nedalekých sluncem rozpálených kamenech"
  cats_sleeping_natural_wonders_03: "na místech zalitých sluncem"
  bp3_journey.1700.t: "Výcvik podle [location.GetCulture.GetNameNoTooltip] kultury"
- bp3_journey.1700.desc: "„[local_character.Custom('GetMilitaryDrillSentence')]“ křičí velitel na [local_character.GetHerHis] dva strážné. Zdá se, že poblíž [location.Custom('GetSpecialBuildingPrefix')][location.GetHolding.GetSpecialDistrictType.GetPrimaryBuildingType.CalcTriggeredNameNoTooltip(location.Self)] právě probíhá ukázka vojenského výcviku.\n\n" # todo: CHANGED (predtym: „[local_character.Custom('GetMilitaryDrillSentence')]“ zní rozkaz určený dvojici strážných. Zdá se, že poblíž [location.)
+ bp3_journey.1700.desc: "„[local_character.Custom('GetMilitaryDrillSentence')]“ křičí velitel na dvojici svých strážných. Zdá se, že poblíž [location.Custom('GetSpecialBuildingPrefix')][location.GetHolding.GetSpecialDistrictType.GetPrimaryBuildingType.CalcTriggeredNameNoTooltip(location.Self)] právě probíhá ukázka vojenského výcviku.\n\n"
  bp3_journey.1700.desc_different_culture: "Sleduji manévry a taktiku těchto strážných z [location.GetCulture.GetName] kultury s rostoucím respektem a úžasem. My z [ROOT.Char.GetCulture.GetCollectiveNounNoTooltip] se z této ukázky jistě máme co naučit."
  bp3_journey.1700.desc_same_culture: "Sleduji manévry a taktiku strážných s rostoucím respektem a úžasem. Z této ukázky se jistě mám co naučit."
  bp3_journey.1700.knowledge_hoarding: "Velitel mě tyto taktiky #EMP musí#! naučit!"
- bp3_journey.1700.curiosity: "Pro vás tři bych ve svých službách [Select_CString(ROOT.Char.IsFemale,'našla','našel')] využití!" # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
+ bp3_journey.1700.curiosity: "Pro vás tři by se našlo místo [Select_CString(EqualTo_string(ROOT.Char.Custom('GetCourtType'),Localize('game_concept_company')),'ve své společnosti',Select_CString(EqualTo_string(ROOT.Char.Custom('GetCourtType'),Localize('game_concept_camp')),'ve svém táboře','na svém dvoře'))]!"
  bp3_journey.1700.b: "Hmm, dva noví tělesní strážci by se mi hodili."
  bp3_journey.1700.c: "Nabídnu celé posádce službu ve svém vojsku."
  bp3_journey.1700.d: "#EMP *Zasalutovat strážným*#!"

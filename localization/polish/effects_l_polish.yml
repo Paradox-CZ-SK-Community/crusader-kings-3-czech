@@ -92,7 +92,7 @@
  CHANGE_SCHEME_SECRECY_EFFECT: "Utajení $CHANGE|+%$"
  EXECUTE_SCHEME_EFFECT: "Provede [Concept('scheme','intriku')|E]"
  END_SCHEME_EFFECT: "Ukončí [Select_CString(SCHEME.GetOwner.IsLocalPlayer,'tvou ','')][Concept('scheme','intriku')|E][Select_CString(SCHEME.GetOwner.IsLocalPlayer,'',Concatenate(' ',SCHEME.GetOwner.Custom('CZ_ShortUIName_G')))] [SCHEME.GetFullActionName|LV]"
- ENDED_SCHEME_EFFECT: "[Concept('scheme', Select_CString( SCHEME.GetOwner.IsLocalPlayer, 'Tvá intrika', 'Intrika' ) )|E][Select_CString(SCHEME.GetOwner.IsLocalPlayer,'',Concatenate(' ',SCHEME.GetOwner.Custom('CZ_ShortUIName_G')))] [SCHEME.GetFullActionName|LV] byla ukončena" # todo: CHANGED, CHECK FORMAT (predtym: [Concept('scheme', Select_CString( SCHEME.GetOwner.IsLocalPlayer, 'Tvá intrika', 'Intrika' ) )|E][Select_CString(SCHEME.) # todo: FORMAT chýba [SCHEME.GetOwner.GetShortUIName]
+ ENDED_SCHEME_EFFECT: "[Concept('scheme', Select_CString( SCHEME.GetOwner.IsLocalPlayer, 'Tvá intrika', 'Intrika' ) )|E][Select_CString(SCHEME.GetOwner.IsLocalPlayer,'',Concatenate(' ',SCHEME.GetOwner.Custom('CZ_ShortUIName_G')))] [SCHEME.GetFullActionName|LV] byla ukončena"
  START_SCHEME_AGAINST_CHARACTER_EFFECT_FIRST: "Zahájíš [Concept('scheme','intriku')|E] $TYPE$ proti [TARGET_CHARACTER.Custom('CZ_ShortUINameNotMe_D')]"
  THEY_START_SCHEME_AGAINST_CHARACTER_EFFECT: "[CHARACTER.GetShortUIName|U] zahájí $TYPE$ proti [TARGET_CHARACTER.Custom('CZ_ShortUIName_D')]"
  START_SCHEME_AGAINST_CHARACTER_EFFECT_GLOBAL: "Zahájí [Concept('scheme','intriku')|E] $TYPE$ proti [TARGET_CHARACTER.Custom('CZ_ShortUINameNotMe_D')]"
@@ -653,7 +653,7 @@
  I_LOSE_A_GUARDIAN: "Přijdeš o [TARGET_CHARACTER.Custom('CZ_ShortUIName_A')] coby svého [Concept('guardian','poručníka')|E]"
  I_LOST_A_GUARDIAN: "Již nemáš [TARGET_CHARACTER.Custom('CZ_ShortUIName_A')] coby svého [Concept('guardian','poručníka')|E]"
  GLOBAL_BECOME_WARD: "Stane se [Concept('ward','svěřencem')|E] [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')]"
- GLOBAL_BECAME_WARD: "[Select_CString(ROOT.Char.IsFemale,'Stala','Stal')] se [Concept('ward','svěřencem')|E] [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')]" # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
+ GLOBAL_BECAME_WARD: "Nové postavení: [Concept('ward','svěřenec')|E] [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')]"
  THEY_GET_A_WARD: "[TARGET_CHARACTER.GetShortUIName|U] se stane [Concept('ward','svěřencem')|E] [CHARACTER.Custom('CZ_ShortUIName_G')]"
  GLOBAL_BECOME_GUARDIAN: "Stane se [Concept('guardian','poručníkem')|E] [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')]"
  THEY_LOSE_A_WARD: "[TARGET_CHARACTER.GetShortUIName|U] [Select_CString( TARGET_CHARACTER.IsLocalPlayer, 'už nejsi', 'už není' )] [Concept('ward','svěřencem')|E] [CHARACTER.Custom('CZ_ShortUIName_G')]"
@@ -881,13 +881,13 @@
  I_GOT_BLOOD_BROTHER: "[TARGET_CHARACTER.GetShortUIName|U] se [Select_CString(TARGET_CHARACTER.IsFemale,'stala','stal')] tvým [Concept('blood_brother','pokrevním bratrem')|E]"
  THEY_GOT_BLOOD_BROTHER: "[TARGET_CHARACTER.GetShortUIName|U] a [CHARACTER.GetShortUIName] se stali [Concept('blood_brother','pokrevními bratry')|E]"
  GET_ELDER: "Stane se [Concept('disciple','učedníkem')|E] [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')]"
- GOT_ELDER: "[Select_CString(ROOT.Char.IsFemale,'Stala','Stal')] se [Concept('disciple','učedníkem')|E] [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')]" # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
+ GOT_ELDER: "Nové postavení: [Concept('disciple','učedník')|E] [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')]"
  I_GET_ELDER: "[TARGET_CHARACTER.GetShortUIName|U] se stane tvým [Concept('elder','starším')|E]"
  THEY_GET_ELDER: "[TARGET_CHARACTER.GetShortUIName|U] se stane [Concept('elder','starším')|E] [CHARACTER.Custom('CZ_ShortUIName_G')]"
  I_GOT_ELDER: "[TARGET_CHARACTER.GetShortUIName|U] se [Select_CString(TARGET_CHARACTER.IsFemale,'stala','stal')] tvým [Concept('elder','starším')|E]"
  THEY_GOT_ELDER: "[TARGET_CHARACTER.GetShortUIName|U] se [Select_CString(TARGET_CHARACTER.IsFemale,'stala','stal')] [Concept('elder','starším')|E] [CHARACTER.Custom('CZ_ShortUIName_G')]"
  GET_DISCIPLE: "Stane se [Concept('disciple','učedníkem')|E] [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')]"
- GOT_DISCIPLE: "[Select_CString(ROOT.Char.IsFemale,'Stala','Stal')] se [Concept('disciple','učedníkem')|E] [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')]" # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
+ GOT_DISCIPLE: "Nové postavení: [Concept('disciple','učedník')|E] [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')]"
  I_GET_DISCIPLE: "[TARGET_CHARACTER.GetShortUIName|U] se stane tvým [Concept('disciple','učedníkem')|E]"
  THEY_GET_DISCIPLE: "[TARGET_CHARACTER.GetShortUIName|U] se stane [Concept('disciple','učedníkem')|E] [CHARACTER.Custom('CZ_ShortUIName_G')]"
  I_GOT_DISCIPLE: "[TARGET_CHARACTER.GetShortUIName|U] se [Select_CString(TARGET_CHARACTER.IsFemale,'stala','stal')] tvým [Concept('disciple','učedníkem')|E]"
@@ -2315,11 +2315,11 @@
  VASSAL_CONTRACT_SET_OBLIGATION_LEVEL_EFFECT_FIRST: "Tvá [Concept( 'vassal_contract', 'vazalská smlouva' )|E] získává úroveň $OBLIGATION_LEVEL$ #weak ($OBLIGATION_TYPE$ [Concept( 'obligation', 'povinnost' )|E])#!"
  VASSAL_CONTRACT_SET_OBLIGATION_LEVEL_EFFECT_FIRST_PAST: "Tvá [Concept( 'vassal_contract', 'vazalská smlouva' )|E] získala úroveň $OBLIGATION_LEVEL$ #weak ($OBLIGATION_TYPE$ [Concept( 'obligation', 'povinnost' )|E])#!"
  TRIBUTARY_CONTRACT_SET_OBLIGATION_LEVEL_EFFECT: "[CHARACTER.Custom('GetSubjectContractGroupGameConcept')] získává úroveň $OBLIGATION_LEVEL$ #weak ($OBLIGATION_TYPE$ [obligation])#!"
- TRIBUTARY_CONTRACT_SET_OBLIGATION_LEVEL_EFFECT_GLOBAL_PAST: "[CHARACTER.Custom('GetSubjectContractGroupGameConcept')] získala úroveň $OBLIGATION_LEVEL$ #weak ($OBLIGATION_TYPE$ [obligation])#!" # todo: CHANGED (predtym: [Concept( 'tributary_contract', 'Tributární smlouva' )|E] získala úroveň $OBLIGATION_LEVEL$ weak ($OBLIGATION_TYPE$ [Con)
+ TRIBUTARY_CONTRACT_SET_OBLIGATION_LEVEL_EFFECT_GLOBAL_PAST: "[CHARACTER.Custom('GetSubjectContractGroupGameConcept')] získala úroveň $OBLIGATION_LEVEL$ #weak ($OBLIGATION_TYPE$ [obligation])#!"
  TRIBUTARY_CONTRACT_SET_OBLIGATION_LEVEL_EFFECT_THIRD: "[CHARACTER.Custom('GetSubjectContractGroupGameConcept')][Select_CString(CHARACTER.IsLocalPlayer,'',Concatenate(' ',CHARACTER.Custom('CZ_ShortUIName_G')))] získává úroveň $OBLIGATION_LEVEL$ #weak ($OBLIGATION_TYPE$ [obligation])#!"
  TRIBUTARY_CONTRACT_SET_OBLIGATION_LEVEL_EFFECT_THIRD_PAST: "[CHARACTER.Custom('GetSubjectContractGroupGameConcept')][Select_CString(CHARACTER.IsLocalPlayer,'',Concatenate(' ',CHARACTER.Custom('CZ_ShortUIName_G')))] získala úroveň $OBLIGATION_LEVEL$ #weak ($OBLIGATION_TYPE$ [obligation])#!"
- TRIBUTARY_CONTRACT_SET_OBLIGATION_LEVEL_EFFECT_FIRST: "Tvá [CHARACTER.Custom('GetSubjectContractGroupGameConcept')] získává úroveň $OBLIGATION_LEVEL$ #weak ($OBLIGATION_TYPE$ [obligation])#!" # todo: CHANGED (predtym: Tvá [Concept( 'tributary_contract', 'tributární smlouva' )|E] získává úroveň $OBLIGATION_LEVEL$ weak ($OBLIGATION_TYPE$ )
- TRIBUTARY_CONTRACT_SET_OBLIGATION_LEVEL_EFFECT_FIRST_PAST: "Tvá [CHARACTER.Custom('GetSubjectContractGroupGameConcept')] získala úroveň $OBLIGATION_LEVEL$ #weak ($OBLIGATION_TYPE$ [obligation])#!" # todo: CHANGED (predtym: Tvá [Concept( 'tributary_contract', 'tributární smlouva' )|E] získala úroveň $OBLIGATION_LEVEL$ weak ($OBLIGATION_TYPE$ )
+ TRIBUTARY_CONTRACT_SET_OBLIGATION_LEVEL_EFFECT_FIRST: "Tvá [CHARACTER.Custom('GetSubjectContractGroupGameConcept')] získává úroveň $OBLIGATION_LEVEL$ #weak ($OBLIGATION_TYPE$ [obligation])#!"
+ TRIBUTARY_CONTRACT_SET_OBLIGATION_LEVEL_EFFECT_FIRST_PAST: "Tvá [CHARACTER.Custom('GetSubjectContractGroupGameConcept')] získala úroveň $OBLIGATION_LEVEL$ #weak ($OBLIGATION_TYPE$ [obligation])#!"
  SET_NUM_PREGNANCY_CHILDREN_EFFECT: "Nastaví počet dětí v těhotenství na #V $VALUE$#!"
  SET_NUM_PREGNANCY_CHILDREN_PAST_EFFECT: "Počet dětí v těhotenství byl nastaven na #V $VALUE$#!"
  COPY_INHERITABLE_APPEARANCE_FROM_EFFECT: "Zkopíruje dědičný vzhled od [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')]"
@@ -2589,7 +2589,7 @@
  set_holy_site_owner_global: "Stane se vlastníkem artefaktu „[ARTIFACT.GetName]“"
  set_holy_site_owner_first_past: "[HOLY_SITE.GetName] se [Select_CString(HOLY_SITE.IsFemale,'stala','stal')] vlastníkem artefaktu „[ARTIFACT.GetName]“"
  set_holy_site_owner_third_past: "$set_holy_site_owner_first_past$"
- set_holy_site_owner_global_past: "[Select_CString(ROOT.Char.IsFemale,'Stala','Stal')] se vlastníkem artefaktu „[ARTIFACT.GetName]“" # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
+ set_holy_site_owner_global_past: "Nově vlastní artefakt „[ARTIFACT.GetName]“"
  REMOVE_ARTIFACT_CLAIM_FIRST: "Ztratíš svůj osobní nárok na artefakt „[ARTIFACT.GetName]“"
  REMOVE_ARTIFACT_CLAIM_THIRD: "[CHARACTER.GetShortUIName|U] ztratí svůj osobní nárok na artefakt „[ARTIFACT.GetName]“"
  REMOVE_ARTIFACT_CLAIM_GLOBAL: "Ztratí svůj osobní nárok na artefakt „[ARTIFACT.GetName]“"
@@ -2941,9 +2941,9 @@
  MOVED_DOMICILE_EFFECT: "[DOMICILE.GetName|UV] [DOMICILE.GetType.GetName] [Concept( 'domicile', 'domicil' )|E] se přesunul do [CZProvBaronyExplicitName(PROVINCE,'G')] #weak ([PROVINCE.GetName])#!"
  investment_cap_warning_tooltip: "Příspěvek bude kvůli dosažení [Concept( 'investment_cap', 'investičního limitu' )|E] nižší"
  investment_cap_warning: "#TOOLTIP:investment_cap_warning_tooltip @alert_icon! #!"
- change_appointment_investment_global_no_investor: "[TARGET_CHARACTER.GetShortUINamePossessive|U] [candidate_score_i][candidate_score|E] na [TITLE.GetDefinitiveName|l] se zvyšuje o $VALUE|P0$" # todo: CHANGED (predtym: [Concept( 'candidate_score', Select_CString( TARGET_CHARACTER.IsLocalPlayer, 'Tvé skóre kandidáta', 'Skóre kandidáta' ) )
- change_appointment_investment_global_investor: "[CHARACTER.GetShortUIName|U] [Select_CString( CHARACTER.IsLocalPlayer, 'podporuješ', 'podporuje' )], čímž [CharIncreaseIncreases(CHARACTER)] [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')] [candidate_score_i][candidate_score|E] na [TITLE.GetDefinitiveName] o $EFFECTIVE_CHANGE|P0$$INVESTMENT_CAP_WARNING$" # todo: CHANGED (predtym: [CHARACTER.GetShortUIName|U] [Select_CString( CHARACTER.IsLocalPlayer, 'podporuješ', 'podporuje' )] [TARGET_CHARACTER.Cu)
- change_appointment_investment_global_no_investor_neg: "[TARGET_CHARACTER.GetShortUINamePossessive|U] [candidate_score_i][candidate_score|E] na [TITLE.GetDefinitiveName|l] se snižuje o $VALUE|N0$" # todo: CHANGED (predtym: [Concept( 'candidate_score', Select_CString( TARGET_CHARACTER.IsLocalPlayer, 'Tvé skóre kandidáta', 'Skóre kandidáta' ) )
+ change_appointment_investment_global_no_investor: "[candidate_score_i][Concept('candidate_score','Skóre kandidáta')|EU] [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')] pro titul [TITLE.GetDefinitiveName] se zvyšuje o $VALUE|P0$"
+ change_appointment_investment_global_investor: "[CHARACTER.GetShortUIName|U] [Select_CString( CHARACTER.IsLocalPlayer, 'podporuješ', 'podporuje' )], čímž [Select_CString(CHARACTER.IsLocalPlayer,'zvyšuješ','zvyšuje')] [candidate_score_i][Concept('candidate_score','skóre kandidáta')|E] [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')] pro titul [TITLE.GetDefinitiveName] o $EFFECTIVE_CHANGE|P0$$INVESTMENT_CAP_WARNING$"
+ change_appointment_investment_global_no_investor_neg: "[candidate_score_i][Concept('candidate_score','Skóre kandidáta')|EU] [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')] pro titul [TITLE.GetDefinitiveName] se snižuje o $VALUE|N0$"
  change_appointment_investment_global_investor_neg: "[CHARACTER.GetShortUIName|U] [CharDecreaseDecreases(CHARACTER)] [candidate_score_i][Concept('candidate_score','skóre kandidáta')|E] [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')] na [TITLE.Custom('CZ_DefinitiveName_A')] o $VALUE|N0$"
  change_appointment_investment_third_no_investor: "[candidate_score_i][Concept('candidate_score','Skóre kandidáta')|EU] [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')] na [TITLE.Custom('CZ_DefinitiveName_A')] se zvyšuje o $VALUE|P0$"
  change_appointment_investment_third_investor: "[CHARACTER.GetShortUIName|U] [CharIncreaseIncreases(CHARACTER)] [candidate_score_i][Concept('candidate_score','skóre kandidáta')|E] [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')] na [TITLE.Custom('CZ_DefinitiveName_A')] o $EFFECTIVE_CHANGE|P0$$INVESTMENT_CAP_WARNING$"

@@ -133,9 +133,9 @@
  msg_war_declared_on_vassal: "Válka proti vazalovi!"
  msg_war_declared_on_vassal_desc: "Na tvého [Concept('vassal','vazala')|E], [LEFT_CHARACTER.GetShortUIName|U], útočí [RIGHT_CHARACTER.GetShortUIName]"
  msg_war_declared_on_suzerain: "Válka proti suzerénovi!"
- msg_war_declared_on_suzerain_desc: "Na tvého [GetSuzerainRelationship(GetPlayer)], [LEFT_CHARACTER.GetShortUIName|U], útočí [RIGHT_CHARACTER.GetShortUIName]" # todo: CHANGED (predtym: Na tvého [Concept('suzerain','suzeréna')|E], [LEFT_CHARACTER.GetShortUIName|U], útočí [RIGHT_CHARACTER.GetShortUIName])
- msg_domicile_moved.title: "Přesun [CHARACTER.Custom('GetRealmOrDomicile')|U] do [CHARACTER.GetCurrentLocation.GetBaronyNameExplicitlyNoTooltip]" # todo: CHANGED (predtym: Přesun tábora do [CHARACTER.GetCurrentLocation.GetBaronyNameExplicitlyNoTooltip])
- msg_domicile_moved.desc: "Tvůj [CHARACTER.Custom('GetRealmOrDomicile')|E] se přesunul do [CHARACTER.GetCurrentLocation.GetBaronyNameExplicitly]" # todo: CHANGED (predtym: Tvůj [Concept('camp','tábor')|E] se přesunul do [CHARACTER.GetCurrentLocation.GetBaronyNameExplicitly])
+ msg_war_declared_on_suzerain_desc: "Na tvého [CZSuzerainRelationship(GetPlayer,'A')], [LEFT_CHARACTER.GetShortUIName|U], útočí [RIGHT_CHARACTER.GetShortUIName]"
+ msg_domicile_moved.title: "Nové umístění: [CHARACTER.Custom('GetRealmOrDomicile')|U] – [CHARACTER.GetCurrentLocation.GetBaronyNameExplicitlyNoTooltip]"
+ msg_domicile_moved.desc: "Tvůj domov ([CHARACTER.Custom('GetRealmOrDomicile')|E]) má nové umístění: [CHARACTER.GetCurrentLocation.GetBaronyNameExplicitly]"
  msg_domicile_building_started.title: "Zahájena výstavba #high [CHARACTER.GetDomicile.GetBuildingUnderConstruction.GetName]#!"
  msg_domicile_building_started.desc: "[CHARACTER.GetDomicile.GetType.GetTitleText( CHARACTER.Self )]: probíhá výstavba [Concept('domicile_building','budovy domicilu')|E] [CHARACTER.GetDomicile.GetBuildingUnderConstruction.GetName]"
  msg_domicile_building_cancelled.title: "Zrušena výstavba #high [CHARACTER.GetDomicile.GetBuildingUnderConstruction.GetNameNoTooltip]#!"
@@ -541,7 +541,7 @@
  on_diarch_change.notification.liege.fallback.t: "$on_diarch_change.notification.liege.boilerplate.t$"
  on_diarch_change.notification.liege.fallback.desc: "[old_diarch.GetShortUIName|U] končí a jako [Select_CString( diarch.IsFemale, 'tvá nová', 'tvůj nový' )] [liege.GetDiarchTitle] nastupuje [diarch.GetShortUIName]."
  on_diarch_change.notification.vassal.fallback.t: "$on_diarch_change.notification.vassal.boilerplate.t$"
- on_diarch_change.notification.vassal.fallback.desc: "[old_diarch.GetShortUIName|U] [Select_CString(old_diarch.IsLocalPlayer,'končíš','končí')] a jako [Select_CString( diarch.IsFemale, 'nová', 'nový' )] [liege.GetDiarchTitle] tvého [Concept('liege_possessive','lenního pána')|E] nastupuje [diarch.GetShortUIName]." # todo: CHANGED (predtym: [old_diarch.GetShortUIName|U] končí a jako [Select_CString( diarch.IsFemale, 'nová', 'nový' )] [liege.GetDiarchTitle] tv)
+ on_diarch_change.notification.vassal.fallback.desc: "[old_diarch.GetShortUIName|U] [Select_CString(old_diarch.IsLocalPlayer,'končíš','končí')] a jako [Select_CString( diarch.IsFemale, 'nová', 'nový' )] [liege.GetDiarchTitle] tvého [Concept('liege_possessive','lenního pána')|E] nastupuje [diarch.GetShortUIName]."
  msg_diarchy_more_power_title: "[LEFT_CHARACTER.GetLiege.GetDiarchTitle] je nyní mocnější"
  msg_diarchy_more_power_effect: "[Concept('scales_of_power','Misky vah moci')|E] se vychýlily na novou úroveň a [LEFT_CHARACTER.GetLiege.GetDiarchTitle] má nyní k dispozici více [Concept('diarch_powers','propůjčených pravomocí')|E]"
  msg_diarchy_less_power_title: "[LEFT_CHARACTER.GetLiege.GetDiarchTitle] má nyní méně moci"
@@ -620,8 +620,8 @@
  msg_child_of_age_desc: "[educated_child.GetShortUIName|U] ([relative.Custom2('RelationToMeShort', SCOPE.sC('educated_child'))]) [Select_CString( educated_child.IsFemale, 'dospěla', 'dospěl' )]."
  msg_appointed_to_title: "Jmenování guvernérem"
  msg_appointed_to_title_desc: "Díky prvnímu místu mezi kandidáty jsi [Select_CString( GetPlayer.IsFemale, 'byla jmenována držitelkou', 'byl jmenován držitelem' )|l] titulu [RIGHT_TITLE.GetDefinitiveName]"
- msg_tributary_invalidated_title: "[LEFT_CHARACTER.Custom('TributaryTypeNoTooltip')] zneplatněn" # todo: CHANGED (predtym: Zneplatnění tributární smlouvy)
- msg_tributary_invalidated_desc: "[LEFT_CHARACTER.Custom('TributaryType')] smlouva mezi [LEFT_CHARACTER.Custom('CZ_ShortUIName_I')] a [RIGHT_CHARACTER.Custom('CZ_ShortUIName_I')] již není platná." # todo: CHANGED (predtym: [Concept('tributary_contract','Tributární smlouva')|E] mezi [LEFT_CHARACTER.GetName] a [RIGHT_CHARACTER.GetName] již nen)
+ msg_tributary_invalidated_title: "Zneplatněno: [LEFT_CHARACTER.Custom('TributaryTypeNoTooltip')]"
+ msg_tributary_invalidated_desc: "[LEFT_CHARACTER.Custom('TributaryType')] smlouva mezi [LEFT_CHARACTER.Custom('CZ_ShortUIName_I')] a [RIGHT_CHARACTER.Custom('CZ_ShortUIName_I')] již není platná."
  monastic_founder_beatified_t: "Zakladatel řádu blahořečen"
  monastic_founder_beatified_desc: "[ROOT.Char.GetName|U] [Select_CString(ROOT.Char.IsFemale,'zemřela','zemřel')|l] a začalo uznávání [Select_CString(ROOT.Char.IsFemale,'její','jeho')|l] svatosti."
  msg_spiritual_fulfillment_changed_title: "Duchovní naplnění se změnilo"

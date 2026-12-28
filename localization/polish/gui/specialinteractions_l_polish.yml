@@ -165,7 +165,7 @@
  WONT_FIGHT_BEST_FRIEND_REASON: "Nebude bojovat proti [Concept('best_friend','nejlepšímu příteli')|E]: $VALUE|=+0$"
  WONT_FIGHT_LOVER_REASON: "Nebude bojovat proti [Concept('lover','milenci')|E]: $VALUE|=+0$"
  WONT_FIGHT_SOULMATE_REASON: "Nebude bojovat proti [Concept('soulmate','spřízněné duši')|E]: $VALUE|=+0$"
- WONT_FIGHT_OBEDIENT_REASON: "Nebude bojovat proti [GetSuzerainRelationship(GetPlayer)]: $VALUE|=+0$" # todo: CHANGED (predtym: Nebude bojovat proti [Concept('suzerain','suzerénovi')|E]: $VALUE|=+0$)
+ WONT_FIGHT_OBEDIENT_REASON: "Nebude bojovat proti [CZSuzerainRelationship(GetPlayer,'D')]: $VALUE|=+0$"
  WONT_FIGHT_MEANINGLESS_REASON: "Nezúčastní se bezvýznamného konfliktu: $VALUE|=+0$"
  MANDALA_GUARANTEE_REASON: "Záruka mandaly: $VALUE|=+0$"
  HAS_YOUR_SUPPORT_REASON: "Má tvou podporu: $VALUE|=+0$"
@@ -305,7 +305,7 @@
  grant_titles_interaction_notification_effect_5: "[recipient.GetUINameNotMe] je nyní spoluvazalem"
  grant_titles_interaction_notification_effect_6: "[recipient.GetUINameNotMe] nyní drží [loc_title.GetBaseName]"
  grant_titles_interaction_notification_effect_7: "[recipient.GetUINameNotMe] se stal tvým [Concept('tributary','tributářem')|E]"
- NOT_grant_titles_interaction_can_only_give_diarch_de_jure_liege_to_diarch: "Jelikož je [CHARACTER.GetShortUIName] [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')] [CHARACTER.GetDiarchTitle], můžeš [CHARACTER.GetHerHis] [CHARACTER.GetHerHim] udělit pouze [Concept('title','titul')|E] [Concept('de_jure','de iure')|E] [Concept('liege','lenního pána')|E]" # todo: CHANGED (predtym: Jelikož je [CHARACTER.GetShortUIName] tvým [CHARACTER.GetDiarchTitle], můžeš [CHARACTER.GetHerHim] udělit pouze [Concept)
+ NOT_grant_titles_interaction_can_only_give_diarch_de_jure_liege_to_diarch: "Jelikož je [CHARACTER.GetShortUIName] [CHARACTER.GetDiarchTitle] [TARGET_CHARACTER.Custom('CZ_ShortUIName_G')], můžeš [Select_CString(CHARACTER.IsFemale,'jí','mu')] udělit pouze [Concept('de_jure','de iure')|E] [Concept('liege','nadřazený')|E] [Concept('title','titul')|E]"
  grant_titles_interaction_children_not_allowed_temple: "Příliš nízký věk [recipient.GetUINameNotMe] neumožňuje plnit náboženské povinnosti spojené se správou [Concept('temple','chrámu')|E]!"
  NOT_grant_titles_interaction_children_not_allowed_temple: "Děti nemohou plnit náboženské povinnosti spojené se správou [Concept('temple','chrámu')|E]!"
  grant_titles_interaction_title_being_wagered: "[CHARACTER.GetShortUIName|U] [Select_CString(CHARACTER.IsLocalPlayer,'nemůžeš','nemůže')] udělit [Concept('title','titul')|E], o který právě [Select_CString(CHARACTER.IsLocalPlayer,'sázíš','sází')]"

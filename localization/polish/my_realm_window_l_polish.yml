@@ -42,7 +42,7 @@
  MY_REALM_WINDOW_SUCCESSION_TITLE_LOST_TO: "Titul získá [Character.GetShortUIName]"
  MY_REALM_WINDOW_SUCCESSION_TITLES_LOST_TO: "$VALUE$ titulů získá [Character.GetShortUIName]"
  MY_REALM_WINDOW_MY_LIEGE: "Můj [Concept('liege','lenní pán')|E]"
- MY_REALM_WINDOW_MY_SUZERAIN: "Můj [GetSuzerainRelationship(GetPlayer)]" # todo: CHANGED (predtym: Můj [Concept('suzerain','suzerén')|E])
+ MY_REALM_WINDOW_MY_SUZERAIN: "Můj [GetSuzerainRelationship(GetPlayer)]"
  MY_REALM_WINDOW_MY_OBLIGATIONS: "$SUBJECT_CONTRACT_MY_OBLIGATIONS_TITLE$: [SubjectContract.GetShortObligationLevelNameWithHighlightFor( 'feudal_government_taxes' )]\n$SUBJECT_CONTRACT_MY_OBLIGATIONS_TITLE_LEVIES$: [SubjectContract.GetShortObligationLevelNameWithHighlightFor( 'feudal_government_levies' )]"
  MY_REALM_WINDOW_MY_TAX_LEVEL: "$SUBJECT_CONTRACT_MY_OBLIGATIONS_TITLE$: [SubjectContract.GetShortObligationLevelNameWithHighlightFor( 'feudal_government_taxes' )]"
  MY_REALM_WINDOW_MY_LEVIES_LEVEL: "$SUBJECT_CONTRACT_MY_OBLIGATIONS_TITLE_LEVIES$: [SubjectContract.GetShortObligationLevelNameWithHighlightFor( 'feudal_government_levies' )]"
@@ -66,10 +66,10 @@
  MRW_TT_TAXES_TO_MY_LIEGE: "#weak [Concept('taxes','Daně')|E], které platíš svému [Concept('liege','lennímu pánovi')|E]#!"
  MRW_TT_LEVIES_TO_MY_LIEGE: "#weak [Concept('levies','Odvedenci')|E], které poskytuješ svému [Concept('liege','lennímu pánovi')|E]#!"
  MRW_TT_HERD_TO_MY_LIEGE: "#weak [Concept('herd','Stádo')|E], které poskytuješ svému [Concept('liege','lennímu pánovi')|E]#!"
- MRW_TT_TAXES_TO_MY_SUZERAIN: "#weak [Concept('taxes','Daně')|E], které platíš svému [GetSuzerainRelationship(GetPlayer)]#!" # todo: CHANGED (predtym: weak [Concept('taxes','Daně')|E], které platíš svému [Concept('suzerain','suzerénovi')|E] !)
- MRW_TT_LEVIES_TO_MY_SUZERAIN: "#weak [Concept('levies','Odvedenci')|E], které poskytuješ svému [GetSuzerainRelationship(GetPlayer)]#!" # todo: CHANGED (predtym: weak [Concept('levies','Odvedenci')|E], které poskytuješ svému [Concept('suzerain','suzerénovi')|E] !)
+ MRW_TT_TAXES_TO_MY_SUZERAIN: "#weak [Concept('taxes','Daně')|E], které platíš svému [CZSuzerainRelationship(GetPlayer,'D')]#!"
+ MRW_TT_LEVIES_TO_MY_SUZERAIN: "#weak [Concept('levies','Odvedenci')|E], které poskytuješ svému [CZSuzerainRelationship(GetPlayer,'D')]#!"
  MRW_TT_HERD_TO_MY_SUZERAIN: "#weak [Concept('herd','Stádo')|E], které poskytuješ svému [Concept('suzerain','suzerénovi')|E]#!"
- MRW_TT_PRESTIGE_TO_MY_SUZERAIN: "#weak [Concept('prestige','Prestiž')|E], kterou poskytuješ svému [GetSuzerainRelationship(GetPlayer)]#!" # todo: CHANGED (predtym: weak [Concept('prestige','Prestiž')|E], kterou poskytuješ svému [Concept('suzerain','suzerénovi')|E] !)
+ MRW_TT_PRESTIGE_TO_MY_SUZERAIN: "#weak [Concept('prestige','Prestiž')|E], kterou poskytuješ svému [CZSuzerainRelationship(GetPlayer,'D')]#!"
  MRW_TT_PRESTIGE_TO_MY_LIEGE: "#weak [Concept('prestige','Prestiž')|E], kterou poskytuješ svému [Concept('liege','lennímu pánovi')|E]#!"
  MRW_TT_PIETY_TO_MY_OVERLORD: "#weak [Concept('piety','Zbožnost')|E], kterou poskytuješ svému [Concept('overlord','vrchnímu pánovi')|E]#!"
  MRW_TT_TAXES_TO_ME: "#weak [Concept('taxes','Daně')|E], které ti platí tvůj [Concept('subject','subjekt')|E]#!"
@@ -177,7 +177,7 @@
  MY_REALM_WINDOW_FROM_TRIBUTARIES: "[Concept('tributaries','Tributáři')|E]"
  MY_REALM_WINDOW_FROM_TO_LIEGE: "Pro [Concept('liege','lenního pána')|E]:"
  MY_REALM_WINDOW_FROM_TO_LIEGE_CLAN: "Pro [Concept('liege','lenního pána')|E] #high #L ([TaxSlot.GetObligation.GetName])#!#!:"
- MY_REALM_WINDOW_FROM_TO_SUZERAIN: "Pro [GetSuzerainRelationship(GetPlayer)]:" # todo: CHANGED (predtym: Pro [Concept('suzerain','suzeréna')|E]:)
+ MY_REALM_WINDOW_FROM_TO_SUZERAIN: "Pro [CZSuzerainRelationship(GetPlayer,'A')]:"
  MY_REALM_WINDOW_TAXES: "@gold_icon! [Concept('taxes','Daně')|E]"
  MY_REALM_WINDOW_LEVIES: "@soldier_icon! [Concept('levies','Odvedenci')|E]"
  MY_REALM_WINDOW_HERD: "@herd_icon! [Concept('herd','Stádo')|E]"
@@ -199,7 +199,7 @@
  MY_REALM_WINDOW_VASSAL_LIMIT_VALUE: "#V [GetPlayer.GetNumVassalsTowardsLimit]/[GetPlayer.GetVassalLimit]#!"
  VASSAL_LIMIT_TOOLTIP_START: "#T [Concept('vassals','Vazalové')|E] s vyšší hodností než [Concept('baron','baron')|E]: [CHARACTER.GetNumVassalsTowardsLimit|V]/[CHARACTER.GetVassalLimit|V]#!"
  VASSAL_LIMIT_TOOLTIP_END: "[CHARACTER.GetVassalLimitBreakdown]"
- SUBJECT_CONTRACT_OBLIGATION_NO_EFFECT: "Toto je aktuální [SubjectContract.GetSubject.Custom('GetSubjectContractGroupGameConcept')] včetně [Concept('obligations','povinností')|E]" # todo: CHANGED (predtym: Toto je aktuální [SelectLocalization(SubjectContract.IsTributary,tributary_contract,vassal_contract)|E] včetně [Concept()
+ SUBJECT_CONTRACT_OBLIGATION_NO_EFFECT: "Aktuální [SubjectContract.GetSubject.Custom('GetSubjectContractGroupGameConcept')] včetně [Concept('obligations','povinností')|E]"
  VASSAL_CONTRACT_OBLIGATION_ONLY_ONCE: "#weak [Concept('vassal_contract','Vazalskou smlouvu')|E] každé postavy můžeš změnit pouze jednou#!"
  PROVINCE_ADMINISTRATION_CHANGE_INFO: "Správu lze změnit pouze jednou za [EmptyScope.ScriptValue('admin_contract_cooldown_value')|0] let"
  MODIFY_SUBJECT_CONTRACT_NOT_ADJACENT_LEVEL: "@warning_icon! #X Aktuální úroveň $CONTRACT_LEVEL_NAME$ a navrhovaná úroveň $PROPOSED_LEVEL_NAME$ na sebe nenavazují#!"
@@ -260,7 +260,7 @@
  RELEASE_TRIBUTARY_CONFIRMATION_TEXT: "Ukončit [Concept('tributary','tributární')|E] vztah mezi tebou a [Character.Custom('CZ_NameNoTooltip_I')]"
  RELEASE_TRIBUTARY_CONFIRMATION_ACCEPT: "Ukončit"
  RELEASE_TRIBUTARY_TOOLTIP: "Ukončit tributární vztah"
- MY_REALM_WINDOW_TRIBUTARY_BREAK_FREE: "Vymanit se z područí svého [GetSuzerainRelationship(GetPlayer)]" # todo: CHANGED (predtym: Vymanit se z područí svého [Concept('suzerain','suzeréna')|E])
+ MY_REALM_WINDOW_TRIBUTARY_BREAK_FREE: "Vymanit se z područí svého [CZSuzerainRelationship(GetPlayer,'G')]"
  MY_REALM_WINDOW_CEASE_PAYING_TRIBUTE_CHANCE_TT: "Roční šance, že [Concept('tributary','tributář')|E] přestane odvádět tribut: [SubjectContract.GetCeasePayingTributeChance|0%/]\n\n[SubjectContract.GetCeasePayingTributeChanceDesc]"
  MY_REALM_WINDOW_CEASE_PAYING_TRIBUTE_CHANCE: "Šance přestat odvádět tribut: [SubjectContract.GetCeasePayingTributeChanceLabel]"
  MY_REALM_WINDOW_SUBJECT_STANDING: "Aktuální [SubjectContract.GetSubject.Custom('SubjectStanding')]: [ConcatIfNeitherEmpty(SubjectContract.GetSubject.Custom('SubjectStandingIcon'),' ')][SubjectContract.GetSubjectStanding|V0]"

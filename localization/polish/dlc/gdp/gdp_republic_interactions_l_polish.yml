@@ -1,7 +1,7 @@
 ﻿l_polish:
  ask_for_permission_to_found_republic_interaction: "Požádat o městská práva" # todo: NEW TRANSLATION
  ask_for_permission_to_found_republic_interaction_desc: "Požádat svého [Concept('liege','lenního pána')|E], [recipient.Custom('CZ_ShortUIName_G')], o městská práva, která ti umožní založit [Concept('republic','republiku')|E]" # todo: NEW TRANSLATION
- ask_for_permission_to_found_republic_interaction_extra_icon: "$hook_extra_icon$" # todo: NEW TRANSLATION
+ ask_for_permission_to_found_republic_interaction_extra_icon: "$hook_extra_icon$"
  ask_for_permission_to_found_republic_accept_desc: "Získáš povolení založit [Concept('republic','republiku')|E]" # todo: NEW TRANSLATION
  ask_for_permission_to_found_republic_alert_desc: "@alert_icon!#alert_trial Potrvá #V 10#! let, nebo dokud [recipient.Custom('CZ_ShortUIName_G')] nepřestane být tvým [Concept('liege','lenním pánem')|E]#!" # todo: NEW TRANSLATION
  ask_for_permission_to_found_republic_interaction_toast: "Městská práva udělena" # todo: NEW TRANSLATION
@@ -18,7 +18,7 @@
  revoke_free_city_status_interaction_desc: "Odebrat výsady svobodného města [recipient.Custom('CZ_ShortUIName_G')], takže [recipient.GetHerHim] zůstane [GetSubjectContractType( 'republic_government_free_city' ).GetObligationName( 'republic_government_free_city_chartered' )|V]" # todo: NEW TRANSLATION
  gdp_republic_aquire_land_interaction: "Vyjednat postoupení půdy" # todo: NEW TRANSLATION
  gdp_republic_aquire_land_interaction_desc: "#EMP Přesvědčit#! [recipient.Custom('CZ_ShortUIName_A')], aby ti postoupil kontrolu nad [Concept('county','hrabstvím')|E] a nad [actor.GetPrimaryTitle.GetName]" # todo: NEW TRANSLATION
- gdp_republic_aquire_land_interaction_extra_icon: "$hook_extra_icon$" # todo: NEW TRANSLATION
+ gdp_republic_aquire_land_interaction_extra_icon: "$hook_extra_icon$"
  gdp_republic_aquire_land_interaction_notification: "Myslím, že uznáš, že tento kus země mi právem náleží. Jistě se dokážeme rozumně dohodnout." # todo: NEW TRANSLATION
  is_recipients_capital_desc: "Tento [Concept('title','titul')|E] je [Concept('capital','hlavním sídlem')|E] [recipient.Custom('CZ_ShortUIName_G')]" # todo: NEW TRANSLATION
  county_is_not_coastal_or_neighboring_desc: "[Concept('county','hrabství')|E] #bold není#! pobřežní ani nesousedí s tvým [Concept('realm','panstvím')|E]" # todo: NEW TRANSLATION
@@ -35,6 +35,9 @@
  invite_to_trade_league_interaction_form_tooltip: "[league_creator.GetShortUIName|U] založí novou [Concept('trade_league','obchodní ligu')|E] a stane se jejím vůdcem" # todo: NEW TRANSLATION
  invite_to_trade_league_interaction_join_tooltip: "[recipient.GetPrimaryTitle.GetName|U] se připojí k tvé [Concept('trade_league','obchodní lize')|E] jako člen" # todo: NEW TRANSLATION
  form_trade_league_recipient_in_league_tt: "[recipient.GetShortUIName|U] již #bold není#! členem [Concept('trade_league','obchodní ligy')|E] ani [Concept('lombard_league','lombardské ligy')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ trade_league_capital_heritage_tt: "[capital|E] [recipient.Custom('CZ_ShortUIName_G')|U] má stejné [Concept('heritage','dědictví')|E] jako tvé" # todo: NEW TRANSLATION
+ trade_league_recipient_bound_commune_tt: "[capital|E] [recipient.Custom('CZ_ShortUIName_G')|U] bylo v posledních [EmptyScope.ScriptValue('gdp_league_commune_bound_years_value')|V0] letech #bold ne#! přeměněno v [Concept('republic','republiku')|E] [Select_CString(recipient.IsFemale,'její','jeho')] současnou [Concept('trade_league','obchodní ligou')|E]" # todo: NEW TRANSLATION
+ trade_league_actor_bound_commune_tt: "Tvé [capital|E] nebylo v posledních [EmptyScope.ScriptValue('gdp_league_commune_bound_years_value')|V0] letech #bold#! vytvořeno jako [Concept('republic','republika')|E] tvou současnou [Concept('trade_league','obchodní ligou')|E]" # todo: NEW TRANSLATION
  request_trade_league_membership_interaction: "Požádat o členství v obchodní lize" # todo: NEW TRANSLATION
  request_trade_league_membership_interaction_desc: "Požádat [recipient.Custom('CZ_ShortUIName_A')], aby ti udělil členství v [Concept('trade_league', recipient.GetConfederation.GetName)|E]" # todo: NEW TRANSLATION
  request_trade_league_membership_interaction_send_name: "Požádat o členství" # todo: NEW TRANSLATION
@@ -43,9 +46,9 @@
  request_league_leadership_interaction: "Uplatnit nárok na vedení ligy" # todo: NEW TRANSLATION
  request_league_leadership_interaction_desc: "Vyzvat [recipient.Custom('CZ_ShortUIName_A')], aby [Select_CString(ROOT.Char.IsFemale,'odstoupila','odstoupil')] a [Select_CString(ROOT.Char.IsFemale,'uznala','uznal')] [actor.GetPrimaryTitle.GetName] jako [Concept('trade_league_leader','vůdce obchodní ligy')|E] [Concept('trade_league', actor.GetConfederation.GetName)|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
  request_league_leadership_interaction_send_name: "Uplatnit nárok na vedení" # todo: NEW TRANSLATION
- request_league_leadership_interaction_extra_icon: "$hook_extra_icon$" # todo: NEW TRANSLATION
+ request_league_leadership_interaction_extra_icon: "$hook_extra_icon$"
  request_league_leadership_proposal_notification: "[Select_CString(ROOT.Char.IsFemale,'Prokázala','Prokázal')] jsi, že nejsi [Select_CString(ROOT.Char.IsFemale,'způsobilá','způsobilý')] vést [Concept('trade_league', recipient.GetConfederation.GetName)|E]. Většina jejího obchodu prochází mýma rukama, nikoli tvýma. Přenech titul [actor.GetPrimaryTitle.GetName], dokud to ještě můžeme vyřešit po dobrém." # todo: NEW TRANSLATION # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
- request_league_leadership_effect_tooltip: "[actor.GetPrimaryTitle.GetName|U] se stane [Concept('leading_title','vedoucí titul')|E] [actor.GetConfederation.GetName|V]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ request_league_leadership_effect_tooltip: "[actor.GetPrimaryTitle.GetName|U] se stane [Concept('leading_title','vůdčím titulem')|E] [actor.GetConfederation.GetName|V]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  gdp_pay_off_debt_for_hook_interaction: "Splatit dluh za páku" # todo: NEW TRANSLATION
  gdp_pay_off_debt_for_hook_interaction_desc: "Splatit [Concept('debt','dluh')|E] [recipient.Custom('CZ_ShortUIName_G')] výměnou za [Concept('hook','páku')|E]" # todo: NEW TRANSLATION
  gdp_pay_off_debt_for_hook_interaction_notification: "Tvé finanční potíže mě dojaly, a tak jsem se [Select_CString(ROOT.Char.IsFemale,'rozhodla','rozhodl')] podat ti pomocnou ruku a zbavit tě dluhů. Vím, že mi to nějak oplatíš." # todo: NEW TRANSLATION # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
@@ -56,30 +59,30 @@
  gdp_offer_trade_support_interaction_desc: "Nabídnout [recipient.Custom('CZ_ShortUIName_D')] podporu a investovat do [recipient.GetHerHis] [Concept('trade_routes','obchodních tras')|E]" # todo: NEW TRANSLATION
  gdp_request_trade_support_interaction: "Požádat o podporu obchodu" # todo: NEW TRANSLATION
  gdp_request_trade_support_interaction_desc: "Požádat [recipient.Custom('CZ_ShortUIName_A')], aby [Select_CString(ROOT.Char.IsFemale,'podpořila','podpořil')] tvé [Concept('trade_routes','obchodní trasy')|E]. Samozřejmě za přiměřenou cenu." # todo: NEW TRANSLATION # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
- gdp_request_trade_support_interaction_extra_icon: "$hook_extra_icon$" # todo: NEW TRANSLATION
+ gdp_request_trade_support_interaction_extra_icon: "$hook_extra_icon$"
  same_republic_or_trade_league_tt: "#bold Nejsi#! ve stejné [Concept('republic','republice')|E] ani [Concept('trade_league','obchodní lize')|E] jako [recipient.GetShortUIName|U]" # todo: NEW TRANSLATION
  GDP_REQUEST_TRADE_SUPPORT_PROPOSAL: "Hodila by se mi tvá cenná podpora při správě mých obchodních tras. Ujišťuji tě, že na takovou laskavost nezapomenu." # todo: NEW TRANSLATION
  gdp_trade_post_solicit_alliance_interaction: "Vyžádat spojenectví" # todo: NEW TRANSLATION
- gdp_trade_post_solicit_alliance_interaction_desc: "Prostřednictvím konzulátu na svém [Concept('trade_post_possessive','obchodních stanicích')|E] se můžeš pokusit vyžádat [Concept('alliance','spojenectví')|E] s [recipient.Custom('CZ_ShortUIName_I')]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ gdp_trade_post_solicit_alliance_interaction_desc: "Prostřednictvím konzulátu své [Concept('trade_post_possessive','faktorie')|E] se můžeš pokusit vyžádat [Concept('alliance','spojenectví')|E] s [recipient.Custom('CZ_ShortUIName_I')]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  gdp_trade_post_solicit_alliance_interaction_notification: "Zprávy z mého konzulátu vždy potvrzují, že jsi moudrý a šetrný vládce, skutečný přítel naší republiky. Proto jsem pověřil své diplomaty, aby připravili dokumenty pro naše oficiální spojenectví." # todo: NEW TRANSLATION
- gdp_trade_post_solicit_alliance_interaction_extra_icon: "$hook_extra_icon$" # todo: NEW TRANSLATION
+ gdp_trade_post_solicit_alliance_interaction_extra_icon: "$hook_extra_icon$"
  solicit_alliance_effect_tooltip: "Uzavřeš vzájemné [Concept('alliance','spojenectví')|E] s [recipient.Custom('CZ_ShortUIName_I')]" # todo: NEW TRANSLATION
  gdp_petition_governorate_interaction: "Požádat o guvernérský úřad" # todo: NEW TRANSLATION
  gdp_petition_governorate_interaction_desc: "Požádat [recipient.Custom('CZ_ShortUIName_A')], aby [Select_CString(ROOT.Char.IsFemale,'povýšila','povýšil')] [secondary_recipient.GetShortUIName] na guvernérský úřad" # todo: NEW TRANSLATION # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
  gdp_petition_governorate_interaction_liege_desc: "Požádat [recipient.Custom('CZ_ShortUIName_A')], aby na guvernérský úřad [Select_CString(ROOT.Char.IsFemale,'povýšila','povýšil')] kandidáta podle tvého výběru" # todo: NEW TRANSLATION # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
  gdp_petition_governorate_interaction_notification: "Doufám, že zvážíš mého kandidáta na guvernérský úřad." # todo: NEW TRANSLATION
- gdp_petition_governorate_interaction_extra_icon: "$hook_extra_icon$" # todo: NEW TRANSLATION
- recipient_secondary_gdp_petition_governorate_interaction: "Kandidát" # todo: NEW TRANSLATION
- petition_governorate_no_valid_titles_desc: "Nejsou k dispozici žádné vazalské [Concept('republican','republikánský')|E] [Concept('titles','titulů')|E], o které by se dalo soupeřit" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ gdp_petition_governorate_interaction_extra_icon: "$hook_extra_icon$"
+ recipient_secondary_gdp_petition_governorate_interaction: "Kandidát"
+ petition_governorate_no_valid_titles_desc: "Nejsou k dispozici žádné způsobilé [Concept('republican','republikánské')|E] [Concept('titles','tituly')|E] v držení [recipient.Custom('CZ_ShortUIName_G')] nebo [Concept('vassal','vazala')|E], o které lze žádat" # todo: CHANGED (predtym: Nejsou k dispozici žádné vazalské [Concept('republican','republikánský')|E] [Concept('titles','titulů')|E], o které by s)
  house_relation_reason_promoted_for_governorate_desc: "[char.GetShortUIName|U] [Select_CString(char.IsFemale,'prosadila','prosadil')] [target_char.GetShortUIName] na guvernérský úřad" # todo: NEW TRANSLATION
- secondary_recipient_is_holder_desc: "[secondary_recipient.GetShortUIName|U] již zastává [target.GetName]" # todo: NEW TRANSLATION
+ secondary_recipient_is_holder_desc: "[secondary_recipient.GetShortUIName|U] [CharAreIs( secondary_recipient )] již zastává [target.GetName]" # todo: CHANGED (predtym: [secondary_recipient.GetShortUIName|U] již zastává [target.GetName])
  gdp_republic_promote_for_title_interaction: "Prosadit na guvernérský úřad #weak (Intrika)#!" # todo: NEW TRANSLATION
  gdp_republic_promote_for_title_interaction_desc: "Zahájit [Concept('scheme','intriku')|E] s cílem prosadit [Select_CString( secondary_recipient.IsLocalPlayer, 'sebe', secondary_recipient.GetShortUIName )|V] jako kandidáta na guvernérský úřad v rámci [Concept('realm','panství')|E]" # todo: NEW TRANSLATION
- recipient_secondary_gdp_republic_promote_for_title_interaction: "Kandidát" # todo: NEW TRANSLATION
+ recipient_secondary_gdp_republic_promote_for_title_interaction: "Kandidát"
  gdp_republic_promote_no_valid_titles: "Nejsou k dispozici žádné vazalské [Concept('republican','republikánský')|E] [Concept('titles','titulů')|E], o které by se dalo soupeřit" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  gdp_sway_to_approve_decree_interaction: "Přesvědčit k podpoře výnosu" # todo: NEW TRANSLATION
  gdp_sway_to_approve_decree_interaction_desc: "Pokusit se přesvědčit [recipient.Custom('CZ_ShortUIName_A')], aby [Select_CString(ROOT.Char.IsFemale,'podpořila','podpořil')] tvůj příští [Concept('decree','nařízení')|E]." # todo: NEW TRANSLATION # todo: CONCEPT CASE # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
- gdp_sway_to_approve_decree_interaction_extra_icon: "$hook_extra_icon$" # todo: NEW TRANSLATION
+ gdp_sway_to_approve_decree_interaction_extra_icon: "$hook_extra_icon$"
  gdp_sway_to_approve_decree_interaction_toast: "Podpora výnosu přislíbena" # todo: NEW TRANSLATION
  gdp_sway_to_approve_decree_interaction_notification: "Doufám, že zvážíš, zda se mnou hlasovat pro tento výnos. Jistě se dokážeme nějak domluvit." # todo: NEW TRANSLATION
  has_promised_decree_approval_desc: "[recipient.GetShortUIName|U] již [Select_CString(recipient.IsFemale,'slíbila','slíbil')], že podpoří tvůj příští [Concept('decree','nařízení')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
@@ -93,77 +96,79 @@
  secure_assembly_vote_interaction_notification: "Kdybys [Select_CString(ROOT.Char.IsFemale,'uznala','uznal')] moudrost hlasovat ve shromáždění podle mého přání, prospělo by nám to oběma." # todo: NEW TRANSLATION # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
  GENERIC_OFFER_PATRICIAN_HOUSE_SUPPORT: "Nabídnout podporu [Concept('patrician_family','patricijský rod')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  already_providing_support_desc: "[patrician_providing_support.GetShortUIName|U] [CharAreIs( patrician_providing_support )] již podporuje [Concept('patrician_family_short','rodina')|E] [patrician_wanting_support.Custom('CZ_ShortUIName_G')]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- revoke_trade_post_interaction: "Odebrat obchodní stanici" # todo: NEW TRANSLATION
- revoke_trade_post_interaction_desc: "Odebrat [recipient.Custom('CZ_ShortUIName_D')] [Concept('trade_post','obchodní stanice')|E] v kterémkoli z tvých [Concept('counties','hrabství')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- revoke_trade_post_interaction_highlight_reason: "@law_icon! Tvé [Concept('laws','zákony')|E] ti umožňují bez omezení odebrat [Concept('trade_post','obchodní stanice')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- revoke_trade_post_interaction_extra_icon: "$hook_extra_icon$" # todo: NEW TRANSLATION
- revoke_trade_post_interaction_notification_title: "Obchodní stanice odebrána" # todo: NEW TRANSLATION
- revoke_trade_post_interaction_notification: "Tímto ti odnímám povolení postavit či provozovat obchodní stanici na mé půdě. Vezmi si, co uneseš, a okamžitě odejdi." # todo: NEW TRANSLATION
- refused_trade_post_revocation_opinion: "Odmítnutí odebrání obchodní stanice" # todo: NEW TRANSLATION
- refused_trade_post_revocation_legal_opinion: "$refused_trade_post_revocation_opinion$" # todo: NEW TRANSLATION
+ revoke_trade_post_interaction: "Odebrat faktorii" # todo: NEW TRANSLATION
+ revoke_trade_post_interaction_desc: "Odebrat [recipient.Custom('CZ_ShortUIName_D')] [Concept('trade_post','faktorii')|E] v kterémkoli z tvých [Concept('counties','hrabství')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ revoke_trade_post_interaction_highlight_reason: "@law_icon! Tvé [Concept('laws','zákony')|E] ti umožňují bez omezení odebrat [Concept('trade_post','faktorie')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ revoke_trade_post_interaction_extra_icon: "$hook_extra_icon$"
+ revoke_trade_post_interaction_notification_title: "Faktorie odebrána" # todo: NEW TRANSLATION
+ revoke_trade_post_interaction_notification: "Tímto ti odnímám povolení postavit či provozovat faktorii na mé půdě. Vezmi si, co uneseš, a okamžitě odejdi." # todo: NEW TRANSLATION
+ refused_trade_post_revocation_opinion: "Odmítnutí odebrání faktorie" # todo: NEW TRANSLATION
+ refused_trade_post_revocation_legal_opinion: "$refused_trade_post_revocation_opinion$"
  foreign_patrician_may_not_refuse_desc: "[recipient.GetShortUIName|U] je cizí [Concept('patrician','patricij')|E] a nesmí odmítnout" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- dismantle_trade_post_interaction: "Zrušit obchodní stanici" # todo: NEW TRANSLATION
- dismantle_trade_post_interaction_desc: "Zrušit [Concept('trade_post','obchodní stanici')|E] v některém z [Concept('county','hrabství')|E] [recipient.Custom('CZ_ShortUIName_G')]" # todo: NEW TRANSLATION, CHECK FORMAT # todo: FORMAT chýba [counties|E]; navyše [county|E]
- dismantle_trade_post_interaction_highlight_reason: "@alert_icon! #alert_trial Dosáhl jsi svého limitu [Concept('trade_post_limit','limit obchodních stanic')|E], měl bys zvážit zrušení některých vlastních [Concept('trade_posts','obchodních stanic')|E]#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- dismantle_trade_post_interaction_notification_title: "Obchodní stanice zrušena" # todo: NEW TRANSLATION
- oust_trade_post_interaction: "Vyhnat patricije z obchodní stanice" # todo: NEW TRANSLATION
- oust_trade_post_interaction_desc: "Vyhnat [recipient.GetShortUIName] z [Concept('trade_post','obchodní stanice')|E] v některém z tvých [Concept('counties','hrabství')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- oust_trade_post_interaction_notification_title: "Patricij vyhnán z obchodní stanice" # todo: NEW TRANSLATION
- oust_trade_post_interaction_notification: "Bohužel už není v mém zájmu dovolit ti provozovat obchodní stanici v mém panství. Nech své klienty neprodleně vyklidit prostory." # todo: NEW TRANSLATION
- request_trade_post_interaction: "Požádat o obchodní stanici" # todo: NEW TRANSLATION
- request_trade_post_interaction_desc: "Požádat [recipient.GetShortUIName], aby ti udělil vlastnictví [Concept('trade_post','obchodní stanice')|E] v jednom ze [Concept('counties','hrabství')|E] [recipient.Custom('CZ_ShortUIName_G')]" # todo: NEW TRANSLATION, CHECK FORMAT # todo: CONCEPT CASE # todo: FORMAT chýba [recipient.GetHerHis]; navyše [recipient.GetShortUIName]
- request_trade_post_interaction_extra_icon: "$hook_extra_icon$" # todo: NEW TRANSLATION
- request_trade_post_interaction_notification_title: "Žádost o obchodní stanici schválena" # todo: NEW TRANSLATION
- request_trade_post_interaction_notification: "Udělíš-li mi vlastnictví obchodní stanice ve svém panství, bohatství a štěstí požehnají nám oběma stejnou měrou." # todo: NEW TRANSLATION
- recipient_no_trade_posts_to_grant_desc: "[recipient.GetShortUIName|U] nemá ve svých [Concept('counties','hrabství')|E] žádné [Concept('trade_posts','obchodních stanicích')|E], které by ti [Select_CString(recipient.IsFemale,'mohla','mohl')] udělit" # todo: NEW TRANSLATION, CHECK FORMAT # todo: CONCEPT CASE # todo: FORMAT chýba [recipient.GetHerHis]
- recipient_recently_granted_trade_post_desc: "[recipient.GetShortUIName|U] nedávno udělil tuto [Concept('trade_post','obchodní stanice')|E] jinému [Concept('patrician','patriciji')|E]: $VALUE|=+0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- recipient_own_target_trade_post_desc: "[recipient.GetShortUIName|U] vlastní [Concept('trade_post','obchodní stanice')|E]: $VALUE|=+0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ dismantle_trade_post_interaction: "Zrušit faktorii" # todo: NEW TRANSLATION
+ dismantle_trade_post_interaction_desc: "Zrušit [Concept('trade_post','faktorii')|E] v některém z [Concept('county','hrabství')|E] [recipient.Custom('CZ_ShortUIName_G')]" # todo: NEW TRANSLATION, CHECK FORMAT # todo: FORMAT chýba [counties|E]; navyše [county|E]
+ dismantle_trade_post_interaction_highlight_reason: "@alert_icon! #alert_trial Dosáhl jsi svého limitu [Concept('trade_post_limit','limit faktorií')|E], měl bys zvážit zrušení některých vlastních [Concept('trade_posts','faktorií')|E]#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ dismantle_trade_post_interaction_notification_title: "Faktorie zrušena" # todo: NEW TRANSLATION
+ oust_trade_post_interaction: "Vyhnat patricije z faktorie" # todo: NEW TRANSLATION
+ oust_trade_post_interaction_desc: "Vyhnat [recipient.GetShortUIName] z [Concept('trade_post','faktorie')|E] v některém z tvých [Concept('counties','hrabství')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ oust_trade_post_interaction_notification_title: "Patricij vyhnán z faktorie" # todo: NEW TRANSLATION
+ oust_trade_post_interaction_notification: "Bohužel už není v mém zájmu dovolit ti provozovat faktorii v mém panství. Nech své klienty neprodleně vyklidit prostory." # todo: NEW TRANSLATION
+ request_trade_post_interaction: "Požádat o faktorii" # todo: NEW TRANSLATION
+ request_trade_post_interaction_desc: "Požádat [recipient.GetShortUIName], aby ti udělil vlastnictví [Concept('trade_post','faktorie')|E] v jednom ze [Concept('counties','hrabství')|E] [recipient.Custom('CZ_ShortUIName_G')]" # todo: NEW TRANSLATION, CHECK FORMAT # todo: CONCEPT CASE # todo: FORMAT chýba [recipient.GetHerHis]; navyše [recipient.GetShortUIName]
+ request_trade_post_interaction_extra_icon: "$hook_extra_icon$"
+ request_trade_post_interaction_notification_title: "Žádost o faktorii schválena" # todo: NEW TRANSLATION
+ request_trade_post_interaction_notification: "Udělíš-li mi vlastnictví faktorie ve svém panství, bohatství a štěstí požehnají nám oběma stejnou měrou." # todo: NEW TRANSLATION
+ recipient_no_trade_posts_to_grant_desc: "[recipient.GetShortUIName|U] nemá ve svých [Concept('counties','hrabství')|E] žádné [Concept('trade_posts','faktorie')|E], které by ti [Select_CString(recipient.IsFemale,'mohla','mohl')] udělit" # todo: NEW TRANSLATION, CHECK FORMAT # todo: CONCEPT CASE # todo: FORMAT chýba [recipient.GetHerHis]
+ recipient_recently_granted_trade_post_desc: "[recipient.GetShortUIName|U] nedávno udělil tuto [Concept('trade_post','faktorii')|E] jinému [Concept('patrician','patriciji')|E]: $VALUE|=+0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ recipient_own_target_trade_post_desc: "[recipient.GetShortUIName|U] vlastní [Concept('trade_post','faktorii')|E]: $VALUE|=+0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  request_trade_monopoly_for_republic_interaction: "Zajistit republice obchodní monopol" # todo: NEW TRANSLATION
  request_trade_monopoly_for_republic_interaction_desc: "Přesvědčit [recipient.GetShortUIName], aby udělil [actor.GetPrimaryTitle.GetNameNoTooltip|V] [Concept('trade_monopoly','obchodní monopol')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  request_trade_monopoly_for_republic_interaction_liege_desc: "Přesvědčit [recipient.GetShortUIName], aby udělil [actor.GetLiege.GetPrimaryTitle.GetNameNoTooltip|V] [Concept('trade_monopoly','obchodní monopol')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  request_trade_monopoly_for_republic_interaction_self_desc: "Jako vlastník trhu můžeš zavést [Concept('trade_monopoly','obchodní monopol')|E] ku prospěchu své [Concept('republic','republiky')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- request_trade_monopoly_for_republic_interaction_extra_icon: "$hook_extra_icon$" # todo: NEW TRANSLATION
- request_monopoly_base_tt_complete_exploitative: "získá [Concept('complete_monopoly_short','úplný')|E] [Concept('exploitative_monopoly_short','vykořisťovatelského')|E] [Concept('monopoly','monopolu')|E] na všech [Concept('goods','zboží')|E] v [trade_market.GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- request_monopoly_base_tt_complete_normal: "získá [Concept('complete_monopoly_short','úplný')|E] [Concept('monopoly','monopolu')|E] na veškerém obchodním zboží v [trade_market.GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- request_monopoly_base_tt_specific_exploitative: "získá [Concept('exploitative_monopoly_short','vykořisťovatelský')|E] [Concept('monopoly','monopolu')|E] na [trade_good_category_type.GetNameWithIcon] v [trade_market.GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ request_trade_monopoly_for_republic_interaction_extra_icon: "$hook_extra_icon$"
+ request_monopoly_base_tt_complete_exploitative: "získá [Concept('complete_monopoly_short','úplný')|E] [Concept('exploitative_monopoly_short','vykořisťovacího')|E] [Concept('monopoly','monopolu')|E] na všech [Concept('goods','zboží')|E] v [trade_market.GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ request_monopoly_base_tt_complete_normal: "získá [Concept('complete_monopoly_short','úplný')|E] [Concept('monopoly','monopolu')|E] na všechny komodity v [trade_market.GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ request_monopoly_base_tt_specific_exploitative: "získá [Concept('exploitative_monopoly_short','vykořisťovací')|E] [Concept('monopoly','monopolu')|E] na [trade_good_category_type.GetNameWithIcon] v [trade_market.GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  request_monopoly_base_tt_specific_normal: "získá [Concept('monopoly','monopol')|E] na [trade_good_category_type.GetNameWithIcon] v [trade_market.GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- request_monopoly_republic_tt_complete_exploitative: "[republic_title_monopoly.GetDefinitiveName|U] $request_monopoly_base_tt_complete_exploitative$" # todo: NEW TRANSLATION
- request_monopoly_republic_tt_complete_normal: "[republic_title_monopoly.GetDefinitiveName|U] $request_monopoly_base_tt_complete_normal$" # todo: NEW TRANSLATION
- request_monopoly_republic_tt_specific_exploitative: "[republic_title_monopoly.GetDefinitiveName|U] $request_monopoly_base_tt_specific_exploitative$" # todo: NEW TRANSLATION
- request_monopoly_republic_tt_specific_normal: "[republic_title_monopoly.GetDefinitiveName|U] $request_monopoly_base_tt_specific_normal$" # todo: NEW TRANSLATION
+ request_monopoly_republic_tt_complete_exploitative: "[republic_title_monopoly.GetDefinitiveName|U] $request_monopoly_base_tt_complete_exploitative$"
+ request_monopoly_republic_tt_complete_normal: "[republic_title_monopoly.GetDefinitiveName|U] $request_monopoly_base_tt_complete_normal$"
+ request_monopoly_republic_tt_specific_exploitative: "[republic_title_monopoly.GetDefinitiveName|U] $request_monopoly_base_tt_specific_exploitative$"
+ request_monopoly_republic_tt_specific_normal: "[republic_title_monopoly.GetDefinitiveName|U] $request_monopoly_base_tt_specific_normal$"
  new_complete_title_monopoly_name: "[new_monopoly_scope.GetOwningTitle.GetAdjectiveNoTooltip|U] úplný monopol" # todo: NEW TRANSLATION
  new_good_title_monopoly_name: "[new_monopoly_scope.GetOwningTitle.GetAdjectiveNoTooltip|U] monopol na [new_monopoly_scope.GetTradeGoodCategoryType.GetNameNoTooltip]" # todo: NEW TRANSLATION
  request_trade_monopoly_for_trade_league_interaction: "Zajistit obchodní lize obchodní monopol" # todo: NEW TRANSLATION
  request_trade_monopoly_for_trade_league_interaction_desc: "Přesvědčit [recipient.GetShortUIName], aby udělil [actor.GetConfederation.GetName|V] [Concept('trade_monopoly','obchodní monopol')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  request_trade_monopoly_for_trade_league_interaction_self_desc: "Jako vlastník trhu můžeš zavést [Concept('trade_monopoly','obchodní monopol')|E] ku prospěchu své [Concept('trade_league','obchodní ligu')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- request_trade_monopoly_for_trade_league_interaction_extra_icon: "$hook_extra_icon$" # todo: NEW TRANSLATION
- request_monopoly_trade_league_tt_complete_exploitative: "[trade_league_monopoly.GetName|U] $request_monopoly_base_tt_complete_exploitative$" # todo: NEW TRANSLATION
- request_monopoly_trade_league_tt_complete_normal: "[trade_league_monopoly.GetName|U] $request_monopoly_base_tt_complete_normal$" # todo: NEW TRANSLATION
- request_monopoly_trade_league_tt_specific_exploitative: "[trade_league_monopoly.GetName|U] $request_monopoly_base_tt_specific_exploitative$" # todo: NEW TRANSLATION
- request_monopoly_trade_league_tt_specific_normal: "[trade_league_monopoly.GetName|U] $request_monopoly_base_tt_specific_normal$" # todo: NEW TRANSLATION
+ request_trade_monopoly_for_trade_league_interaction_extra_icon: "$hook_extra_icon$"
+ request_monopoly_trade_league_tt_complete_exploitative: "[trade_league_monopoly.GetName|U] $request_monopoly_base_tt_complete_exploitative$"
+ request_monopoly_trade_league_tt_complete_normal: "[trade_league_monopoly.GetName|U] $request_monopoly_base_tt_complete_normal$"
+ request_monopoly_trade_league_tt_specific_exploitative: "[trade_league_monopoly.GetName|U] $request_monopoly_base_tt_specific_exploitative$"
+ request_monopoly_trade_league_tt_specific_normal: "[trade_league_monopoly.GetName|U] $request_monopoly_base_tt_specific_normal$"
  new_complete_confederation_monopoly_name: "[new_monopoly_scope.GetOwningConfederation.GetName|U] úplný monopol" # todo: NEW TRANSLATION
  new_good_confederation_monopoly_name: "[new_monopoly_scope.GetOwningConfederation.GetName|U] monopol na [new_monopoly_scope.GetTradeGoodCategoryType.GetNameNoTooltip]" # todo: NEW TRANSLATION
  rescind_trade_monopoly_interaction: "Zrušit monopol" # todo: NEW TRANSLATION
  rescind_trade_monopoly_interaction_desc: "Zrušit [Concept('trade_monopoly','obchodní monopol')|E] držený [recipient.GetShortUIName] na [Concept('trade_market','obchodní trh')|E] pod tvou kontrolou" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- rescind_trade_monopoly_interaction_self_desc: "Zrušit vlastní [Concept('trade_monopoly','obchodní monopol')|E] na [Concept('trade_market','obchodní trh')|E] pod tvou kontrolou" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ rescind_trade_monopoly_interaction_self_desc: "Zrušit vlastní [Concept('trade_monopoly','obchodní monopol')|E] na [Concept('trade_market','obchodní trh')|E]" # todo: CHANGED (predtym: Zrušit vlastní [Concept('trade_monopoly','obchodní monopol')|E] na [Concept('trade_market','obchodní trh')|E] pod tvou k)
  destroy_recipients_every_monopoly_in_market_desc: "Zrušit všechny [Concept('trade_monopolies','obchodní monopoly')|E] držené [recipient.GetShortUIName] na všech [Concept('trade_markets','obchodních trhů')|E], kde jsi [Concept('market_owner','vlastník trhu')|E]\n#indent_newline:4 $EFFECT_LIST_BULLET$Včetně těch, které drží [CharYourHerHis( recipient )] [Concept('company','společnost')|E], [Concept('republic','republika')|E] nebo [Concept('trade_league','obchodní liga')|E]#!" # todo: NEW TRANSLATION, CHECK FORMAT # todo: CONCEPT CASE # todo: FORMAT chýba [trade_monopoly|E]; navyše [trade_monopolies|E]
+ destroy_own_every_monopoly_in_other_markets_desc: "Zruš všechny své [Concept('trade_monopoly','obchodní monopoly')|E] v [Concept('trade_markets','obchodních trzích')|E], jejichž [Concept('market_owner','vlastník trhu')|E] nejsi\n#indent_newline:4 $EFFECT_LIST_BULLET$Včetně těch, které drží tvá [Concept('company','společnost')|E] nebo [Concept('republic','republika')|E]#!" # todo: NEW TRANSLATION
  rescind_trade_monopoly_interaction_msg_t: "Monopoly zrušeny" # todo: NEW TRANSLATION
  rescind_trade_monopoly_interaction_msg_desc: "[recipient.GetShortUIName|U] už ve tvých [Concept('trade_markets','obchodních trzích')|E] nekontroluje žádné [Concept('trade_monopolies','obchodní monopoly')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ rescind_trade_monopoly_interaction_self_msg_desc: "Tvé vlastní [Concept('trade_monopolies','obchodní monopoly')|E] byly zrušeny" # todo: NEW TRANSLATION
  expel_rival_leagues_interaction: "Vyhnat konkurenční obchodníky" # todo: NEW TRANSLATION
  expel_rival_leagues_interaction_desc: "Požadovat po [recipient.GetShortUIName], aby vypudil konkurenční [Concept('trade_leagues','obchodní ligy')|E] z některého ze svých [Concept('trade_markets','obchodních trhů')|E]" # todo: NEW TRANSLATION, CHECK FORMAT # todo: CONCEPT CASE # todo: FORMAT chýba [recipient.GetHerHis]
  expel_rival_leagues_interaction_notification: "[actor.GetConfederation.GetName|V] nebude sdílet [target.GetTradeMarketCapitalTitle.GetTradeMarket.GetName] se soupeři. Odeber jim tam právo působit." # todo: NEW TRANSLATION
  expel_rival_leagues_interaction_notification_title: "Konkurenční obchodní ligy vyhnány" # todo: NEW TRANSLATION
- expel_rival_leagues_interaction_extra_icon: "$hook_extra_icon$" # todo: NEW TRANSLATION
- expel_rival_leagues_host_tt: "Konkurenční [Concept('trade_leagues','obchodní ligy')|E] přijdou o [Concept('trade_posts','obchodní stanice')|E] a [Concept('monopolies','monopoly')|E], které drží v [expulsion_market.GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ expel_rival_leagues_interaction_extra_icon: "$hook_extra_icon$"
+ expel_rival_leagues_host_tt: "Konkurenční [Concept('trade_leagues','obchodní ligy')|E] přijdou o [Concept('trade_posts','faktorie')|E] a [Concept('monopolies','monopoly')|E], které drží v [expulsion_market.GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  league_expulsion_host_is_rival_affiliated_tt: "[recipient.GetShortUIName|U] nesmí #bold obchodovat jménem jiné [Concept('trade_league','obchodní liga')|E]#!" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- league_expulsion_nothing_to_expel_tt: "Konkurenční [Concept('trade_league','obchodní liga')|E] nebo zahraniční obchodník musí držet [Concept('trade_post','obchodní stanice')|E] na území [recipient.GetShortUINamePossessive] v tomto trhu, případně tam musí držet [Concept('trade_monopoly','obchodní monopol')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- league_expulsion_posts_tt: "Zničit [Concept('trade_posts','obchodní stanice')|E] a [Concept('monopolies','monopoly')|E] v [expulsion_market.GetName], které nedrží [expelling_league.GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ league_expulsion_nothing_to_expel_tt: "Konkurenční [Concept('trade_league','obchodní liga')|E] nebo zahraniční obchodník musí držet [Concept('trade_post','faktorii')|E] na území [recipient.GetShortUINamePossessive] v tomto trhu, případně tam musí držet [Concept('trade_monopoly','obchodní monopol')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ league_expulsion_posts_tt: "Zničit [Concept('trade_posts','faktorie')|E] a [Concept('monopolies','monopoly')|E] v [expulsion_market.GetName], které nedrží [expelling_league.GetName]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  league_expulsion_cohesion_shift_tt: "Každá vyhnaná [Concept('trade_league','obchodní liga')|E] ztratí #bold 10#! [Concept('league_cohesion','soudržnost ligy')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  league_expelled_from_market_message_title: "Vyhnáni z trhu [expulsion_market.GetName]" # todo: NEW TRANSLATION
- league_expelled_from_market_message_desc: "Naši [Concept('merchants','kupce')|E] byli na žádost [expulsion_demander.GetShortUIName] vyhnáni z [expulsion_market.GetName]. Navzdory našemu nejlepšímu úsilí [expulsion_host.GetShortUIName] souhlasil s odebráním našich [Concept('trade_posts','obchodních stanic')|E] a [Concept('monopolies','monopoly')|E]." # todo: NEW TRANSLATION # todo: CONCEPT CASE
- trade_post_interactions_filter_tag_desc: "Interakce s [Concept('trade_post','obchodními stanicemi')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ league_expelled_from_market_message_desc: "Naši [Concept('merchants','kupce')|E] byli na žádost [expulsion_demander.GetShortUIName] vyhnáni z [expulsion_market.GetName]. Navzdory našemu nejlepšímu úsilí [expulsion_host.GetShortUIName] souhlasil s odebráním našich [Concept('trade_posts','faktorií')|E] a [Concept('monopolies','monopoly')|E]." # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ trade_post_interactions_filter_tag_desc: "Interakce s [Concept('trade_post','faktoriemi')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  interaction_category_trade_league_filter_tag_desc: "Interakce s [Concept('trade_league','obchodní ligou')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- no_recipient_trade_posts_in_diplomatic_range_desc: "[recipient.GetShortUIName|U] nevlastní žádné [Concept('trade_posts','obchodní stanice')|E] v rámci tvého [Concept('diplomatic_range','diplomatického dosahu')|E]" # todo: NEW TRANSLATION, CHECK FORMAT # todo: CONCEPT CASE # todo: FORMAT chýba bold; chýba !
+ no_recipient_trade_posts_in_diplomatic_range_desc: "[recipient.GetShortUIName|U] nevlastní žádné [Concept('trade_posts','faktorie')|E] v rámci tvého [Concept('diplomatic_range','diplomatického dosahu')|E]" # todo: NEW TRANSLATION, CHECK FORMAT # todo: CONCEPT CASE # todo: FORMAT chýba bold; chýba !
  no_trade_markets_without_complete_monopolies_desc: "[recipient.GetShortUIName|U] nemá žádné [Concept('trade_markets','obchodní trhy')|E], které by nebyly ovlivněny [Concept('complete_monopoly_short','úplný')|E] [Concept('monopoly','monopolu')|E]" # todo: NEW TRANSLATION, CHECK FORMAT # todo: CONCEPT CASE # todo: FORMAT chýba [CharDoDoes(recipient)]; chýba bold; chýba !
  gdp_republic_appoint_senator_interaction: "Jmenovat senátorem" # todo: NEW TRANSLATION
  gdp_republic_appoint_senator_interaction_desc: "Jmenovat [recipient.GetShortUIName] [Concept('republic_senator','senátora')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
@@ -181,6 +186,9 @@
  recipient_is_trade_league_member_reason: "[recipient.GetShortUIName|U] je členem [Concept('trade_league','obchodní ligy')|E]: $VALUE|=+0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  recipient_is_fellow_trade_league_member_reason: "[recipient.GetShortUIName|U] je členem téže [Concept('trade_league','obchodní ligy')|E] jako ty: $VALUE|=+0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  recipient_is_trade_league_leader_reason: "[recipient.GetShortUIName|U] je [Concept('trade_league_leader_short','vůdce')|E] [Concept('trade_league','obchodní ligy')|E]: $VALUE|=+0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ inviter_culturally_closer_than_league_leader_reason: "Tvé [capital|E] má v [Concept('culture','kultuře')|E] nebo [Concept('heritage','dědictví')|E] blíže k [recipient.Custom('CZ_ShortUIName_G')] než [trade_league_leader_short|E] [Select_CString(recipient.IsFemale,'její','jeho')] současné [Concept('trade_league','obchodní ligy')|E]: $VALUE|=+0$" # todo: NEW TRANSLATION
+ league_leader_culturally_closer_than_inviter_reason: "[capital|E] [trade_league_leader_short|E] v současné [Concept('trade_league','obchodní lize')|E] [recipient.Custom('CZ_ShortUIName_G')] má v [Concept('culture','kultuře')|E] nebo [Concept('heritage','dědictví')|E] blíže k [Select_CString(recipient.IsFemale,'jejímu','jeho')] vlastnímu než tvé: $VALUE|=+0$" # todo: NEW TRANSLATION
+ recipient_recently_joined_trade_league_reason: "[recipient.GetShortUIName|U] nedávno [Select_CString(recipient.IsFemale,'vstoupila','vstoupil')] do své současné [Concept('trade_league','obchodní ligy')|E]: $VALUE|=+0$" # todo: NEW TRANSLATION
  is_recipients_trade_league_leader_reason: "Jsi [Concept('trade_league_leader_short','vůdce')|E] [Concept('trade_league','obchodní ligy')|E] [recipient.Custom('CZ_ShortUIName_G')]: $VALUE|=+0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  actor_dominates_league_trade_reason: "[actor.GetShortUIName|U] má největší podíl na [Concept('trade','obchod')|E] této ligy: $VALUE|=+0$" # todo: NEW TRANSLATION, CHECK FORMAT # todo: CONCEPT CASE # todo: FORMAT chýba [CharHaveHas(actor)]
  league_leader_is_at_war_reason: "[recipient.GetShortUIName|U] je ve [Concept('war','válce')|E]: $VALUE|=+0$" # todo: NEW TRANSLATION, CHECK FORMAT # todo: CONCEPT CASE # todo: FORMAT chýba [CharAreIs(recipient)]
@@ -193,16 +201,16 @@
  faith_hostility_reason: "Tolerance [recipient.Custom('CZ_ShortUIName_G')] vůči [Concept('faith','víře')|E] [actor.Custom('CZ_ShortUIName_G')]: $VALUE|+=0$" # todo: NEW TRANSLATION, CHECK FORMAT # todo: CONCEPT CASE # todo: FORMAT chýba [tolerance|E]
  shared_house_ambition_reason: "[actor.GetShortUIName|U] a [recipient.GetShortUIName] sdílejí stejnou [Concept('house_ambition','ambice rodu')|E]: $VALUE|+=0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  PATRICIAN_SUPPORT_POSITIVE_REASON: "[Concept('patrician_family_short','Rodina')|E] [Select_CString(recipient.IsFemale,'Její','Jeho')] poskytuje podporu: $VALUE|+=0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- actor_has_local_trade_post_reason: "[actor.GetShortUIName|U] má [Concept('trade_post','obchodní stanice')|E] v [target.GetNameNoTierNoTooltip]: $VALUE|=+0$" # todo: NEW TRANSLATION, CHECK FORMAT # todo: CONCEPT CASE # todo: FORMAT chýba [CharHaveHas(actor)]
+ actor_has_local_trade_post_reason: "[actor.GetShortUIName|U] má [Concept('trade_post','faktorii')|E] v [target.GetNameNoTierNoTooltip]: $VALUE|=+0$" # todo: NEW TRANSLATION, CHECK FORMAT # todo: CONCEPT CASE # todo: FORMAT chýba [CharHaveHas(actor)]
  INTERACTION_HIGHER_REPUBLIC_EDUCATION_TRAIT: "Rozdíl v hodnosti mezi tvou [Concept('trait','rysem')|E] řadou [GetTrait('education_republican_knowledge_3').GetName( GetNullCharacter )] a [target.GetProvince.GetHolding.GetTradePostTitle.GetHolder.Custom('CZ_ShortUIName_G')]: $VALUE|=+0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- ACTOR_PATRICIAN_RATING_BONUS_REASON: "[Concept('patrician_rating','Hodnocení patricije')|E] [actor.Custom('CZ_ShortUIName_G')]: $VALUE|+=0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ ACTOR_PATRICIAN_RATING_BONUS_REASON: "[Concept('patrician_rating','Postavení patricijského rodu')|E] [actor.Custom('CZ_ShortUIName_G')]: $VALUE|+=0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  recipient_has_no_reason_to_refuse_desc: "[recipient.GetShortUIName|U] nemá důvod odmítnout" # todo: NEW TRANSLATION
  you_are_a_competing_republic_desc: "Jsi konkurenční [Concept('republic','republika')|E]: $VALUE|+=0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  republic_monopoly_num_of_republics: "Počet držených [Concept('monopolies','monopolů')|E]: $VALUE|=+0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  league_expulsion_rival_is_enemy_reason: "Konkurenční [Concept('trade_league','obchodní liga')|E] je s tebou ve [Concept('war','válce')|E]: $VALUE|=+0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- league_expulsion_hurts_own_vassals_reason: "Tvoji [Concept('vassals','vazaly')|E] zde drží [Concept('trade_posts','obchodní stanice')|E]: $VALUE|=+0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ league_expulsion_hurts_own_vassals_reason: "Tvoji [Concept('vassals','vazaly')|E] zde drží [Concept('trade_posts','faktorie')|E]: $VALUE|=+0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  league_expulsion_host_trade_reliance_reason: "Více vyděláváš na [Concept('trade','obchod')|E]: $VALUE|=+0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
- call_ally_interaction.tt.no_calling_same_gg_side_to_war: "Nelze povolat [recipient.Custom('GetGuelphsGhibellinesConcept')] proti jiným [recipient.Custom('GetGuelphsGhibellinesConcept')]" # todo: NEW TRANSLATION
+ call_ally_interaction.tt.no_calling_same_gg_side_to_war: "Nelze povolat [recipient.Custom('CZ_GetGuelphsGhibellinesConcept_A')] proti jiným [recipient.Custom('CZ_GetGuelphsGhibellinesConcept_D')]" # todo: NEW TRANSLATION
  gdp_indict_before_assembly_interaction: "Obvinit před shromážděním" # todo: NEW TRANSLATION
  gdp_indict_before_assembly_interaction_desc: "Předlož jméno [recipient.Custom('CZ_ShortUIName_G')] [Concept('assembly','shromáždění')|E] a označ [recipient.GetHerHim] za cíl svých represivních [Concept('decrees','nařízení')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  gdp_indict_before_assembly_banishment_tt: "Tvůj [Concept('decree','nařízení')|E], kterým žádáš o souhlas [Concept('assembly_possessive','shromáždění')|E] s [Concept('banish','vyhnat')|E], bude namířen proti [recipient.Custom('CZ_ShortUIName_A')]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
@@ -211,8 +219,21 @@
  gdp_indict_before_assembly_replaces_indictment_tt: "@warning_icon! #X Tvé obvinění [actor.MakeScope.Var('gdp_indicted_character').Char.Custom('CZ_ShortUIName_G')] bude nahrazeno#!" # todo: NEW TRANSLATION
  gdp_indict_before_assembly_already_indicted_tt: "Už jsi obvinil [recipient.Custom('CZ_ShortUIName_A')]" # todo: NEW TRANSLATION
  gdp_republic_request_patrician_support_interaction: "Požádat o podporu patricije" # todo: NEW TRANSLATION
- gdp_republic_request_patrician_support_interaction_desc: "Požádej [recipient.Custom('CZ_ShortUIName_A')], aby [Select_CString(ROOT.Char.IsFemale,'podpořila','podpořil')] tvůj [Concept('patrician_family_short','rodina')|E] a zvýšil tvé [Concept('patrician_rating','hodnocení patricije')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
- gdp_republic_request_patrician_support_interaction_extra_icon: "$hook_extra_icon$" # todo: NEW TRANSLATION
+ gdp_republic_request_patrician_support_interaction_desc: "Požádej [recipient.Custom('CZ_ShortUIName_A')], aby [Select_CString(ROOT.Char.IsFemale,'podpořila','podpořil')] tvůj [Concept('patrician_family_short','rodina')|E] a zvýšil tvé [Concept('patrician_rating','postavení patricijského rodu')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE # todo: GENDER FORM ROOT.Char - over, ci ROOT je postava, ktorej sa text tyka
+ gdp_republic_request_patrician_support_interaction_extra_icon: "$hook_extra_icon$"
  gdp_republic_request_patrician_support_interaction_notification: "Žádám tě, abys nám vyjádřil svou podporu, abychom získali uznání od svých patricijských vrstevníků, jaké si zasloužíme." # todo: NEW TRANSLATION
  GENERIC_DEMAND_PATRICIAN_HOUSE_SUPPORT: "Vyžadovat podporu [Concept('patrician_family','patricijský rod')|E]" # todo: NEW TRANSLATION # todo: CONCEPT CASE
  DEMAND_PATRICIAN_HOUSE_SUPPORT_REASON: "[recipient.GetShortUIName|U] [CharAreIs( recipient )] zdráhavý podpořit [actor.Custom('CZ_ShortUIName_G')] [Concept('patrician_family_short','rodina')|E]: $VALUE|+=0$" # todo: NEW TRANSLATION # todo: CONCEPT CASE
+ house_relation_reason_patrician_support_desc: "Byla udělena podpora patricijů." # todo: NEW TRANSLATION
+ gdp_invite_to_republic_interaction: "Pozvat do republiky" # todo: NEW TRANSLATION
+ gdp_invite_to_republic_interaction_desc: "Pozvi [recipient.GetShortUIName] do své [Concept('republic','republiky')|E] jako [Concept('patrician','patricije')|E] a založ [Concept('patrician_family','patricijský rod')|E]" # todo: NEW TRANSLATION
+ gdp_invite_to_republic_interaction_notification: "Prokázal jste se jako prohnaný a schopný obchodník. Nabídl bych vám proto místo mezi patriciji [actor.GetPrimaryTitle.Custom('CZ_LandedNameNoTierNoTooltip_G')], se všemi právy a výsadami, které k tomu náleží." # todo: NEW TRANSLATION
+ GENERIC_OFFER_PATRICIAN_PRIVILEGES: "Nabídnout patricijská privilegia" # todo: NEW TRANSLATION
+ PATRICIAN_PRIVILEGES_POSITIVE_REASON: "[recipient.GetShortUIName|U] získá privilegia: $VALUE|=+0$" # todo: NEW TRANSLATION
+ RECIPIENT_COMPANY_IS_IN_REALM: "[Concept('company','společnost')|E] [recipient.Custom('CZ_ShortUIName_G')|U] se nachází v [Concept('realm','panství')|E]: $VALUE|=+0$" # todo: NEW TRANSLATION
+ recipient_merchant_join_republic_patrician_tt: "[recipient.GetShortUIName|U] [Select_CString( recipient.IsLocalPlayer, 'vstoupíš', 'vstoupí' )] do [republic_title.Custom('CZ_LandedName_G')] jako [Concept('patrician','patricij')|E]" # todo: NEW TRANSLATION
+ recipient_merchant_patron_arrangement_ends_tt: "[Concept('merchant_patron','patronské')|E] ujednání [recipient.Custom('CZ_ShortUIName_G')|U] končí" # todo: NEW TRANSLATION
+ recipient_house_has_noble_family_in_realm_tt: "[Concept('house','rod')|E] [recipient.Custom('CZ_ShortUIName_G')|U] již nesmí mít v [Concept('realm','panství')|E] člena s rodinným [Concept('title','titulem')|E]" # todo: NEW TRANSLATION
+ recipient_company_size_value_desc: "[Concept('company_size','velikost společnosti')|E] [recipient.Custom('CZ_ShortUIName_G')|U]: $VALUE|=+0$" # todo: NEW TRANSLATION
+ recipient_merchant_debtors_forgiven_tt: "[recipient.GetShortUIName|U] [Select_CString( recipient.IsLocalPlayer, 'odpustíš', 'odpustí' )] všechny [Concept('loan','půjčky')|E], které mu [CharYouHerHim( recipient )] stále dluží" # todo: NEW TRANSLATION
+ recipient_merchant_join_republic_charter_lost_tt: "[recipient.GetShortUIName|U] [Select_CString( recipient.IsLocalPlayer, 'odevzdáš', 'odevzdá' )] svou [Concept('charter','privilej')|E], která v [Concept('republic','republice')|E] nemá žádnou platnost" # todo: NEW TRANSLATION
